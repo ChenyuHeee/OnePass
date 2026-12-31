@@ -1,0 +1,96 @@
+begin core-r1 1798284841
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+layout=a7bench.olMjjM.a7layout
+start B3 1798284842
+done generated=3 total_s=380.279 first_token_s=170.050 decode_tok_s=0.00951 peak_rss_mib=69.50
+exit rc=0 epoch=1798285223
+78919237013f4010c00caf0b68496884b6835603b3eff2daed0915ebb4366986  core-r1-B3.txt
+start B1 1798285223
+done generated=3 total_s=492.006 first_token_s=190.099 decode_tok_s=0.00662 peak_rss_mib=5.34
+exit rc=0 epoch=1798285716
+a9be27c333782c8654fa3f38e65ca63947613b5bda5e8e605f5d1fbf365a04e8  core-r1-B1.txt
+start B5 1798285716
+done generated=3 total_s=377.848 first_token_s=171.888 decode_tok_s=0.00971 peak_rss_mib=69.49
+exit rc=0 epoch=1798286095
+bd908532f5fc089379ccc5c4ef071780dcdcb7ccb14b6a63a4c7f2647d114fd4  core-r1-B5.txt
+start B0 1798286095
+done generated=3 total_s=501.342 first_token_s=196.960 decode_tok_s=0.00657 peak_rss_mib=83.10
+exit rc=0 epoch=1798286597
+7ddee40147986b55e504cdd1461ec81b278e7e98b0684af8d1b5d4bc959ae66b  core-r1-B0.txt
+start B6 1798286597
+done generated=3 total_s=370.659 first_token_s=166.989 decode_tok_s=0.00982 peak_rss_mib=69.35
+exit rc=0 epoch=1798286972
+ad1c1fffe752bc600747901f4fd384f5fd2482ffa9fbffef6a0d499c5bfbe7da  core-r1-B6.txt
+start B2 1798286972
+done generated=3 total_s=381.822 first_token_s=157.519 decode_tok_s=0.00892 peak_rss_mib=5.25
+exit rc=0 epoch=1798287354
+80d2f6d0b8175ee55a3f621feca5e74b8c4cc523afd87c381862db4921c05341  core-r1-B2.txt
+start B4 1798287355
+done generated=3 total_s=369.825 first_token_s=166.500 decode_tok_s=0.00984 peak_rss_mib=69.38
+exit rc=0 epoch=1798287726
+879cc43a582f44f10da8e25a093202fe9e84a120f5c4e9dff59de9fda708d6fa  core-r1-B4.txt
+end core-r1 1798287726
+begin core-r2 1798287726
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+layout=a7bench.olMjjM.a7layout
+start B4 1798287726
+done generated=3 total_s=369.679 first_token_s=166.935 decode_tok_s=0.00986 peak_rss_mib=69.38
+exit rc=0 epoch=1798288097
+f0c80aaa38854bb1893d03746010b1eafbe0955566b341dd98ecf90b98390169  core-r2-B4.txt
+start B2 1798288098
+done generated=3 total_s=379.011 first_token_s=155.288 decode_tok_s=0.00894 peak_rss_mib=5.85
+exit rc=0 epoch=1798288477
+02d91881dda87b33b0047c2fafdf00827a413fa4c646440538a48a96233de3fe  core-r2-B2.txt
+start B6 1798288478
+done generated=3 total_s=373.257 first_token_s=168.939 decode_tok_s=0.00979 peak_rss_mib=69.36
+exit rc=0 epoch=1798288852
+ffeb2d8d395453649b949ce660f83deb3024cd4cc1e9c0f9bcdd9444478a4d3d  core-r2-B6.txt
+start B0 1798288852
+done generated=3 total_s=501.976 first_token_s=195.243 decode_tok_s=0.00652 peak_rss_mib=84.99
+exit rc=0 epoch=1798289355
+af9bb899431066d285def0b6a01c103bc5eb62944140c60e82762ad59f3581a0  core-r2-B0.txt
+start B5 1798289356
+done generated=3 total_s=371.424 first_token_s=167.551 decode_tok_s=0.00981 peak_rss_mib=69.45
+exit rc=0 epoch=1798289732
+d445d79faf5dab3a72f452bd4a0503c5d1d64055e4f78dceaa79f60d7a20e9dd  core-r2-B5.txt
+start B1 1798289732
+done generated=3 total_s=489.557 first_token_s=186.664 decode_tok_s=0.00660 peak_rss_mib=5.34
+exit rc=0 epoch=1798290222
+a3eb1f6052faced4e661a2ec06aa473be3e89f040f82626d241c909d3589634f  core-r2-B1.txt
+start B3 1798290222
+done generated=3 total_s=372.245 first_token_s=167.825 decode_tok_s=0.00978 peak_rss_mib=69.60
+exit rc=0 epoch=1798290596
+cac22cd563c492751188b0808ba280cb313514bc091505c178fde54830b2f0e5  core-r2-B3.txt
+end core-r2 1798290596
+begin core-r3 1798290596
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+layout=a7bench.olMjjM.a7layout
+start B0 1798290596
+done generated=3 total_s=505.329 first_token_s=199.019 decode_tok_s=0.00653 peak_rss_mib=84.85
+exit rc=0 epoch=1798291103
+7a17ba4dd4b22aff5d0ecd6f5b3a2b64ae68a21a757f5fd98b40edc6de61f9ef  core-r3-B0.txt
+start B5 1798291103
+done generated=3 total_s=370.834 first_token_s=167.919 decode_tok_s=0.00986 peak_rss_mib=68.88
+exit rc=0 epoch=1798291478
+c88d77a0dc1e6691906968810cdb9997a0499c477f696451adba2a7f739cc64a  core-r3-B5.txt
+start B4 1798291478
+done generated=3 total_s=373.546 first_token_s=170.073 decode_tok_s=0.00983 peak_rss_mib=69.49
+exit rc=0 epoch=1798291853
+037a6f3bc5e3e785321d7ec0afb2d31460ced7f8c0f0e458d732ce93b4140bed  core-r3-B4.txt
+start B2 1798291853
+done generated=3 total_s=376.659 first_token_s=153.103 decode_tok_s=0.00895 peak_rss_mib=5.75
+exit rc=0 epoch=1798292231
+cb9bcfd1174aa62a402f03744e35a0ad319f0e2fe3e88f813b0ce2db9a131bf6  core-r3-B2.txt
+start B3 1798292231
+done generated=3 total_s=373.600 first_token_s=168.114 decode_tok_s=0.00973 peak_rss_mib=69.24
+exit rc=0 epoch=1798292606
+e6e46448f1a25df59b6b78f9554074578ec2789fb4a6f9f16bed2d377f770c6a  core-r3-B3.txt
+start B6 1798292606
+done generated=3 total_s=387.154 first_token_s=174.239 decode_tok_s=0.00939 peak_rss_mib=69.39
+exit rc=0 epoch=1798292994
+932853c3a32f54d328d529228d287902c3adf060b9a52ba5fcf9c3d5bc3d5ce7  core-r3-B6.txt
+start B1 1798292994
+done generated=3 total_s=489.180 first_token_s=186.507 decode_tok_s=0.00661 peak_rss_mib=5.34
+exit rc=0 epoch=1798293484
+0140c0852c3712fa7b9de1cef1db1ec6b5716d28f29830fe52ff19219d2071c6  core-r3-B1.txt
+end core-r3 1798293485

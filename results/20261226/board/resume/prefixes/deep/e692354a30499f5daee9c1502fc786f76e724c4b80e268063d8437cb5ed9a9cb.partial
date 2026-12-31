@@ -1,0 +1,8 @@
+begin deep-h3 1798553486
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+7f51ef5e69ed51787e87ec4853392eb96afd6eb540f02bbc910a2b15f25d734d  deep.sh
+start deep4 1798553486
+done generated=2 total_s=3801.653 first_token_s=3685.295 decode_tok_s=0.00859 peak_rss_mib=47.35
+exit rc=0 epoch=1798557289
+4bb3d726877c295261bcdb2155b1736d84888f47c70d400db7c785f3c89ab05f  deep-h3-deep4.txt
+start deep6 1798557289

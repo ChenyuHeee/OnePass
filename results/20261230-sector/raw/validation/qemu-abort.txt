@@ -1,0 +1,9 @@
+onepass prompt=2 outputs=4 body=67108864 head=0 slab=2796200 scratch=69928 arena=67178792 reserve=8388608 planned=910340928 gap=33600
+snapshot phase=start pos=0 MemFree=13505840 MemAvailable=15374420 Cached=509240 SwapFree=4194300 Dirty=3104 AnonPages=269544 VmHWM=10480 VmRSS=10480 RssAnon=4668 RssFile=5812 VmPTE=92 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=3786 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0
+ready estimate=74865822 tile_kib=512 layout=whole-rows prefetch=double-buffer
+snapshot phase=ready pos=0 MemFree=13505840 MemAvailable=15374420 Cached=509240 SwapFree=4194300 Dirty=3104 AnonPages=273520 VmHWM=14472 VmRSS=14472 RssAnon=8612 RssFile=5860 VmPTE=104 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=3786 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0
+retrying weight tile at offset 4165504
+retry_row canonical=4165504 physical=4165504 row=1040 from=read slot=1
+unverified weight row at offset 4165504
+stream: weight row still disagrees with its checksum after rereading
+exit rc=1

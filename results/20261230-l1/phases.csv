@@ -1,0 +1,3 @@
+run,phase,pos,inputs,elapsed_s,body_s,vocab_s,tail_s,read_s,wait_s,check_s,matvec_s,matrix_bytes,hit_bytes,mmc_sectors,cached_bytes,kv_bytes,rss_kib,retries,fallback_rows,advice_errors
+cache-D,prefill,0,64,5232.713,5206.1194,26.5936,0.0000,92.418,0.143,17.8757,4735.629,277853184,0,542906,65524032,1572864,72708,0,0,0
+cache-D,decode,64,1,113.412,86.5182,26.8934,0.0004,72.017,2.993,17.3093,77.945,212329152,65524032,422138,65499840,1597440,72708,0,0,0

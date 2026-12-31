@@ -1,0 +1,4 @@
+host_set_utc=1798634690 guest_read_utc=1798634690
+previous_clock_and_uptime
+1798281570
+549.36 526.06

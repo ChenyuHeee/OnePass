@@ -1,0 +1,28 @@
+log,start_epoch,end_epoch,saved_queries,query_offsets_s,device_samples,sources
+pair-new,1798595886,1798601752,3,2877 5317 5789,prefill-0 prefill-0 decode-64,before/1798598763-pair-new.txt before/1798601203-pair-new.txt before/1798601675-pair-new.txt
+pair-b6,1798601752,1798605482,1,2225,prefill-40,before/1798603977-pair-b6.txt
+pages-pages,1798605628,1798605636,0,,,
+storage-path,1798605816,1798605875,0,,,
+early-lanes,1798606172,1798609334,1,3045,prefill-0,before/1798609217-early-lanes.txt
+control-scalar,1798609837,1798613295,1,3249,prefill-0,before/1798613086-control-scalar.txt
+late-lanes,1798613371,1798616521,1,1977,prefill-0,before/1798615348-late-lanes.txt
+reverse-b6,1798635142,1798638892,2,12 443,prefill-0 prefill-8,after/1798635154-reverse-b6.txt after/1798635585-reverse-b6.txt
+reverse-new,1798638892,1798644730,2,87 101,unknown prefill-0,after/1798638979-reverse-b6.txt after/1798638993-reverse-new.txt
+probe-dots,1798644968,1798645017,0,,,
+cache-window,1798645329,1798650678,1,125,prefill-0,after/1798645454-cache-window.txt
+rowfit-row,1798651103,1798654263,1,5,prefill-0,after/1798651108-rowfit-row.txt
+sector-s1,1798654602,1798655073,1,8,prefill-0,after/1798654610-sector-s1.txt
+sector-f1,1798655073,1798655544,0,,,
+sector-d1,1798655545,1798655972,0,,,
+sector-d2,1798655972,1798656401,0,,,
+sector-f2,1798656402,1798656871,0,,,
+sector-s2,1798656872,1798657350,2,457 469,decode-4 decode-4,after/1798657329-sector-s2.txt after/1798657341-sector-s2.txt
+word-b1,1798657719,1798658143,1,5,prefill-0,after/1798657724-word-b1.txt
+word-w1,1798658144,1798658508,0,,,
+word-w2,1798658508,1798658868,0,,,
+word-b2,1798658869,1798659298,1,396,decode-4,after/1798659265-word-b2.txt
+micro-twin,1798659667,1798659695,0,,,
+initial-b6,1798659743,1798664367,5,6 266 513 2732 4535,prefill-0 prefill-4 prefill-8 prefill-40 decode-64,after/1798659749-initial-b6.txt after/1798660009-initial-b6.txt after/1798660256-initial-b6.txt after/1798662475-initial-b6.txt after/1798664278-initial-b6.txt
+combined-twin,1798664446,1798667023,2,10 2423,prefill-0 prefill-0,after/1798664456-combined-twin.txt after/1798666869-combined-twin.txt
+cut-new,1798667117,1798692461,4,12 4495 12803 16352,prefill-0 prefill-0 prefill-0 prefill-0,after/1798667129-cut-new.txt after/1798671612-cut-new.txt after/1798679920-cut-new.txt after/1798683469-cut-new.txt
+longer-lanes,1798693050,1798708330,0,,,

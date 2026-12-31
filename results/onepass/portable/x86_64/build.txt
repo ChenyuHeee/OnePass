@@ -1,0 +1,12 @@
+gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-15)
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Linux x86_64
+make: Entering directory '/work/verify1/onepass'
+mkdir -p "../out/onepass"
+cc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread  -o "../out/onepass/a7-qwen-onepass" main.c plan.c ../stream.c ../compact.c -lm
+cc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread  -DONEPASS_SCALAR -o "../out/onepass/scalar" main.c plan.c ../stream.c ../compact.c -lm
+cc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread  -o "../out/onepass/b6" ../run.c ../layout.c ../stream.c ../compact.c -lm
+make: Leaving directory '/work/verify1/onepass'

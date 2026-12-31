@@ -1,0 +1,10 @@
+1798638993
+start new 1798638892
+snapshot phase=ready pos=0 MemFree=99036 MemAvailable=103400 Cached=7732 SwapFree=65532 Dirty=0 AnonPages=4392 VmHWM=3972 VmRSS=39
+Name:	new
+State:	R (running)
+VmRSS:	    9348 kB
+VmSwap:	       0 kB
+   30449       63  2838897   757836       37      494      555     3136        0   385240   760973        0        0        0        0        0        0
+MemAvailable:      98332 kB
+SwapFree:          65532 kB

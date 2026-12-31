@@ -1,0 +1,23 @@
+case program=path epoch=1798605816
+queue key=logical_block_size value=512
+queue key=physical_block_size value=512
+queue key=minimum_io_size value=512
+queue key=optimal_io_size value=0
+queue key=max_hw_sectors_kb value=64
+queue key=max_sectors_kb value=64
+queue key=max_segments value=32
+queue key=max_segment_size value=65536
+queue key=read_ahead_kb value=128
+partition start_sectors=2048
+file name=compact bytes=278344704 statfs_unit=262144 io_hint=262144
+map name=compact state=ok block=512 clusters=1062 contiguous_runs=2 longest_clusters=810 first_mod_64k=0
+file name=checks bytes=3649504 statfs_unit=262144 io_hint=262144
+map name=checks state=ok block=512 clusters=14 contiguous_runs=1 longest_clusters=14 first_mod_64k=0
+window offset=201768960 rows=66560 stride=504 bytes=33546240
+io pass=1 design=stock state=ok errno=0 rows_per_call=1040 calls=64 payload=33546240 read_s=8.792563 cpu_s=3.280212 verify_s=1.500454 bad_rows=0 advice_errors=0 mmc_reads=515 mmc_sectors=65792 mmc_ms=12598 mmc_written=0
+io pass=1 design=aligned state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=8.674511 cpu_s=3.155711 verify_s=1.457578 bad_rows=0 advice_errors=0 mmc_reads=515 mmc_sectors=65792 mmc_ms=12335 mmc_written=0
+io pass=1 design=direct state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=6.374201 cpu_s=1.380016 verify_s=1.387857 bad_rows=0 advice_errors=0 mmc_reads=521 mmc_sectors=65520 mmc_ms=33110 mmc_written=0
+io pass=2 design=direct state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=6.464686 cpu_s=1.376237 verify_s=1.417527 bad_rows=0 advice_errors=0 mmc_reads=521 mmc_sectors=65520 mmc_ms=33687 mmc_written=0
+io pass=2 design=aligned state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=8.600692 cpu_s=3.178267 verify_s=1.450982 bad_rows=0 advice_errors=0 mmc_reads=515 mmc_sectors=65792 mmc_ms=12126 mmc_written=0
+io pass=2 design=stock state=mismatch errno=0 rows_per_call=1040 calls=64 payload=33546240 read_s=8.803008 cpu_s=3.323812 verify_s=1.459753 bad_rows=4 advice_errors=0 mmc_reads=515 mmc_sectors=65792 mmc_ms=12563 mmc_written=0
+exit rc=0 epoch=1798605875

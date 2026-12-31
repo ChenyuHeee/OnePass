@@ -1,0 +1,45 @@
+begin matched-w1 1798306611
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start wide4 1798306612
+done generated=2 total_s=985.295 first_token_s=878.128 decode_tok_s=0.00933 peak_rss_mib=46.18
+exit rc=0 epoch=1798307598
+0672e16018d6ec6ad99a409bbcd79ba4b6d3fd8ba996e4113a4098385529a208  matched-w1-wide4.txt
+start wide6c 1798307598
+done generated=2 total_s=984.000 first_token_s=876.353 decode_tok_s=0.00929 peak_rss_mib=45.88
+exit rc=0 epoch=1798308583
+d7ae624e937fff989d2c741af2f7b8aef475db0a6908da281ed9905ab7f0b80d  matched-w1-wide6c.txt
+start wide6 1798308584
+done generated=2 total_s=981.716 first_token_s=878.136 decode_tok_s=0.00965 peak_rss_mib=70.01
+exit rc=0 epoch=1798309567
+92e764b60016b7f218590c7c7189e1b1fa7c4b9083b1d3b073445e40a472ad72  matched-w1-wide6.txt
+end matched-w1 1798309567
+begin matched-w2 1798309567
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start wide6c 1798309568
+done generated=2 total_s=985.852 first_token_s=879.451 decode_tok_s=0.00940 peak_rss_mib=46.10
+exit rc=0 epoch=1798310555
+194691ba537fbb5376668bef35be56110af4f5f776801dd3e401e76d042c8c89  matched-w2-wide6c.txt
+start wide6 1798310555
+done generated=2 total_s=981.268 first_token_s=877.769 decode_tok_s=0.00966 peak_rss_mib=70.01
+exit rc=0 epoch=1798311538
+969c27450105051567bf543346d3bfb825c6229412d77830ac2c59735de037de  matched-w2-wide6.txt
+start wide4 1798311538
+done generated=2 total_s=984.231 first_token_s=877.721 decode_tok_s=0.00939 peak_rss_mib=46.23
+exit rc=0 epoch=1798312523
+f171e1ca9f64e7a119cbb60034e833c12dec6324a3b2b351152c5a1991acbdaa  matched-w2-wide4.txt
+end matched-w2 1798312524
+begin matched-w3 1798312524
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start wide6 1798312525
+done generated=2 total_s=988.013 first_token_s=884.977 decode_tok_s=0.00971 peak_rss_mib=69.63
+exit rc=0 epoch=1798313514
+a3bc9e93d7d2c3539420d226b237a5810ad1d04aed7c193e81a67f3a6d8c48dc  matched-w3-wide6.txt
+start wide4 1798313514
+done generated=2 total_s=987.288 first_token_s=880.510 decode_tok_s=0.00937 peak_rss_mib=46.17
+exit rc=0 epoch=1798314503
+3cfb08474e6eba66ae431c12a7140571ce71deec22b5676df15e8c3600795cef  matched-w3-wide4.txt
+start wide6c 1798314503
+done generated=2 total_s=985.903 first_token_s=878.974 decode_tok_s=0.00935 peak_rss_mib=45.94
+exit rc=0 epoch=1798315490
+a3e4a7ff01c768ab0995b60400cdf63f371a93f6b225e0fa1a7468a2c0e30c06  matched-w3-wide6c.txt
+end matched-w3 1798315491

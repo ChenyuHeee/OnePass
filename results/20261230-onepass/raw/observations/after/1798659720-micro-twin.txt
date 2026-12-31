@@ -1,0 +1,7 @@
+1798659720
+twin complete micro
+rc=0
+exit rc=0 epoch=1798659695
+exit rc=0 epoch=1798659695
+MemAvailable:     105648 kB
+SwapFree:          65532 kB

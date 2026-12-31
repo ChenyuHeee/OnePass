@@ -1,0 +1,14 @@
+command=/work/bin-qwen846/flexinfer-cli -am 0.652 -tp 1 -m /tmp/model.gguf -p 'Once upon' -t 1 -tb 1 -c 512 -b 16 -ub 16 -n 3 -s 1 --temp 0 --repeat-penalty 1 --no-warmup --verbose-prompt --no-display-prompt --simple-io
+mode=prefetch
+resident_pages=0,0,0
+rc=0
+wall_ns=540875834
+user_s=0.43190999999999996
+system_s=0.038436
+maxrss_kib=449032
+major=16
+minor=17192
+inblock=1453208
+outblock=18
+oom_kill=0
+limit_events=0

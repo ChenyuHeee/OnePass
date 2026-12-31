@@ -1,0 +1,39 @@
+riscv32-buildroot-linux-musl-gcc.br_real (Buildroot 2025.02.9) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+qemu-riscv32 major=10 minor=1 patch=0 (Debian). Version line summarized for repository.
+Original transcript SHA-256 1b52464da5548b4fc48ae3b83fbae5f1992b80ca57205d5b8901d7688619d771
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+7bdf7bc85002dcffc30d120a8617c295b35c19045b178527e323b4cc37e6f95a  compact.c
+f996bb71d6590e18c5823430ffe0095aa301c25ed61e64f15cef3d325d5515c9  stream.c
+e729fdf43059df9fdf093ea95088b1f6038c464b9ebff97bfed8274c83fc1f94  compact.h
+6b455f36cdd5fd6d22f6625310317261f679fef9ddedabb41251dd7ffb25f977  kernel.h
+76556cb236c2bc864192f604d6f1f0532e77aefa5c2d30f89e3543ac7204f38c  model.h
+80f4d55e51155b6ea7723783739d6be2682653473c75764e2415c04c53bfad89  profile.h
+bca5bb86cd7b64220502abb9fd14c28974ff5cf20aab37b586217b6b1a46959e  stream.h
+d1aa7f28cf4cac20d61b25383a08804d0b2b4df918725e249ce67448e9218656  weights-check.h
+72fdc199d0a6207a1b5c3bc4b03e709ce0082064a800dd20acb0ff6d777c0f19  onepass/check.c
+c9d40a2825379e3f545da95e080541cceee2ef2a6a2acb4bad515a665e29f532  onepass/count.c
+4e488b2d1db15b0a438bf95adffe425611c767ed8391964ce8fb4642be6de833  onepass/main.c
+e9e177355df9b4db56ff76e60e07b9df5a9119921bcfb906f67964c912822da5  onepass/plan.c
+78f9628d5394a2a4426a9f23399face2ee093568b54e7db7eb0ef3d82672e4a5  onepass/dot4.h
+79a04a028a8dcc4e655cdf18ce78d39d451b96a63c2a00465c6ee378a704e6c6  onepass/plan.h
+5b7ac025a0bec7c106f872f9e0d538429740a1356e443d36f1deaaf811c4676c  onepass/dot4.S
+9cd54ff14cd288f0dbd743fc57adf6284bbe4dd128aa1ecc60e127a62046920b  onepass/Makefile
+6968e2e714effc2feee6d210e9d8c1bbed159abf20db95ede979c49c30148dd6  onepass/cross.sh
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  /in/model.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  /in/model.a7q4c.sums
+5baa7ff16e4cef4ca0c57c5aaa25f570e2590cc16e06958f9027e76663fc5cf6  /in/prompt.txt
+make: Entering directory '/src/onepass'
+/build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread -static -s -o "/out/bin/a7-qwen-onepass" main.c plan.c ../stream.c ../compact.c dot4.S -lm
+/build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread -static -s -o "/out/bin/check" check.c plan.c ../stream.c ../compact.c dot4.S -lm
+make: Leaving directory '/src/onepass'
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0"
+f93b896e6298e48f0bb131e6b431ed9b901eef39485a0785adea1a5e1ad52194  /out/bin/a7-qwen-onepass
+872fe9294e7f20c889af1a4a745d4be2ecbf7aee3c54e08e00c96c3279b53390  /out/bin/check
+542711e5c01227374a9f88af80e2c5da96738136699f1483c4ba695afb62636c  /out/bin/count

@@ -1,0 +1,5 @@
+width,stream,stride,segments,bytes_each,groups,rows,active_bytes,full_one_row_bytes,next_alignment,next_segment,next_set
+896,x,10640,4,700,5,8,4240,8344,0,2,12
+896,w,504,8,180,5,8,4240,8344,0,8,0
+4864,x,10640,4,700,5,3,3340,45296,0,2,12
+4864,w,2736,3,180,5,3,3340,45296,0,3,0

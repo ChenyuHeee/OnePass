@@ -1,0 +1,4 @@
+Linux aarch64
+max_locked_kib=524288
+memory_max=536870912
+a3bc3e059c0f5c48e14f17cba4beff18503904a511fec4133f75357e7ae4f9bd  model.gguf

@@ -1,0 +1,5 @@
+request,source_round,metric,B_s,E_s,predicted_saving_s,observed_saving_s,observed_minus_predicted_s,relative_to_prediction_pct,predicted_E_s
+pair-B_early-E,1,first_s,5750.234,3048.734,2451.316140,2701.500,250.183860,10.20610,3298.917860
+pair-B_early-E,1,body_s,5722.2632,3019.0175,2451.316140,2703.2457,251.929560,10.27732,3270.947060
+reverse-B_late-E,2,first_s,5722.975,3035.197,2453.257170,2687.778,234.520830,9.55957,3269.717830
+reverse-B_late-E,2,body_s,5694.9358,3007.3361,2453.257170,2687.5997,234.342530,9.55230,3241.678630

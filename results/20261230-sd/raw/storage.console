@@ -1,0 +1,9 @@
+path: OK
+archive=a7bench.IpKoHC.storage.onepass
+5f6465d2ff8a60edb548c3a01077d12dacd5efd4961718d3365916adf83bf38b  path
+0aa844fcc6d7a471d88ab5a2bc54d674411ba2b9b2083d3db05f3adc50d05e7e  storage.sh
+start path 1798605816
+io pass=2 design=stock state=mismatch errno=0 rows_per_call=1040 calls=64 payload=33546240 read_s=8.803008 cpu_s=3.323812 verify_s=1.459753 bad_rows=4 advice_errors=0 mmc_reads=515 mmc_sectors=65792 mmc_ms=12563 mmc_written=0
+exit rc=0 epoch=1798605875
+c0d401f0ba2a65d89a4de49754630eee156cfaac6ce1158b10399bb19b054144  storage-path.txt
+storage complete storage

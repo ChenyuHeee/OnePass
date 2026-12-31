@@ -1,0 +1,2 @@
+command=/work/bin/flexinfer-cli -am 0.42255 -tp 1 -m /tmp/model.gguf -p 'Once upon' -t 1 -tb 1 -c 512 -b 16 -ub 16 -n 8 -s 1 --temp 0 --repeat-penalty 1 --no-warmup --verbose-prompt --no-display-prompt --simple-io
+rc=0

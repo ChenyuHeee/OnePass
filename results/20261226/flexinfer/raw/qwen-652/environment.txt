@@ -1,0 +1,14 @@
+linux=6.12.72-linuxkit aarch64
+affinity=[0, 1]
+page=4096
+memlock=(536870912, 536870912)
+memory.max=536870912
+memory.swap.max=0
+cpu.max=max 100000
+am=0.652
+repeats=6
+tokens=16
+trace=0
+model.gguf=c88d2f22c7b0bdf49eadf0bf493f0b7ca1f5aee8b19f584991f306583bc6acc0
+llama-cli=df3ac188704ca9d9f842ccd96c36ccbd38bbc67f41c962b941fe1a1b0c1f3bae
+flexinfer-cli=60f4568946264b20077e9341397a781bfd8239ea2a5ca8c76864ba0dacff7b67

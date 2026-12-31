@@ -1,0 +1,10 @@
+1798659310
+word complete word
+rc=0
+exit rc=0 epoch=1798659298
+decode pos=4 input=1 elapsed=90.125 input_tok_s=0.01110 read_mib=201.09 read_s=42.045 wait_s=1.393 matvec_s=66.593 retries=1 fallback_rows=0 reread_mib=0.00
+TOKEN 279 top 279:15.2466 1052:15.0326 304:14.9678 358:14.6586 264:14.5476
+done generated=4 total_s=428.470 first_token_s=161.315 decode_tok_s=0.01123 peak_rss_mib=69.57
+exit rc=0 epoch=1798659298
+MemAvailable:     106540 kB
+SwapFree:          65532 kB

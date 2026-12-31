@@ -1,0 +1,18 @@
+case program=new epoch=1798638892 swappiness=60 readahead_kib=128
+args --profile --new 2 --cold --fallback /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c 12522 5193 264 882 11 1052 572 264 2632 3743 6941 47290 879 10245 311 1486 304 279 13551 13 3776 39698 6556 11 1340 1730 264 13673 22360 3745 1212 279 2310 23268 4916 13 27368 432 572 264 2415 448 264 2518 6774 29388 279 14796 13 47290 19375 264 27874 304 1059 8968 323 738 700 311 1477 279 8177 31626
+onepass prompt=64 outputs=2 body=67108864 head=0 slab=2796200 scratch=2237696 arena=69346560 reserve=8388608 planned=490182336 gap=11968
+snapshot phase=start pos=0 MemFree=107064 MemAvailable=107492 Cached=3800 SwapFree=65532 Dirty=0 AnonPages=488 VmHWM=132 VmRSS=132 RssAnon=0 RssFile=0 VmPTE=12 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0 mmc_reads=30277 mmc_sectors=2822905 mmc_written=554 zram_orig=4096 zram_compr=52 zram_used=4096
+ready estimate=77009280 tile_kib=512 layout=whole-rows prefetch=double-buffer
+snapshot phase=ready pos=0 MemFree=99036 MemAvailable=103400 Cached=7732 SwapFree=65532 Dirty=0 AnonPages=4392 VmHWM=3972 VmRSS=3972 RssAnon=3840 RssFile=0 VmPTE=20 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0 mmc_reads=30343 mmc_sectors=2830801 mmc_written=554 zram_orig=4096 zram_compr=52 zram_used=4096
+prefill pos=0 input=64 elapsed=5721.391 input_tok_s=0.01119 read_mib=264.98 read_s=92.839 wait_s=0.149 matvec_s=5229.057 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=0 read_bytes=277853184 hit_bytes=0 cached=65524032 kv_used=1572864 slack=11968 check_s=17.7154 advice_errors=0 vocab_s=26.4548 logits=9859132d50749fb2
+layers_s pos=0 241.6359 237.2689 237.1449 237.1577 237.1243 236.9208 237.2057 237.1087 237.1398 237.0905 237.1614 236.9158 237.3154 237.1418 237.1491 237.4087 237.0996 237.0904 237.1644 236.8709 236.8127 236.9503 237.0121 237.0460
+snapshot phase=prefill pos=0 MemFree=28052 MemAvailable=34752 Cached=10016 SwapFree=65532 Dirty=0 AnonPages=73152 VmHWM=72708 VmRSS=72708 RssAnon=72576 RssFile=0 VmPTE=80 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0 mmc_reads=34662 mmc_sectors=3373707 mmc_written=556 zram_orig=4096 zram_compr=52 zram_used=4096
+TOKEN 13 top 13:20.4173 382:18.8929 11:17.9295 553:17.4198 0:17.3620
+decode pos=64 input=1 elapsed=113.293 input_tok_s=0.00883 read_mib=202.49 read_s=71.923 wait_s=2.968 matvec_s=77.871 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=64 read_bytes=212329152 hit_bytes=65524032 cached=65499840 kv_used=1597440 slack=11584 check_s=17.4099 advice_errors=0 vocab_s=26.8124 logits=9ad1cd68d7455072
+layers_s pos=64 3.6720 3.5729 3.5775 3.5984 3.5738 3.6687 3.5896 3.7321 3.5886 3.5802 3.5855 3.5779 3.5753 3.5913 3.5971 3.7317 3.5645 3.5674 3.5903 3.5814 3.5750 3.5968 3.5943 3.5984
+snapshot phase=decode pos=64 MemFree=22704 MemAvailable=34740 Cached=15344 SwapFree=65532 Dirty=0 AnonPages=73148 VmHWM=72708 VmRSS=72708 RssAnon=72576 RssFile=0 VmPTE=80 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0 mmc_reads=38396 mmc_sectors=3795845 mmc_written=556 zram_orig=4096 zram_compr=52 zram_used=4096
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=5836.344 first_token_s=5722.975 decode_tok_s=0.00882 peak_rss_mib=71.00
+exit rc=0 epoch=1798644730

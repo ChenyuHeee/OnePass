@@ -1,0 +1,10 @@
+1798654610
+start s1 1798654602
+snapshot phase=ready pos=0 MemFree=97456 MemAvailable=102944 Cached=8584 SwapFree=65532 Dirty=0 AnonPages=4432 VmHWM=3972 VmRSS=39
+Name:	sector
+State:	R (running)
+VmRSS:	    8068 kB
+VmSwap:	       0 kB
+   54817       91  5771781  1393874      147     2473     2667    13930        0   721920  1407804        0        0        0        0        0        0
+MemAvailable:      98456 kB
+SwapFree:          65532 kB

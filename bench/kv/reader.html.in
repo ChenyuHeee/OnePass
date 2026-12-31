@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐层看权重与 KV · Qwen A7</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafaf7;--ink:#142932;--dim:#52656c;--line:#c9d3d3;--faint:#e5ebe9;--first:#546d9c;--second:#007266;--kv:#a35423;--hot:#e7f2ee}
+@media(prefers-color-scheme:dark){:root{--bg:#111d22;--ink:#f1f5f4;--dim:#b4c5cb;--line:#37494e;--faint:#26363e;--first:#9bb8ec;--second:#65d9c0;--kv:#f0aa80;--hot:#163837}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:28px clamp(14px,4.8vw,52px) 50px;margin:auto}
+a,summary{color:var(--second);text-underline-offset:3px}
+header,footer,.controls,.legend,.keys,.budget{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+header,.tag,footer{color:var(--dim);font-size:13px}
+header{border-bottom:2px solid var(--ink);padding-bottom:11px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4.2vw,42px);font-weight:680;line-height:1.25;letter-spacing:-.04em;margin:22px 0 9px}
+h2{font-size:clamp(19px,2.8vw,25px);font-weight:640;letter-spacing:-.02em;margin-bottom:5px}
+p{color:var(--dim);max-width:82ch}
+strong{color:var(--ink);font-weight:620}
+section,footer{border-top:1px solid var(--line);padding-top:22px;margin-top:32px}
+.tag{display:block;margin-bottom:6px;color:var(--second);font:600 12px/1.7 ui-monospace,monospace;letter-spacing:.05em}
+button,select{font:inherit;color:inherit;min-height:38px;border:1px solid var(--line);border-radius:5px;padding:7px 10px;background:var(--bg);cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--second);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.controls,.keys,.legend,.budget{justify-content:flex-start}
+.controls{margin:13px 0;gap:8px}
+.keys{gap:6px 16px;font-size:14px}
+select{margin:0 4px;max-width:100%}
+#pool{display:flex;background:var(--faint);height:16px;margin:17px 0 7px}
+#pool span{display:block}
+.budget,.legend,.links,.sub{font-size:13px;color:var(--dim)}
+#readout{margin-top:10px}
+.legend{margin:18px 0 5px}
+.legend span:before,.budget span:before{content:"";width:10px;height:10px;margin-right:6px;display:inline-block;background:var(--color)}
+#filters{min-height:44px}
+#summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-top:10px;font-size:14px}
+#summary strong{color:var(--second)}
+#head,.line{display:grid;grid-template-columns:45px minmax(70px,1fr) 90px 90px 105px;gap:14px;align-items:center;text-align:right}
+#head{font-size:12px;padding:6px 8px;color:var(--dim)}
+#head span:first-child,.line span:first-child{text-align:left}
+.line{width:100%;border:0;border-radius:0;border-bottom:1px solid var(--faint);padding:4px 8px;font-size:14px;min-height:33px}
+.line[aria-pressed=true],.line:hover{background:var(--hot);color:var(--ink)}
+.line[aria-pressed=true] span:first-child:after{content:" •";color:var(--second)}
+.line span:nth-child(3){color:var(--first)}
+.line span:nth-child(4){color:var(--second)}
+.pair{display:grid;gap:2px}
+.pair i{display:block;height:6px;background:var(--first)}
+.pair i+i{background:var(--second)}
+.stack{display:flex;height:12px}
+.stack i{background:var(--first)}
+.stack i+i{background:var(--second)}
+.stack i+i+i{background:var(--kv)}
+.packed>span:last-child{color:var(--kv)}
+#cohortBox{margin:12px 0}
+#splitTable tr:nth-child(1),#splitTable tr:last-child{color:var(--dim)}
+#splitTable thead tr:first-child{color:var(--ink)}
+#blockNote,.links,.sub{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin-top:10px}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:13px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+#sets{margin:12px 0}
+#checkTable small{display:block;font-size:12px;color:var(--dim)}
+#holdLine{margin-top:13px}
+@media(max-width:610px){
+body{font-size:14px}main{padding-top:16px}
+.controls button{font-size:13px;padding:5px 8px}
+#head,.line{grid-template-columns:28px minmax(45px,1fr) 49px 49px 58px;gap:5px;padding-inline:1px}
+#head,.line,td,th,.legend,.budget{font-size:12px}
+.keys label{display:flex;align-items:center;justify-content:space-between;width:100%}
+th,td{padding:7px 2px}
+table{line-height:1.4}
+}
+@media(max-width:375px){th,td{font-size:11px}.keys select{max-width:69%}}
+@media(pointer:coarse){button,select,.line{min-height:44px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../report.html">← B0–B6 与 FlexInfer</a><span>Qwen2.5-0.5B　/　24 层</span></header>
+<h1>逐层看权重与 KV</h1>
+<p>每个 Transformer 层约有 8.00 MiB 矩阵权重。每新增一个位置，每层还要保存 1 KiB 的 FP32 键和值。共用 64 MiB 时，哪一层先让出权重，和哪一层的 KV 需要更高精度，是两个可以分别验证的问题。</p>
+<section aria-labelledby="viewTitle">
+<span class="tag">01　逐层比较</span>
+<h2 id="viewTitle">每层怎样分配常驻权重、K 和 V</h2>
+<div class="controls" aria-label="切换分层指标">
+<button type="button" id="split" aria-pressed="true">权重与 K、V</button>
+<button type="button" id="weights" aria-pressed="false">两种权重放置</button>
+<button type="button" id="timing" aria-pressed="false">A7 实测耗时</button>
+<button type="button" id="selection" aria-pressed="false">筛选后的注意力</button>
+</div>
+<div id="filters">
+<div id="cfgSplit" class="keys">
+<label>1,024 个位置 <select id="mask">
+<option value="control">全精度对照</option>
+<option value="keys">仅 K 存为 BF16</option>
+<option value="values">仅 V 存为 BF16</option>
+<option value="early">前 12 层 BF16</option>
+<option value="late">后 12 层 BF16</option>
+<option value="low" selected>单项 KL 较低的 24 项</option>
+<option value="high">单项 KL 较高的 24 项</option>
+<option value="all">全部 BF16</option>
+</select></label>
+<a href="#evidence">比较生成结果 ↓</a>
+</div>
+<div id="cfg" class="keys" hidden>
+<label>位置数 <select id="n"><option>4</option><option>65</option><option>72</option><option>256</option><option>512</option><option selected>1024</option></select></label>
+<label>KV 存储 <select id="storage"><option value="control">全层 FP32</option><option value="bf16-middle">仅 8–10 层 BF16</option><option value="bf16-all">全层 BF16</option></select></label>
+</div>
+<div id="cfgIndex" class="keys" hidden><label>输入 <select id="which"><option value="story">故事 · 65–72</option><option value="ledger">短台账 · 249–256</option><option value="register">长台账 · 1,017–1,024</option><option value="voyage" selected>观测日记 · 1,017–1,024</option></select></label></div>
+<div id="poolBox">
+<div id="pool" role="img"></div><div class="budget" id="budget"></div>
+</div>
+<p id="readout"></p>
+</div>
+<div class="legend" id="legend"></div>
+<div id="summary" aria-live="polite"></div>
+<div id="head"></div>
+<div id="layers" aria-label="点选层查看数据"></div>
+<p id="blockNote" class="sub"></p>
+<p class="links"><a href="split/by-layer.csv">权重与行宽</a> · <a href="weights/by-layer.csv">权重放置</a> · <a href="weights/distribution.csv">全部位置</a> · <a href="layer-board.csv">实板分层耗时</a> · <a href="layer-index.csv">分层筛选</a> · <a href="sensitivity.csv">单层干预</a></p>
+</section>
+<section>
+<span class="tag">02　Mac 上的选择实验</span>
+<h2>选中少量位置，还会触及多少块</h2>
+<p>每层的四个相邻位置共享一个 4 KiB 逻辑块，包括 K、V 和两个 KV 头。逐头选行后合并 14 组候选，或先把每个头的近似注意力概率加到对应块上，再共同选块。两者均用原始 K 精排。</p>
+<div class="keys" id="sets"><label>输入 <select id="example"><option value="register">英文长台账</option><option value="voyage">中文观测日记</option><option value="ledger">英文短台账</option><option value="story">故事</option></select></label></div>
+<div id="indexTable"></div>
+<p class="sub">候选和保留是每头的位置数，共同选块按完整块取整，末块可能未填满。块覆盖与召回在相同的完整注意力轨迹上计算。生成前缀记录自由解码最初连续相同的步数，首个预填充输出不计入。ΔNLL 使用固定历史，越小越接近或超过参考目标的原概率。</p>
+<p class="links"><a href="plans.csv">50 组访问计划</a> · <a href="quality.csv">解码对照</a> · <a href="masks/">逐层位图</a></p>
+</section>
+<section>
+<span class="tag">03　冻结层选择后复核</span>
+<h2>改用 BF16 保存 KV，生成会不会变化</h2>
+<p>先看过探索样本，再固定第 8–10 层。下表四条新输入各有 1,016 个位置，先完整预填充，再把相同的前缀写入不同精度的共享池。保留全部位置，统计后续最多 8 步。</p>
+<div id="checkTable"></div>
+<p id="holdLine"></p>
+<p class="links"><a href="holdout/README.md">预先固定的比较方法</a> · <a href="holdout.csv">逐次结果</a> · <a href="joint.csv">探索样本</a> · <a href="holdout/raw/">新输入原始日志</a></p>
+</section>
+<section id="evidence">
+<span class="tag">04　等容量复核</span>
+<h2>同样释放 6 MiB，哪些层适合降低精度</h2>
+<p>在两条输入上分别降低每一层的 K 或 V 精度，按词表分布的 KL 变化从小到大排列 48 项。中间六行各压缩 24 项，KV 均占 18 MiB，驻留权重相同。首尾两行提供容量对照。</p>
+<div class="keys" id="cohortBox"><label>输入组 <select id="cohort"><option value="evaluation">另四条复核输入</option><option value="calibration">用于排序的两条输入</option></select></label></div>
+<div id="splitTable" aria-live="polite"></div>
+<p id="splitResult" class="sub"></p>
+<p class="sub">KL 和总变差均在固定参考历史下计算，越小表示分布越接近。首选一致按步计数。自由生成按完整 8 步都相同的输入条数计数。四条复核输入已在上一节使用。这些短续写无法反映综合任务质量。</p>
+<p class="links"><a href="split/DESIGN.md">比较方法</a> · <a href="split/ranking.csv">逐项排序</a> · <a href="split/summary.csv">两组汇总</a> · <a href="split/trials.csv">完整对照</a> · <a href="#viewTitle">回到逐层放置 ↑</a></p>
+</section>
+<section id="probe" hidden>
+<span class="tag">05　A7 单层测量</span>
+<h2>同一组 K 和 V，七个查询头一起遍历</h2>
+<p>表中为一次第 1 层注意力的毫秒数，四轮取中位数。输入由八个 token 重复构成，使用原模型投影与位置编码。只计 QK、softmax 和 V 加权求和。BF16 解包计时，构建和写入 KV 另计。</p>
+<div id="kernelTable"></div>
+<p class="sub">每种精度分别比对逐头与合并遍历的全部 896 个输出值。不同精度间存在数值差异。这里的耗时不含权重读取、矩阵投影和词表计算。</p>
+<p class="links"><a href="kernel/board/kv-kernel.txt">原始计时</a> · <a href="kernel/medians.csv">中位数</a> · <a href="kernel/pairs.csv">同轮差值</a></p>
+</section>
+<footer><span>独立原型　/　主实验程序与测量保持原样</span><a href="README.md">定义与限制</a><a href="../../../bench/kv/README.md">复现步骤</a></footer>
+</main>
+<script>
+const data=@@TABLES@@;
+const el=id=>document.getElementById(id);
+const mib=x=>(x/1048576).toFixed(2);
+const pct=x=>(x*100).toFixed(1)+"%";
+const signed=x=>(x>0?"+":"")+x.toFixed(4);
+const sum=xs=>xs.reduce((s,x)=>s+x,0);
+const item=(color,t)=>'<span style="--color:var(--'+color+')">'+t+'</span>';
+const cell=(row,tag)=>'<tr>'+row.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>';
+const table=(headers,rows)=>'<table><thead>'+cell(headers,'th')+'</thead><tbody>'+rows.map(r=>cell(r,'td')).join('')+'</tbody></table>';
+const queries={story:[16,4],ledger:[64,16],register:[256,64],voyage:[256,64]};
+const modes=['split','weights','timing','selection'];
+let mode='split',focusLayer=9;
+function show(){
+ const weights=mode==='weights',time=mode==='timing',split=mode==='split';
+ for(const k of modes) el(k).setAttribute('aria-pressed',String(k===mode));
+ el('cfgSplit').hidden=!split;
+ el('cfg').hidden=!weights;
+ el('poolBox').hidden=!weights&&!split;
+ el('cfgIndex').hidden=mode!=='selection';
+ let labels,values,limit,fmt,foot,detail,subtitle,note,heads;
+ if(split){
+  const key=el('mask').value;
+  values=data.split[key];
+  const [w,kv,total,evict]=data.cohorts.evaluation[key].slice(6);
+  const k=sum(values.map(x=>x[1])),v=sum(values.map(x=>x[2]));
+  const parts=[['first','权重',w],['second','K',k],['kv','V',v],['faint','余量',67108864-w-kv]];
+  const unit=x=>mib(x)+' MiB';
+  el('pool').innerHTML=parts.map(([color,,size])=>'<span style="background:var(--'+color+');width:'+size/671088.64+'%"></span>').join('');
+  el('pool').setAttribute('aria-label',parts.map(([,name,size])=>name+' '+unit(size)).join('，'));
+  el('budget').innerHTML=parts.map(([color,name,size])=>item(color,name+' '+unit(size))).join('');
+  subtitle='每层怎样分配常驻权重、K 和 V';
+  note='64 MiB 共享池，保留全部位置。B6 原顺序驱逐 '+evict+' 片。最后一步需流式读取 '+unit(total)+' 矩阵，含 73.03 MiB 词表。';
+  labels=['权重','K','V'];heads=['常驻 MiB','K 精度','V 精度'];
+  fmt=mib;limit=4194304;foot='层内常驻量 · 同一尺度';
+  detail=([w,k,v])=>{
+   const [a,b]=data.scores[focusLayer-1];
+   return '矩阵还需读取 '+unit(8386560-w)+'，K '+k/1024+' KiB，V '+v/1024+' KiB。仅降低此层 K 或 V 的精度时，平均 KL 分别为 '+a.toFixed(6)+' 和 '+b.toFixed(6)+'。';
+  };
+  el('blockNote').textContent='横条叠加权重、K、V 的实际字节数，满宽为 4 MiB。单项 KL 来自两条排序用输入，只衡量单独改变该项时的概率变化。此处为 Mac 解码实验。';
+ }else if(weights){
+  const n=+el('n').value, code=n+'-'+el('storage').value;
+  const [w,kv,res,total,s1,s2,g1,g2]=data.d[code];
+  const used=mib(w)+' MiB 权重　'+mib(res)+' MiB 预留给 KV';
+  el('pool').innerHTML='<span style="background:var(--second);width:'+w/671088.64+'%"></span><span style="background:var(--kv);width:'+res/671088.64+'%"></span>';
+  el('pool').setAttribute('aria-label',used);
+  el('budget').innerHTML=item('second','权重 '+mib(w)+' MiB')+item('kv','KV 预留 '+mib(res)+' MiB')+item('faint','余量 '+mib(67108864-w-res)+' MiB');
+  subtitle='同一预算下，每一层需要读多少权重';
+  note='两种放置方式每步都需流式读取 '+mib(total)+' MiB 矩阵。各层最大与最小读量之差从 '+mib(g1)+' 变为 '+mib(g2)+' MiB，文件区段从 '+s1+' 变为 '+s2+' 段。';
+  labels=['按分片轮换','按常驻字节分配']; heads=['轮换','按字节','KV 用量'];
+  values=data.allocation[code].map(([a,b,k])=>[a,b,(k/1024)+' KiB']);
+  fmt=mib;limit=8388608;foot='分层流式权重 · MiB';
+  detail=([a,b,k])=>'权重常驻 '+mib(8386560-a)+' → '+mib(8386560-b)+' MiB，流式读取 '+mib(a)+' → '+mib(b)+' MiB，KV '+k+'。';
+  el('blockNote').textContent='按原始 B6 分片顺序与实际大小计算。各位置的两种放置方式保留相同的总字节数。横条最大值为 8 MiB。总读量另含输出词表 73.03 MiB。未计重试和操作系统预读。';
+ }else if(time){
+  subtitle='在 A7 上写到第 65 个位置时';
+  note='64 个输入，两个输出。第 1 层计时含解码准备，词表单计。各层取已收齐的 '+data.repeats+' 轮配对中位数。';
+  labels=['B4 静态分配','B6 弹性共享'];heads=['B4 秒','B6 秒','B6 读量'];
+  values=data.steps.deep4.map((a,i)=>[a[1],data.steps.deep6[i][1],mib(data.steps.deep6[i][0])]);
+  fmt=x=>x.toFixed(2);limit=Math.ceil(Math.max(...values.flatMap(x=>x.slice(0,2))));
+  foot='完整一层耗时 · 秒';
+  detail=([a,b])=>{const f=data.steps.deep4[focusLayer-1],s=data.steps.deep6[focusLayer-1];return 'B4 '+fmt(a)+' 秒，B6 '+fmt(b)+' 秒。权重读量 '+mib(f[0])+' → '+mib(s[0])+' MiB。每层 KV 实用 65 KiB，预留 '+f[5]/1024+' → '+s[5]/1024+' KiB。';};
+  el('blockNote').textContent='两者均用完整 FP32 注意力。B6 读量按分片放置计算，单位 MiB。层内包含矩阵、注意力和读取等待。读卡计数仅在整次前向边界采集。';
+ }else{
+  const name=el('which').value,[r,k]=queries[name];
+  subtitle='同一个候选预算下，每层保留多少概率';
+  labels=['逐头选行','全层共同选块'];heads=['逐头','共同','选行触块'];
+  note='每头最多 '+r+' 个候选，精排保留 '+k+' 个。概率质量按 8 个解码步、每步 14 个头平均。';
+  values=data.index[name].map(x=>[x[5],x[7],pct(x[4])]);
+  fmt=pct;limit=1;foot='保留的完整注意力概率';
+  detail=([a,b])=>{const x=data.index[name][focusLayer-1];return '保留概率 '+pct(a)+' → '+pct(b)+'，触块 '+pct(x[4])+' → '+pct(x[6])+'。仅此层改存 BF16 后，固定历史首选 ID 一致 '+x[0]+'/8，ΔNLL '+signed(x[1])+'。';};
+  el('blockNote').textContent='触块指合并 14 个查询头后覆盖的 B6 逻辑块比例。概率和召回来自完整注意力的同一条轨迹。它们无法直接给出读卡量或答案正确率。';
+ }
+ el('viewTitle').textContent=subtitle;
+ el('readout').textContent=note;
+ el('legend').innerHTML=item('first',labels[0])+item('second',labels[1])+(split?item('kv',labels[2]):'');
+ el('head').innerHTML=['层',foot,...heads].map(x=>'<span>'+x+'</span>').join('');
+ el('summary').innerHTML='<strong>第 '+focusLayer+' 层</strong>　'+detail(values[focusLayer-1]);
+ const box=el('layers');
+ values.forEach(([a,b,c],i)=>{
+  let btn=box.children[i];
+  if(!btn){
+   btn=document.createElement('button');btn.type='button';btn.className='line';
+   btn.addEventListener('click',()=>{focusLayer=i+1;show();});box.append(btn);
+  }
+  btn.setAttribute('aria-pressed',String(i+1===focusLayer));
+  btn.className=split?'line packed':'line';
+  if(split){
+   const prec=x=>x===524288?'FP32':'BF16';
+   const stack=[a,b,c].map(x=>'<i style="width:'+100*x/limit+'%"></i>').join('');
+   btn.setAttribute('aria-label','第 '+(i+1)+' 层，权重常驻 '+fmt(a)+' MiB，K '+prec(b)+'，V '+prec(c));
+   btn.innerHTML='<span>'+(i+1)+'</span><span aria-hidden="true" class="stack">'+stack+'</span><span>'+fmt(a)+'</span><span>'+prec(b)+'</span><span>'+prec(c)+'</span>';
+   return;
+  }
+  btn.setAttribute('aria-label','第 '+(i+1)+' 层，'+labels[0]+' '+fmt(a)+'，'+labels[1]+' '+fmt(b)+'，'+heads[2]+c);
+  btn.innerHTML='<span>'+(i+1)+'</span><span aria-hidden="true" class="pair"><i style="width:'+(100*a/limit)+'%"></i><i style="width:'+(100*b/limit)+'%"></i></span><span>'+fmt(a)+'</span><span>'+fmt(b)+'</span><span>'+c+'</span>';
+ });
+}
+function selectPlan(){
+ const name=el('example').value;
+ const list=data.quality.filter(x=>x[0]===name).map(row=>{
+  const [s,method,r,k,prefix,steps,dnll]=row;
+  const plan=data.plans.find(x=>x[0]===s&&x[1]===method&&x[2]===r&&x[3]===k);
+  return [(method==='rows'?'逐头':'共同')+' '+r+'→'+k,pct(plan[4]),pct(plan[6]),pct(plan[5]),prefix+'/'+steps,signed(dnll)];
+ });
+ el('indexTable').innerHTML=table(['候选→保留','触块','召回','概率','前缀','ΔNLL'],list);
+}
+function hold(){
+ const labels={museum:'博物馆手册',radio:'电台对话',garden:'花园日志',tests:'代码测试'};
+ const rows=Object.keys(labels).map(name=>{
+  const [a,b]=['bf16-middle','bf16-all'].map(k=>data.checks.find(x=>x[0]===name&&x[1]===k));
+  return [labels[name],a[3]+'/'+a[2],signed(a[4]),b[3]+'/'+b[2],signed(b[4])];
+ });
+ el('checkTable').innerHTML=table(['新输入','三层前缀','三层 ΔNLL','全层前缀','全层 ΔNLL'],rows);
+ const summary=['bf16-middle','bf16-all'].map(k=>data.checks.filter(x=>x[1]===k));
+ const same=x=>x.filter(r=>r[3]===r[2]).length;
+ el('holdLine').textContent='在 '+summary[0][0][2]+' 步自由解码中，三层与全层分别有 '+same(summary[0])+' 条和 '+same(summary[1])+' 条输入的输出全部一致。最后一步比 FP32 分别多留 '+mib(summary[0][0][6])+' 和 '+mib(summary[1][0][6])+' MiB 权重。';
+}
+function cohort(){
+ const label={control:'FP32',keys:'全部 K',values:'全部 V',early:'前 12 层',late:'后 12 层',low:'低 KL 组',high:'高 KL 组',all:'全 BF16'};
+ const group=el('cohort').value;
+ const rows=Object.entries(label).map(([key,name])=>{
+  const [kl,tv,hits,n,match,count]=data.cohorts[group][key];
+  return [name,kl.toFixed(6),(100*tv).toFixed(2)+'%',hits+'/'+n,match+'/'+count];
+ });
+ el('splitTable').innerHTML=table(['存储方案','平均 KL','总变差','首选一致','自由生成'],rows);
+ el('splitResult').textContent=group==='evaluation'?'低 KL 组压缩了 11 层的 K 和 13 层的 V。四条复核输入上，这一组合的平均 KL 最低。只压 K 也保持了全部首选 ID。':'用于排序的两条输入中，低 KL 组在观测日记第 5 步改变了输出。单项影响不能直接相加来预测组合结果。';
+}
+for(const k of modes) el(k).addEventListener('click',()=>{mode=k;show()});
+for(const k of ['n','storage','which','mask'])el(k).addEventListener('change',show);
+el('example').addEventListener('change',selectPlan);
+el('cohort').addEventListener('change',cohort);
+show();selectPlan();hold();cohort();
+if(data.perf.length){
+ el('probe').hidden=false;
+ el('kernelTable').innerHTML=table(['位置','FP32 逐头','FP32 合并','BF16 逐头','BF16 合并'],data.perf.map(r=>[r[0],...r.slice(1).map(x=>x.toFixed(2))]));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+candidate=stock
+1 stock ok
+1 aligned ok
+1 direct ok
+2 direct ok
+2 aligned ok
+2 stock mismatch

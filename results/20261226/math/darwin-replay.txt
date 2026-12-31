@@ -1,0 +1,76 @@
+probe name=darwin-replay mode=replay
+ready init_s=0.008 cache_mib=63.75 tile_kib=512 tile_count=603 prefetch=double-buffer dot=fixed format=compact36 context=32 batch=4 budget_mib=80
+plan policy=B3 fill=eager cold=0 cache_tiles=151 cache_payload=66731328 pool_bytes=0 estimate=76095960 preload_bytes=66843968 preload_s=0.0069 runner=852088 tile_index=28944 table_bytes=3649480
+first_math_diff name=expf call=316 a=3efa2b89 b=00000000 local=3fd0a5a0 rv32=3fd0a59f
+prefill pos=0 input=2 elapsed=0.185 input_tok_s=10.78685 read_mib=201.34 read_s=0.011 wait_s=0.000 matvec_s=0.154 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=0 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=49152 kv_pool=0 evicted=0 check_s=0.0241 advice_errors=453 vocab_s=0.0312 logits=aa924581a8eecdee
+layers_s pos=0 0.0060 0.0064 0.0060 0.0062 0.0067 0.0062 0.0066 0.0062 0.0064 0.0064 0.0065 0.0064 0.0064 0.0064 0.0064 0.0064 0.0064 0.0064 0.0066 0.0067 0.0067 0.0067 0.0068 0.0066
+TOKEN 264 top 264:20.7093 458:16.6358 279:16.2754 4102:13.2884 5193:12.6981
+decode pos=2 input=1 elapsed=0.115 input_tok_s=8.70004 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.089 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=2 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=73728 kv_pool=0 evicted=0 check_s=0.0228 advice_errors=905 vocab_s=0.0299 logits=c552ec96c55fdeeb
+layers_s pos=2 0.0037 0.0036 0.0036 0.0037 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0034 0.0036 0.0037 0.0035 0.0035 0.0035 0.0035 0.0034 0.0035 0.0035
+TOKEN 882 top 882:20.5944 4102:14.0608 10464:13.1347 1459:12.8244 3887:12.7687
+decode pos=3 input=1 elapsed=0.110 input_tok_s=9.11104 read_mib=201.34 read_s=0.011 wait_s=0.000 matvec_s=0.084 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=3 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=98304 kv_pool=0 evicted=0 check_s=0.0219 advice_errors=1357 vocab_s=0.0285 logits=2d7ea7f3927dfe2e
+layers_s pos=3 0.0034 0.0036 0.0036 0.0034 0.0033 0.0032 0.0034 0.0034 0.0034 0.0034 0.0033 0.0033 0.0033 0.0033 0.0033 0.0036 0.0033 0.0033 0.0034 0.0034 0.0034 0.0034 0.0034 0.0034
+TOKEN 11 top 11:17.5619 3837:15.8506 304:15.6688 358:14.8702 1052:14.1646
+decode pos=4 input=1 elapsed=0.115 input_tok_s=8.72958 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.088 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=4 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=122880 kv_pool=0 evicted=0 check_s=0.0229 advice_errors=1809 vocab_s=0.0301 logits=09512081f0414b2b
+layers_s pos=4 0.0037 0.0034 0.0033 0.0037 0.0035 0.0034 0.0035 0.0035 0.0035 0.0034 0.0035 0.0034 0.0033 0.0033 0.0034 0.0035 0.0033 0.0035 0.0038 0.0033 0.0038 0.0038 0.0033 0.0044
+TOKEN 279 top 279:15.2466 1052:15.0326 304:14.9678 358:14.6586 264:14.5476
+decode pos=5 input=1 elapsed=0.112 input_tok_s=8.89039 read_mib=201.34 read_s=0.012 wait_s=0.000 matvec_s=0.087 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=5 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=147456 kv_pool=0 evicted=0 check_s=0.0224 advice_errors=2261 vocab_s=0.0301 logits=78123ddbc80f45a6
+layers_s pos=5 0.0035 0.0035 0.0035 0.0032 0.0032 0.0032 0.0035 0.0034 0.0033 0.0035 0.0034 0.0033 0.0037 0.0035 0.0033 0.0037 0.0034 0.0033 0.0037 0.0033 0.0034 0.0037 0.0034 0.0035
+TOKEN 1879 top 1879:14.1816 9237:12.8310 6290:12.2816 8513:12.2125 7042:12.1668
+decode pos=6 input=1 elapsed=0.114 input_tok_s=8.77162 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.087 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=6 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=172032 kv_pool=0 evicted=0 check_s=0.0230 advice_errors=2713 vocab_s=0.0295 logits=a2c14797e6935cba
+layers_s pos=6 0.0032 0.0035 0.0035 0.0035 0.0035 0.0035 0.0038 0.0036 0.0035 0.0035 0.0035 0.0034 0.0035 0.0035 0.0035 0.0036 0.0035 0.0034 0.0037 0.0035 0.0034 0.0037 0.0035 0.0035
+TOKEN 572 top 572:21.0633 594:19.7048 315:18.8631 1030:17.8561 24472:16.4767
+decode pos=7 input=1 elapsed=0.110 input_tok_s=9.07738 read_mib=201.34 read_s=0.011 wait_s=0.000 matvec_s=0.084 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=7 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=196608 kv_pool=0 evicted=0 check_s=0.0222 advice_errors=3165 vocab_s=0.0285 logits=4cf79b9c5baab4d0
+layers_s pos=7 0.0035 0.0034 0.0034 0.0035 0.0034 0.0035 0.0035 0.0034 0.0035 0.0035 0.0033 0.0033 0.0033 0.0034 0.0033 0.0033 0.0033 0.0034 0.0035 0.0033 0.0033 0.0033 0.0036 0.0035
+TOKEN 17779 top 17779:17.5674 304:17.0844 10199:16.8875 264:16.7820 537:16.2150
+decode pos=8 input=1 elapsed=0.115 input_tok_s=8.71847 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.088 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=8 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=221184 kv_pool=0 evicted=0 check_s=0.0229 advice_errors=3617 vocab_s=0.0297 logits=6ccddb928244fae3
+layers_s pos=8 0.0034 0.0036 0.0036 0.0034 0.0037 0.0035 0.0034 0.0038 0.0036 0.0035 0.0034 0.0037 0.0035 0.0034 0.0036 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0034 0.0036 0.0037
+TOKEN 1119 top 1119:24.5651 1948:19.9344 553:19.7271 304:19.6498 705:19.1684
+decode pos=9 input=1 elapsed=0.112 input_tok_s=8.92690 read_mib=201.34 read_s=0.011 wait_s=0.000 matvec_s=0.086 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=9 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=245760 kv_pool=0 evicted=0 check_s=0.0225 advice_errors=4069 vocab_s=0.0292 logits=11d6c1030289951f
+layers_s pos=9 0.0034 0.0036 0.0036 0.0034 0.0036 0.0035 0.0034 0.0037 0.0035 0.0035 0.0037 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0034 0.0036 0.0035 0.0034 0.0037
+TOKEN 1378 top 1378:19.0294 2326:17.0814 220:16.7544 3040:16.5176 279:15.2447
+decode pos=10 input=1 elapsed=0.113 input_tok_s=8.87831 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.085 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=10 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=270336 kv_pool=0 evicted=0 check_s=0.0238 advice_errors=4521 vocab_s=0.0283 logits=a2b5a8450a1058b4
+layers_s pos=10 0.0032 0.0032 0.0036 0.0037 0.0035 0.0039 0.0034 0.0034 0.0037 0.0034 0.0034 0.0037 0.0035 0.0035 0.0035 0.0033 0.0036 0.0038 0.0033 0.0036 0.0036 0.0033 0.0038 0.0036
+TOKEN 5203 top 5203:18.2768 28035:17.5716 95406:17.4489 65859:17.3048 74112:17.2452
+decode pos=11 input=1 elapsed=0.116 input_tok_s=8.61972 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.089 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=11 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=294912 kv_pool=0 evicted=0 check_s=0.0230 advice_errors=4973 vocab_s=0.0301 logits=27c8af48bb081782
+layers_s pos=11 0.0032 0.0034 0.0037 0.0033 0.0035 0.0036 0.0034 0.0036 0.0037 0.0035 0.0035 0.0036 0.0037 0.0035 0.0037 0.0036 0.0035 0.0037 0.0037 0.0037 0.0037 0.0037 0.0036 0.0036
+TOKEN 25 top 25:21.6530 315:20.3985 11:20.3695 13:20.3194 481:19.0647
+decode pos=12 input=1 elapsed=0.110 input_tok_s=9.10904 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.084 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=12 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=319488 kv_pool=0 evicted=0 check_s=0.0221 advice_errors=5425 vocab_s=0.0276 logits=7e4376f27c147135
+layers_s pos=12 0.0032 0.0032 0.0032 0.0032 0.0032 0.0032 0.0032 0.0034 0.0035 0.0033 0.0035 0.0036 0.0033 0.0037 0.0037 0.0033 0.0038 0.0036 0.0033 0.0039 0.0036 0.0035 0.0037 0.0033
+TOKEN 279 top 279:16.5838 1846:14.3824 70530:13.7835 576:13.4644 362:13.3849
+decode pos=13 input=1 elapsed=0.113 input_tok_s=8.85567 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.087 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=13 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=344064 kv_pool=0 evicted=0 check_s=0.0225 advice_errors=5877 vocab_s=0.0287 logits=feed8f07ba591e1d
+layers_s pos=13 0.0034 0.0034 0.0034 0.0035 0.0034 0.0035 0.0037 0.0035 0.0035 0.0035 0.0035 0.0036 0.0035 0.0035 0.0036 0.0035 0.0035 0.0035 0.0036 0.0035 0.0035 0.0033 0.0034 0.0035
+TOKEN 70530 top 70530:13.9048 1661:13.4675 7684:13.4337 6174:13.3364 330:12.4248
+decode pos=14 input=1 elapsed=0.109 input_tok_s=9.19135 read_mib=201.34 read_s=0.010 wait_s=0.000 matvec_s=0.083 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=14 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=368640 kv_pool=0 evicted=0 check_s=0.0220 advice_errors=6329 vocab_s=0.0292 logits=3bbe7e18cd4b98a7
+layers_s pos=14 0.0034 0.0034 0.0034 0.0033 0.0033 0.0035 0.0033 0.0032 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0035 0.0033
+TOKEN 323 top 323:24.0213 11:21.0400 879:20.7109 315:20.3623 448:18.8389
+decode pos=15 input=1 elapsed=0.112 input_tok_s=8.95472 read_mib=201.34 read_s=0.011 wait_s=0.000 matvec_s=0.086 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=15 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=393216 kv_pool=0 evicted=0 check_s=0.0223 advice_errors=6781 vocab_s=0.0287 logits=0a561e11ee8e4d8d
+layers_s pos=15 0.0035 0.0035 0.0035 0.0035 0.0035 0.0034 0.0035 0.0035 0.0034 0.0035 0.0035 0.0033 0.0035 0.0035 0.0033 0.0035 0.0035 0.0033 0.0035 0.0035 0.0033 0.0037 0.0035 0.0033
+TOKEN 279 top 279:20.5448 75747:13.9942 22786:13.4566 898:13.3909 20336:12.3428
+decode pos=16 input=1 elapsed=0.111 input_tok_s=9.04355 read_mib=201.34 read_s=0.011 wait_s=0.000 matvec_s=0.085 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=16 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=417792 kv_pool=0 evicted=0 check_s=0.0221 advice_errors=7233 vocab_s=0.0287 logits=ae282ace231e3b0b
+layers_s pos=16 0.0035 0.0035 0.0032 0.0034 0.0034 0.0032 0.0034 0.0034 0.0033 0.0035 0.0035 0.0033 0.0035 0.0034 0.0033 0.0037 0.0035 0.0033 0.0035 0.0035 0.0034 0.0036 0.0033 0.0033
+TOKEN 898 top 898:15.0866 75747:13.1954 348:12.4152 274:12.2426 22786:12.1500
+done generated=16 total_s=1.880 first_token_s=0.194 decode_tok_s=8.89543 peak_rss_mib=71.52
+function name=powf calls=32 differing=0 max_steps=0
+function name=sqrtf calls=832 differing=0 max_steps=0
+function name=cosf calls=544 differing=0 max_steps=0
+function name=sinf calls=544 differing=0 max_steps=0
+function name=expf calls=2035920 differing=12593 max_steps=1
+math_done calls=2037872 recording=0
+exit rc=0

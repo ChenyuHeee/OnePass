@@ -1,0 +1,11 @@
+memory.max=536870912
+memory.swap.max=0
+cpu.max=max 100000
+kernel=6.12.72-linuxkit aarch64
+affinity=[0, 1]
+memlock=(536870912, 536870912)
+pagesize=4096
+model.a7q4c=b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d
+model.a7q4c.sums=9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95
+model.gguf=c88d2f22c7b0bdf49eadf0bf493f0b7ca1f5aee8b19f584991f306583bc6acc0
+order=B0,B3,prefetch,B6,sync,llama B3,B6,B0,llama,prefetch,sync B6,llama,B3,sync,B0,prefetch llama,sync,B6,prefetch,B3,B0 sync,prefetch,llama,B0,B6,B3 prefetch,B0,sync,B3,llama,B6

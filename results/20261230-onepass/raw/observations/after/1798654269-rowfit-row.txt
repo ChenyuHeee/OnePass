@@ -1,0 +1,10 @@
+1798654269
+row complete rowfit
+rc=0
+exit rc=0 epoch=1798654263
+decode pos=64 input=1 elapsed=113.024 input_tok_s=0.00885 read_mib=202.49 read_s=70.114 wait_s=2.942 matvec_s=77.368 retries=4 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=3158.771 first_token_s=3045.672 decode_tok_s=0.00884 peak_rss_mib=71.63
+exit rc=0 epoch=1798654263
+MemAvailable:     106372 kB
+SwapFree:          65532 kB

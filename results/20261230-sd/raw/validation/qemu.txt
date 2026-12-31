@@ -1,0 +1,11 @@
+file name=compact bytes=278344704 statfs_unit=1048576 io_hint=4096
+map name=compact state=unavailable errno=0
+file name=checks bytes=3649504 statfs_unit=1048576 io_hint=4096
+map name=checks state=unavailable errno=0
+window offset=201768960 rows=66560 stride=504 bytes=33546240
+io pass=1 design=stock state=ok errno=0 rows_per_call=1040 calls=64 payload=33546240 read_s=0.009361 cpu_s=0.005217 verify_s=0.009109 bad_rows=0 advice_errors=0 mmc_reads=0 mmc_sectors=0 mmc_ms=0 mmc_written=0
+io pass=1 design=aligned state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=0.006610 cpu_s=0.003547 verify_s=0.008042 bad_rows=0 advice_errors=0 mmc_reads=0 mmc_sectors=0 mmc_ms=0 mmc_written=0
+io pass=1 design=direct state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=0.006328 cpu_s=0.001088 verify_s=0.008172 bad_rows=0 advice_errors=0 mmc_reads=0 mmc_sectors=0 mmc_ms=0 mmc_written=0
+io pass=2 design=direct state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=0.006038 cpu_s=0.001026 verify_s=0.008117 bad_rows=0 advice_errors=0 mmc_reads=0 mmc_sectors=0 mmc_ms=0 mmc_written=0
+io pass=2 design=aligned state=ok errno=0 rows_per_call=1024 calls=65 payload=33546240 read_s=0.006717 cpu_s=0.003791 verify_s=0.008135 bad_rows=0 advice_errors=0 mmc_reads=0 mmc_sectors=0 mmc_ms=0 mmc_written=0
+io pass=2 design=stock state=ok errno=0 rows_per_call=1040 calls=64 payload=33546240 read_s=0.006950 cpu_s=0.003891 verify_s=0.008096 bad_rows=0 advice_errors=0 mmc_reads=0 mmc_sectors=0 mmc_ms=0 mmc_written=0

@@ -1,0 +1,9 @@
+shape tokens=64 rows=96 seed=8317
+probe width=896 pass=1 mode=single seconds=0.008400 equal=6144
+probe width=896 pass=1 mode=twin seconds=0.003166 equal=6144
+probe width=896 pass=2 mode=twin seconds=0.003067 equal=6144
+probe width=896 pass=2 mode=single seconds=0.008187 equal=6144
+probe width=4864 pass=1 mode=single seconds=0.044629 equal=6144
+probe width=4864 pass=1 mode=twin seconds=0.015795 equal=6144
+probe width=4864 pass=2 mode=twin seconds=0.015838 equal=6144
+probe width=4864 pass=2 mode=single seconds=0.044517 equal=6144

@@ -1,0 +1,228 @@
+--- a/stream.h
++++ b/stream.h
+@@ -16,0 +17,4 @@
++enum Reader { STOCK, FRAMED, DIRECT };
++enum { SECTOR_BYTES = 512, WIDEST = (A7_FFN / A7_GROUP) * sizeof(CompactBlock) };
++_Static_assert(WIDEST == 2736 && WIDEST <= (int)A7_PAGE, "one row must fit in the guard page");
++
+@@ -21,0 +26,2 @@
++    unsigned transfer;         /* Wire length, zero for the original reader. */
++    int delta;                 /* payload start minus aligned file start */
+@@ -42,0 +49,8 @@
++    enum Reader reader;
++    int direct_fd;
++    unsigned carry_bytes;
++    uint64_t carry_offset;
++    const uint8_t *carry;  /* unread suffix, lives in the preceding slot */
++    unsigned transfers, bridges, peak_bridge, bypasses;
++    uint64_t issued_bytes, bridge_bytes;
++    double reader_cpu;
+--- a/stream.c
++++ b/stream.c
+@@ -54 +54 @@
+-        .fd = fd, .matrix_fd = fd, .fallback_fd = fallback_fd, .tile_bytes = bytes, .async = async,
++        .fd = fd, .matrix_fd = fd, .direct_fd = -1, .fallback_fd = fallback_fd, .tile_bytes = bytes, .async = async,
+@@ -127 +127,42 @@
+-    return t->cache_at == A7_DISK ? slot->data : s->cache + t->cache_at;
++    if (t->cache_at != A7_DISK) return s->cache + t->cache_at;
++    if (!t->transfer) return slot->data;
++    return (uint8_t *)slot->data + A7_PAGE + t->delta;
++}
++
++/* Only the producer writes the slots. A release leaves their storage
++ * alive. The consumer sees complete rows only, so it never touches the
++ * suffix. The producer copies that suffix once, into the next guard,
++ * before it can ever reuse the first slot. No intermediate buffer. */
++static int framed_read(Stream *s, const Tile *t, uint8_t *data)
++{
++    const unsigned bytes=t->transfer;
++    const uint64_t base=(uint64_t)((int64_t)t->file_offset-t->delta);
++    uint8_t *buffer=data-t->delta;
++    int suffix=(int)bytes-t->delta-(int)t->bytes;
++    if (bytes>s->tile_bytes || bytes%SECTOR_BYTES || base%SECTOR_BYTES ||
++        (uintptr_t)buffer%A7_PAGE || suffix<0 || suffix>=WIDEST ||
++        t->delta<=-WIDEST || t->delta>=SECTOR_BYTES || !t->rows ||
++        (unsigned)suffix>=t->bytes/t->rows) return -1;
++    if (t->delta<0) {
++        unsigned n=(unsigned)(-t->delta);
++        if (!s->carry || n!=s->carry_bytes || s->carry_offset!=t->file_offset) return -1;
++        memcpy(data,s->carry,n);
++        s->bridge_bytes+=n;
++        if (s->peak_bridge<n) s->peak_bridge=n;
++        ++s->bridges;
++    } else if (s->carry_bytes) return -1;
++    int direct=s->reader==DIRECT;
++    if (direct && (s->direct_fd<0 || a7_read(s->direct_fd,buffer,bytes,base))) {
++        /* Keep recovery reads on the ordinary fd, including unaligned
++         * single rows. An unsupported transfer disqualifies the timing. */
++        ++s->bypasses;
++        direct=0;
++    }
++    if (!direct) {
++        if (a7_read(s->matrix_fd,buffer,bytes,base)) return -1;
++        if (a7_discard(s->matrix_fd,base,bytes)) ++s->advice_errors;
++    }
++    s->carry_bytes=(unsigned)suffix;
++    s->carry=suffix ? buffer+bytes-suffix : NULL;
++    s->carry_offset=t->file_offset+t->bytes;
++    return 0;
+@@ -134,4 +175,8 @@
+-    if (a7_read(s->matrix_fd, data, tile->bytes, tile->file_offset))
+-        return -1;
+-    if (a7_discard(s->matrix_fd, tile->file_offset, tile->bytes))
+-        ++s->advice_errors;
++    if (tile->transfer) {
++        if (framed_read(s,tile,data)) return -1;
++    } else {
++        if (s->carry_bytes || a7_read(s->matrix_fd,data,tile->bytes,tile->file_offset)) return -1;
++        if (a7_discard(s->matrix_fd,tile->file_offset,tile->bytes)) ++s->advice_errors;
++    }
++    ++s->transfers;
++    s->issued_bytes+=tile->transfer ? tile->transfer : tile->bytes;
+@@ -142,0 +188,12 @@
++/* One worker per pass. The clock measures its charged CPU time,
++ * excluding time asleep. Do not add this time to foreground wall time. */
++static double worker_cpu(void)
++{
++#ifdef CLOCK_THREAD_CPUTIME_ID
++    struct timespec t;
++    if (!clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t))
++        return (double)t.tv_sec+(double)t.tv_nsec*1e-9;
++#endif
++    return -1.;
++}
++
+@@ -145,0 +203 @@
++    const double start_cpu=worker_cpu();
+@@ -165,0 +224,2 @@
++    const double end_cpu=worker_cpu();
++    if (start_cpu>=0 && end_cpu>=start_cpu) s->reader_cpu=end_cpu-start_cpu;
+@@ -172,0 +233,4 @@
++    s->transfers=s->bridges=s->peak_bridge=s->bypasses=0;
++    s->issued_bytes=s->bridge_bytes=0;
++    s->reader_cpu=-1.;
++    if (s->carry_bytes) fail("dangling row fragment");
+@@ -353,0 +418 @@
++    if (s->carry_bytes) fail("incomplete final row");
+@@ -364,0 +430 @@
++    if (s->direct_fd>=0) close(s->direct_fd);
+--- a/onepass/check.c
++++ b/onepass/check.c
+@@ -71,0 +72,2 @@
++            unsigned carry=0;
++            uint64_t cursor=0;
+@@ -78 +80,17 @@
+-                assert(part->bytes==part->rows*stride && part->bytes<=TILE_SIZE);
++                assert(part->bytes==part->rows*stride);
++                if (s->reader==STOCK || !previous || part->cache_at!=A7_DISK) {
++                    assert(!part->transfer && !part->delta && part->bytes<=TILE_SIZE);
++                } else {
++                    uint64_t start=part->file_offset-(int64_t)part->delta;
++                    uint64_t end=start+part->transfer;
++                    if (!cursor) cursor=part->offset/512*512;
++                    assert(start==cursor && !(start%512) && !(part->transfer%512));
++                    assert(part->transfer && part->transfer<=TILE_SIZE);
++                    assert(end==t.offset+t.rows*stride || part->transfer==TILE_SIZE);
++                    if (carry) assert(part->delta==-(int)carry);
++                    else assert(part->delta>=0 && part->delta<512);
++                    assert(end>=part->offset+part->bytes && part->bytes<TILE_SIZE+WIDEST);
++                    carry=(unsigned)(end-(part->offset+part->bytes));
++                    assert(carry<stride && carry<WIDEST);
++                    cursor=end;
++                }
+@@ -89 +107,2 @@
+-            assert(row==t.rows);
++            assert(row==t.rows && !carry);
++            assert(!cursor || cursor==t.offset+t.rows*stride);
+@@ -122,3 +141,6 @@
+-        inspect(&s,&w,a,&model,&other,p,0);
+-        inspect(&s,&w,a,&model,&other,p,p);
+-        inspect(&s,&w,a,&model,&other,p,MAX_POSITIONS);
++        for (unsigned mode=0; mode<3; ++mode) {
++            s.reader=(enum Reader)mode;
++            inspect(&s,&w,a,&model,&other,p,0);
++            inspect(&s,&w,a,&model,&other,p,p);
++            inspect(&s,&w,a,&model,&other,p,MAX_POSITIONS);
++        }
+@@ -134 +156 @@
+-    printf("%u layouts, 3072 complete matrix walks, max unused %u bytes\n",checked,max_slack);
++    printf("%u layouts, 9216 complete matrix walks, max unused %u bytes\n",checked,max_slack);
+--- a/onepass/main.c
++++ b/onepass/main.c
+@@ -0,0 +1,3 @@
++#ifndef _GNU_SOURCE
++#define _GNU_SOURCE
++#endif
+@@ -146 +149 @@
+-    size_t fixed = 3*TILE_SIZE + A7_CHECKS*sizeof(WeightSum) + sizeof(*r)
++    size_t fixed = 3*TILE_SIZE + 2*(2*A7_PAGE-1) + WIDEST + A7_CHECKS*sizeof(WeightSum) + sizeof(*r)
+@@ -154 +157,7 @@
+-    for (unsigned i=0; i<2; ++i) s->slots[i].data = allocate(TILE_SIZE,1);
++    /* The extra page before each DMA destination holds the preceding
++     * fragment. Charge the worst alignment padding in all three modes. */
++    for (unsigned i=0; i<2; ++i) {
++        void *p=NULL;
++        if (posix_memalign(&p,A7_PAGE,TILE_SIZE+A7_PAGE)) fail("aligned reader allocation");
++        s->slots[i].data=p;
++    }
+@@ -484,0 +494,4 @@
++        fprintf(stderr,"reader pos=%u mode=%s calls=%u issued_bytes=%" PRIu64
++                " bridge_count=%u bridge_bytes=%" PRIu64 " max_bridge=%u bypasses=%u worker_cpu_s=%.6f\n",
++                position, !position || s->reader==STOCK ? "stock" : s->reader==DIRECT ? "direct" : "framed",
++                s->transfers,s->issued_bytes,s->bridges,s->bridge_bytes,s->peak_bridge,s->bypasses,s->reader_cpu);
+@@ -492,0 +506 @@
++                   "       [--reader stock|framed|direct] (decode only)\n"
+@@ -522,0 +537 @@
++    enum Reader reader=STOCK;
+@@ -528 +543 @@
+-        {"help",no_argument,NULL,'h'}, {NULL,0,NULL,0}
++        {"reader",required_argument,NULL,'D'}, {"help",no_argument,NULL,'h'}, {NULL,0,NULL,0}
+@@ -538,0 +554,6 @@
++        case 'D':
++            if (!strcmp(optarg,"stock")) reader=STOCK;
++            else if (!strcmp(optarg,"framed")) reader=FRAMED;
++            else if (!strcmp(optarg,"direct")) reader=DIRECT;
++            else fail("unknown reader");
++            break;
+@@ -586,0 +608,14 @@
++    r->stream.reader=reader;
++    if (reader==DIRECT) {
++#ifdef O_DIRECT
++        int second=open(model_path,O_RDONLY|O_DIRECT);
++        struct stat primary,alternate;
++        if (second<0 || fstat(fd,&primary) || fstat(second,&alternate) ||
++            primary.st_dev!=alternate.st_dev || primary.st_ino!=alternate.st_ino ||
++            primary.st_size!=alternate.st_size)
++            fail("cannot open the same input for direct reads");
++        r->stream.direct_fd=second;
++#else
++        fail("direct model reads are not supported on this platform");
++#endif
++    }
+--- a/onepass/plan.c
++++ b/onepass/plan.c
+@@ -12,0 +13,5 @@
++    /* During decode each cold suffix is a contiguous set of whole
++     * sectors. Transfer each exactly once. Only return complete rows.
++     * The next slot joins a trailing fragment to the next transfer. */
++    uint64_t cursor = (t.offset+cached) & ~(uint64_t)(SECTOR_BYTES-1);
++    uint64_t limit = t.offset+(uint64_t)t.rows*stride;
+@@ -17 +21,0 @@
+-        if (rows > TILE_SIZE/stride) rows = TILE_SIZE/stride;
+@@ -19,0 +24,11 @@
++        unsigned transfer=0;
++        int delta=0;
++        if (s->reader!=STOCK && !s->first_fill && !hot) {
++            if (cursor>=limit || limit%SECTOR_BYTES || stride>WIDEST) return -1;
++            transfer=limit-cursor>TILE_SIZE ? TILE_SIZE : (unsigned)(limit-cursor);
++            delta=(int)((int64_t)offset-(int64_t)cursor);
++            if (delta<1-(int)stride || delta>=SECTOR_BYTES) return -1;
++            rows=(unsigned)((int)transfer-delta)/stride;
++            if (!rows || rows>t.rows-row) return -1;
++            cursor+=transfer;
++        } else if (rows > TILE_SIZE/stride) rows = TILE_SIZE/stride;
+@@ -22 +37 @@
+-            .fallback_stride=other, .bytes=rows*stride, .row=row, .rows=rows,
++            .transfer=transfer, .delta=delta, .fallback_stride=other, .bytes=rows*stride, .row=row, .rows=rows,
+@@ -27,0 +43 @@
++    if (s->reader!=STOCK && !s->first_fill && cached<t.rows*stride && cursor!=limit) return -1;

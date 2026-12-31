@@ -1,0 +1,15 @@
+ready init_s=0.001 cache_mib=0.99 tile_kib=383 tile_count=866 prefetch=double-buffer dot=fixed format=original40 context=16 batch=3 budget_mib=80
+plan policy=B4 fill=first cold=0 cache_tiles=5 cache_payload=1037120 pool_bytes=0 estimate=9258728 preload_bytes=0 preload_s=0.0000 runner=852088 tile_index=41568 table_bytes=3649480
+prefill pos=0 input=2 elapsed=0.316 input_tok_s=6.32217 read_mib=294.42 read_s=0.031 wait_s=0.000 matvec_s=0.269 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=0 read_bytes=308725760 mapped_bytes=0 hit_bytes=0 cached=1037120 kv_used=49152 kv_pool=0 evicted=0 check_s=0.0447 advice_errors=866 vocab_s=0.0536 logits=aa924581a8eecdee
+layers_s pos=0 0.0111 0.0110 0.0110 0.0109 0.0109 0.0110 0.0109 0.0108 0.0110 0.0110 0.0109 0.0110 0.0108 0.0108 0.0109 0.0109 0.0109 0.0112 0.0110 0.0109 0.0110 0.0109 0.0109 0.0109
+TOKEN 264 top 264:20.7093 458:16.6358 279:16.2754 4102:13.2884 5193:12.6981
+decode pos=2 input=1 elapsed=0.202 input_tok_s=4.95825 read_mib=293.43 read_s=0.034 wait_s=0.001 matvec_s=0.155 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=2 read_bytes=307688640 mapped_bytes=0 hit_bytes=1037120 cached=1037120 kv_used=73728 kv_pool=0 evicted=0 check_s=0.0444 advice_errors=1727 vocab_s=0.0537 logits=c552ec96c55fdeeb
+layers_s pos=2 0.0062 0.0062 0.0061 0.0061 0.0062 0.0061 0.0061 0.0062 0.0061 0.0068 0.0061 0.0061 0.0062 0.0061 0.0061 0.0061 0.0061 0.0062 0.0061 0.0061 0.0063 0.0061 0.0062 0.0062
+TOKEN 882 top 882:20.5944 4102:14.0608 10464:13.1347 1459:12.8244 3887:12.7687
+decode pos=3 input=1 elapsed=0.201 input_tok_s=4.96514 read_mib=293.43 read_s=0.031 wait_s=0.000 matvec_s=0.155 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=3 read_bytes=307688640 mapped_bytes=0 hit_bytes=1037120 cached=1037120 kv_used=98304 kv_pool=0 evicted=0 check_s=0.0445 advice_errors=2588 vocab_s=0.0537 logits=2d7ea7f3927dfe2e
+layers_s pos=3 0.0063 0.0062 0.0061 0.0063 0.0061 0.0061 0.0062 0.0061 0.0061 0.0062 0.0061 0.0061 0.0061 0.0061 0.0062 0.0061 0.0061 0.0063 0.0061 0.0062 0.0061 0.0061 0.0062 0.0062
+TOKEN 11 top 11:17.5619 3837:15.8506 304:15.6688 358:14.8702 1052:14.1646
+done generated=3 total_s=0.721 first_token_s=0.318 decode_tok_s=4.96067 peak_rss_mib=8.20

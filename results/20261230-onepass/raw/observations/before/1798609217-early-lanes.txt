@@ -1,0 +1,10 @@
+1798609217
+start lanes 1798606172
+snapshot phase=ready pos=0 MemFree=100160 MemAvailable=103272 Cached=7796 SwapFree=65532 Dirty=0 AnonPages=4408 VmHWM=3972 VmRSS=3
+Name:	lanes
+State:	R (running)
+VmRSS:	   72708 kB
+VmSwap:	       0 kB
+   42696       30  4728124  1136301      106     1981     2121    10316        0   544880  1146618        0        0        0        0        0        0
+MemAvailable:      34560 kB
+SwapFree:          65532 kB

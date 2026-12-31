@@ -1,0 +1,96 @@
+build: 1 (2008414) with cc (Debian 15.2.0-4) 15.2.0 for aarch64-linux-gnu
+/tmp/source/examples/main/main.cpp:182: llama backend init
+/tmp/source/examples/main/main.cpp:198: load the model and apply lora adapter, if any
+/tmp/source/ggml/src/ggml-backend.cpp:571 registered backend CPU (1 devices)
+/tmp/source/src/llama.cpp:1757 Using O_DIRECT for file: /tmp/model.gguf
+/tmp/source/src/llama.cpp:4905: loaded meta data with 22 key-value pairs and 290 tensors from /tmp/model.gguf (version GGUF V3 (latest))
+/tmp/source/src/llama.cpp:4977: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+/tmp/source/src/llama.cpp:4994: - kv   0:                       general.architecture str              = qwen2
+/tmp/source/src/llama.cpp:4994: - kv   1:                          general.alignment u32              = 4096
+/tmp/source/src/llama.cpp:4994: - kv   2:                               general.type str              = model
+/tmp/source/src/llama.cpp:4994: - kv   3:                               general.name str              = Qwen2.5-0.5B
+/tmp/source/src/llama.cpp:4994: - kv   4:                         general.size_label str              = 494M
+/tmp/source/src/llama.cpp:4994: - kv   5:                          qwen2.block_count u32              = 24
+/tmp/source/src/llama.cpp:4994: - kv   6:                       qwen2.context_length u32              = 32768
+/tmp/source/src/llama.cpp:4994: - kv   7:                     qwen2.embedding_length u32              = 896
+/tmp/source/src/llama.cpp:4994: - kv   8:                  qwen2.feed_forward_length u32              = 4864
+/tmp/source/src/llama.cpp:4994: - kv   9:                 qwen2.attention.head_count u32              = 14
+/tmp/source/src/llama.cpp:4994: - kv  10:              qwen2.attention.head_count_kv u32              = 2
+/tmp/source/src/llama.cpp:4994: - kv  11:                       qwen2.rope.freq_base f32              = 1000000.000000
+/tmp/source/src/llama.cpp:4994: - kv  12:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+/tmp/source/src/llama.cpp:4994: - kv  13:                          general.file_type u32              = 2
+/tmp/source/src/llama.cpp:4994: - kv  14:               general.quantization_version u32              = 2
+/tmp/source/src/llama.cpp:4994: - kv  15:                       tokenizer.ggml.model str              = gpt2
+/tmp/source/src/llama.cpp:4994: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+/tmp/source/src/llama.cpp:4994: - kv  17:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+/tmp/source/src/llama.cpp:4994: - kv  18:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+/tmp/source/src/llama.cpp:4994: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+/tmp/source/src/llama.cpp:4994: - kv  20:                tokenizer.ggml.bos_token_id u32              = 151643
+/tmp/source/src/llama.cpp:4994: - kv  21:                tokenizer.ggml.eos_token_id u32              = 151643
+/tmp/source/src/llama.cpp:5003: - type  f32:  121 tensors
+/tmp/source/src/llama.cpp:5003: - type q4_0:  168 tensors
+/tmp/source/src/llama.cpp:5003: - type q8_0:    1 tensors
+/tmp/source/src/llama.cpp:7388: special tokens cache size = 22
+/tmp/source/src/llama.cpp:7405: token to piece cache size = 0.9310 MB
+/tmp/source/src/llama.cpp:7498: format           = GGUF V3 (latest)
+/tmp/source/src/llama.cpp:7499: arch             = qwen2
+/tmp/source/src/llama.cpp:7500: vocab type       = BPE
+/tmp/source/src/llama.cpp:7501: n_vocab          = 151936
+/tmp/source/src/llama.cpp:7502: n_merges         = 151387
+/tmp/source/src/llama.cpp:7503: vocab_only       = 0
+/tmp/source/src/llama.cpp:7506: n_ctx_train      = 32768
+/tmp/source/src/llama.cpp:7507: n_embd           = 896
+/tmp/source/src/llama.cpp:7508: n_layer          = 24
+/tmp/source/src/llama.cpp:7509: n_head           = 14
+/tmp/source/src/llama.cpp:7510: n_head_kv        = 2
+/tmp/source/src/llama.cpp:7511: n_rot            = 64
+/tmp/source/src/llama.cpp:7512: n_swa            = 0
+/tmp/source/src/llama.cpp:7513: n_embd_head_k    = 64
+/tmp/source/src/llama.cpp:7514: n_embd_head_v    = 64
+/tmp/source/src/llama.cpp:7515: n_gqa            = 7
+/tmp/source/src/llama.cpp:7516: n_embd_k_gqa     = 128
+/tmp/source/src/llama.cpp:7517: n_embd_v_gqa     = 128
+/tmp/source/src/llama.cpp:7518: f_norm_eps       = 0.0e+00
+/tmp/source/src/llama.cpp:7519: f_norm_rms_eps   = 1.0e-06
+/tmp/source/src/llama.cpp:7520: f_clamp_kqv      = 0.0e+00
+/tmp/source/src/llama.cpp:7521: f_max_alibi_bias = 0.0e+00
+/tmp/source/src/llama.cpp:7522: f_logit_scale    = 0.0e+00
+/tmp/source/src/llama.cpp:7523: n_ff             = 4864
+/tmp/source/src/llama.cpp:7524: n_expert         = 0
+/tmp/source/src/llama.cpp:7525: n_expert_used    = 0
+/tmp/source/src/llama.cpp:7526: causal attn      = 1
+/tmp/source/src/llama.cpp:7527: pooling type     = 0
+/tmp/source/src/llama.cpp:7528: rope type        = 2
+/tmp/source/src/llama.cpp:7529: rope scaling     = linear
+/tmp/source/src/llama.cpp:7530: freq_base_train  = 1000000.0
+/tmp/source/src/llama.cpp:7531: freq_scale_train = 1
+/tmp/source/src/llama.cpp:7532: n_ctx_orig_yarn  = 32768
+/tmp/source/src/llama.cpp:7533: rope_finetuned   = unknown
+/tmp/source/src/llama.cpp:7534: ssm_d_conv       = 0
+/tmp/source/src/llama.cpp:7535: ssm_d_inner      = 0
+/tmp/source/src/llama.cpp:7536: ssm_d_state      = 0
+/tmp/source/src/llama.cpp:7537: ssm_dt_rank      = 0
+/tmp/source/src/llama.cpp:7538: ssm_dt_b_c_rms   = 0
+/tmp/source/src/llama.cpp:7541: model type       = 1B
+/tmp/source/src/llama.cpp:7542: model ftype      = Q4_0
+/tmp/source/src/llama.cpp:7548: model params     = 494.03 M
+/tmp/source/src/llama.cpp:7553: model size       = 330.17 MiB (5.61 BPW) 
+/tmp/source/src/llama.cpp:7559: general.name     = Qwen2.5-0.5B
+/tmp/source/src/llama.cpp:7562: BOS token        = 151643 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7563: EOS token        = 151643 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7570: LF token         = 148848 'ÄĬ'
+/tmp/source/src/llama.cpp:7574: EOT token        = 151645 '<|im_end|>'
+/tmp/source/src/llama.cpp:7578: EOG token        = 151643 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7578: EOG token        = 151645 '<|im_end|>'
+/tmp/source/src/llama.cpp:7581: max token length = 256
+[FlexInfer] requested_memory=0.500 GB, model=0.322 GB, kv_cache=0.006 GB, min_stream_window=0.158 GB
+[FlexInfer] effective weight budget=0.211 GB
+[FlexInfer] weight loading mode=threaded read, requested prefetch threads=1
+/tmp/source/src/llama.cpp:7617: loading model tensors, 24 layers in total, 0 layers will be loaded on gpus, 24 layers will be loaded on cpu
+/tmp/source/src/llama.cpp:7741: ggml ctx size =    0.13 MiB
+/tmp/source/src/llama.cpp:9649:        CPU buffer size =   216.00 MiB
+...........................................[FlexInfer] planning weights: model=0.322 GB, kv_cache=6.0 MB, available=0.211 GB, locked=0.269 GB, stream_buffer=0.023 GB
+[FlexInfer] retained per layer: attention=4.0, mlp=3.0, norm=2.0; locked=0.434 GB, remaining=17179869183.754 GB
+[FlexInfer] prefetch threads=0, streaming tensors=291, release_after_use=false
+/tmp/source/ggml/src/ggml-alloc.c: not enough space in the buffer to allocate token_embd.weight (needed 144646144, available 81846272)
+/tmp/source/ggml/src/ggml-alloc.c:190: not enough space in the buffer

@@ -1,0 +1,53 @@
+setup n=1024 weights=580608 fp32_offset=368 bf16_offset=48 retries=0 fallback=0
+ref n=65 fp32=dee2e343 bf16=392da7ee relative=0.0643770824
+time n=65 round=1 slot=1 kernel=heads32 us=11421.417 hash=dee2e343
+time n=65 round=1 slot=2 kernel=group32 us=11434.166 hash=dee2e343
+time n=65 round=1 slot=3 kernel=group16 us=11559.125 hash=392da7ee
+time n=65 round=1 slot=4 kernel=heads16 us=11555.834 hash=392da7ee
+time n=65 round=2 slot=1 kernel=group32 us=11297.291 hash=dee2e343
+time n=65 round=2 slot=2 kernel=heads16 us=11598.000 hash=392da7ee
+time n=65 round=2 slot=3 kernel=heads32 us=11437.083 hash=dee2e343
+time n=65 round=2 slot=4 kernel=group16 us=11450.750 hash=392da7ee
+time n=65 round=3 slot=1 kernel=heads16 us=11542.000 hash=392da7ee
+time n=65 round=3 slot=2 kernel=group16 us=11452.459 hash=392da7ee
+time n=65 round=3 slot=3 kernel=group32 us=11503.916 hash=dee2e343
+time n=65 round=3 slot=4 kernel=heads32 us=11454.250 hash=dee2e343
+time n=65 round=4 slot=1 kernel=group16 us=11383.292 hash=392da7ee
+time n=65 round=4 slot=2 kernel=heads32 us=11462.875 hash=dee2e343
+time n=65 round=4 slot=3 kernel=heads16 us=11609.167 hash=392da7ee
+time n=65 round=4 slot=4 kernel=group32 us=11737.875 hash=dee2e343
+ref n=256 fp32=c15a71c7 bf16=b13bdb22 relative=0.0458405329
+time n=256 round=1 slot=1 kernel=heads32 us=44094.750 hash=c15a71c7
+time n=256 round=1 slot=2 kernel=group32 us=44056.500 hash=c15a71c7
+time n=256 round=1 slot=3 kernel=group16 us=44600.750 hash=b13bdb22
+time n=256 round=1 slot=4 kernel=heads16 us=45457.792 hash=b13bdb22
+time n=256 round=2 slot=1 kernel=group32 us=44469.416 hash=c15a71c7
+time n=256 round=2 slot=2 kernel=heads16 us=44605.417 hash=b13bdb22
+time n=256 round=2 slot=3 kernel=heads32 us=44356.916 hash=c15a71c7
+time n=256 round=2 slot=4 kernel=group16 us=44757.458 hash=b13bdb22
+time n=256 round=3 slot=1 kernel=heads16 us=44970.917 hash=b13bdb22
+time n=256 round=3 slot=2 kernel=group16 us=44435.167 hash=b13bdb22
+time n=256 round=3 slot=3 kernel=group32 us=44433.167 hash=c15a71c7
+time n=256 round=3 slot=4 kernel=heads32 us=44084.542 hash=c15a71c7
+time n=256 round=4 slot=1 kernel=group16 us=44370.541 hash=b13bdb22
+time n=256 round=4 slot=2 kernel=heads32 us=44160.750 hash=c15a71c7
+time n=256 round=4 slot=3 kernel=heads16 us=45166.416 hash=b13bdb22
+time n=256 round=4 slot=4 kernel=group32 us=44038.042 hash=c15a71c7
+ref n=1024 fp32=39beca9b bf16=1f006dae relative=0.0481170734
+time n=1024 round=1 slot=1 kernel=heads32 us=174609.667 hash=39beca9b
+time n=1024 round=1 slot=2 kernel=group32 us=174662.167 hash=39beca9b
+time n=1024 round=1 slot=3 kernel=group16 us=176008.917 hash=1f006dae
+time n=1024 round=1 slot=4 kernel=heads16 us=177691.250 hash=1f006dae
+time n=1024 round=2 slot=1 kernel=group32 us=174903.125 hash=39beca9b
+time n=1024 round=2 slot=2 kernel=heads16 us=177265.833 hash=1f006dae
+time n=1024 round=2 slot=3 kernel=heads32 us=175012.084 hash=39beca9b
+time n=1024 round=2 slot=4 kernel=group16 us=189726.667 hash=1f006dae
+time n=1024 round=3 slot=1 kernel=heads16 us=181040.041 hash=1f006dae
+time n=1024 round=3 slot=2 kernel=group16 us=176910.458 hash=1f006dae
+time n=1024 round=3 slot=3 kernel=group32 us=175340.542 hash=39beca9b
+time n=1024 round=3 slot=4 kernel=heads32 us=175356.667 hash=39beca9b
+time n=1024 round=4 slot=1 kernel=group16 us=176895.583 hash=1f006dae
+time n=1024 round=4 slot=2 kernel=heads32 us=174734.709 hash=39beca9b
+time n=1024 round=4 slot=3 kernel=heads16 us=176768.000 hash=1f006dae
+time n=1024 round=4 slot=4 kernel=group32 us=175065.875 hash=39beca9b
+finished samples=48 equal=48

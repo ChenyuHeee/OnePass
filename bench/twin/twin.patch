@@ -1,0 +1,94 @@
+--- a/onepass/check.c
++++ b/onepass/check.c
+@@ -3,0 +4 @@
++#include "twin.h"
+@@ -27 +28,3 @@
+-    _Alignas(4) CompactBlock w[A7_FFN/A7_GROUP];
++    _Alignas(4) CompactBlock w[A7_FFN/A7_GROUP], other[A7_FFN/A7_GROUP];
++    Activation interleaved[4*(A7_FFN/A7_GROUP)];
++    unsigned ncenter=0, nout=0;
+@@ -36,0 +40,4 @@
++            order=a7_quantize_order(interleaved+t,input,cols,4,1);
++            assert(!memcmp(&order,&factors[t],sizeof(float)));
++            for (unsigned g=0; g<groups; ++g)
++                assert(!memcmp(packed[t]+g,interleaved+4*g+t,sizeof(Activation)));
+@@ -53,0 +61,29 @@
++        for (unsigned g=0; g<groups; ++g) {
++            other[g]=w[groups-1-g];
++            for (unsigned i=0; i<32; ++i) {
++                unsigned v=other[g].weights[i];
++                other[g].weights[i]=(uint8_t)((v<<4)|(v>>4));
++            }
++            if (it%7==2 && g==0) other[g].maximum=120*128;
++        }
++        if (it%13==3) other[groups/2].maximum=103*128;
++        /* Check odd tails by aliasing the two valid pointers. Check the
++           arithmetic and each raw group, including opposite scale failures. */
++        for (unsigned trial=0; trial<3; ++trial) {
++            const CompactBlock *rows[2]={trial==1 ? other : w, trial==0 ? other : w};
++            float eight[8];
++            TwinSums raw[A7_FFN/A7_GROUP];
++            twin4(eight,rows[0],rows[1],interleaved,groups,factors,lut);
++            a7_raw_eight(rows[0],rows[1],interleaved,groups,raw);
++            for (unsigned u=0; u<2; ++u) for (unsigned t=0; t<4; ++t) {
++                float expect=a7_dot_compact_row_fixed(rows[u],x[t],groups,factors[t],lut);
++                assert(!memcmp(eight+4*u+t,&expect,sizeof(float)));
++                ++nout;
++                for (unsigned g=0; g<groups; ++g) {
++                    const CompactBlock *q=rows[u]+g;
++                    int expect_raw=a7_dot64_weights(q->weights,q->sum,x[t]+g)+x[t][g].sum_bias+127*q->sum;
++                    assert(raw[g][u][t]==(unsigned)expect_raw);
++                    ++ncenter;
++                }
++            }
++        }
+@@ -68,0 +105,2 @@
++    assert(ncenter==276480 && nout==6144);
++    puts("6144 paired outputs and 276480 unsigned group sums passed");
+--- a/onepass/main.c
++++ b/onepass/main.c
+@@ -10,0 +11 @@
++#include "twin.h"
+@@ -11,0 +13,3 @@
++#ifndef ONEPASS_SCALAR
++#include "probe.h"
++#endif
+@@ -203 +207 @@
+-            b->scales[i+lane] = a7_quantize_stride(base+lane, in[i+lane], cols, 4);
++            b->scales[i+lane] = a7_quantize_order(base+lane, in[i+lane], cols, 4, 1);
+@@ -254,5 +258,10 @@
+-                for (unsigned row=first; row<end; ++row) {
+-                    float v[4];
+-                    dot4(v,blocks+row*groups,b->quant+t*(A7_FFN/A7_GROUP),groups,b->scales+t,r->compact_q24);
+-                    for (unsigned j=0; j<4; ++j)
+-                        emit(how,rows,out,t+j,tile->row+row,v[j]);
++                for (unsigned row=first; row<end; row+=2) {
++                    /* Never speculate across a checked tile. The odd tail
++                       aliases its own row, and only one result is committed. */
++                    unsigned next=row+1<end ? row+1 : row;
++                    float v[8];
++                    twin4(v,blocks+row*groups,blocks+next*groups,
++                          b->quant+t*(A7_FFN/A7_GROUP),groups,b->scales+t,r->compact_q24);
++                    for (unsigned u=0; u<=next-row; ++u)
++                        for (unsigned j=0; j<4; ++j)
++                            emit(how,rows,out,t+j,tile->row+row+u,v[4*u+j]);
+@@ -536,0 +546,3 @@
++#ifndef ONEPASS_SCALAR
++    if (argc==2 && !strcmp(argv[1],"--pair-probe")) return twin_probe();
++#endif
+@@ -580 +592,6 @@
+-    if (profile) describe(prompt,generate);
++    if (profile) {
++        describe(prompt,generate);
++#ifndef ONEPASS_SCALAR
++        fprintf(stderr,"paired rows=2 lanes=4 packed=word\n");
++#endif
++    }
+--- a/onepass/Makefile
++++ b/onepass/Makefile
+@@ -10 +10 @@
+-COMMON += dot4.S
++COMMON += dot4.S twin.S
+@@ -12 +12 @@
+-HEADERS = word.h plan.h dot4.h ../profile.h ../model.h ../kernel.h ../compact.h ../stream.h ../weights-check.h
++HEADERS = probe.h twin.h word.h plan.h dot4.h ../profile.h ../model.h ../kernel.h ../compact.h ../stream.h ../weights-check.h

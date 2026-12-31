@@ -1,0 +1,14 @@
+1798603977
+start b6 1798601752
+snapshot phase=prefill pos=32 MemFree=27112 MemAvailable=35812 Cached=13704 SwapFree=65532 Dirty=0 AnonPages=71500 VmHWM=71692 VmR
+prefill pos=8 input=8 elapsed=418.237 input_tok_s=0.01913 read_mib=128.66 read_s=46.467 wait_s=0.286 matvec_s=307.284 retries=2 fallback_rows=0 reread_mib=0.00
+prefill pos=16 input=8 elapsed=429.661 input_tok_s=0.01862 read_mib=128.66 read_s=45.877 wait_s=0.408 matvec_s=307.038 retries=3 fallback_rows=0 reread_mib=0.00
+prefill pos=24 input=8 elapsed=440.780 input_tok_s=0.01815 read_mib=129.00 read_s=45.781 wait_s=0.186 matvec_s=307.316 retries=1 fallback_rows=0 reread_mib=0.00
+prefill pos=32 input=8 elapsed=452.349 input_tok_s=0.01769 read_mib=129.00 read_s=46.066 wait_s=0.037 matvec_s=307.368 retries=0 fallback_rows=0 reread_mib=0.00
+Name:	b6
+State:	R (running)
+VmRSS:	   71180 kB
+VmSwap:	       0 kB
+   23652       23  2475856   601847       28      494      529     2773        0   288680   604621        0        0        0        0        0        0
+MemAvailable:      35972 kB
+SwapFree:          65532 kB

@@ -1,0 +1,138 @@
+build: 1 (2008414) with cc (Debian 15.2.0-4) 15.2.0 for aarch64-linux-gnu
+/tmp/source/examples/main/main.cpp:182: llama backend init
+/tmp/source/examples/main/main.cpp:198: load the model and apply lora adapter, if any
+/tmp/source/ggml/src/ggml-backend.cpp:571 registered backend CPU (1 devices)
+/tmp/source/src/llama.cpp:1757 Using O_DIRECT for file: /tmp/model.gguf
+/tmp/source/src/llama.cpp:4905: loaded meta data with 29 key-value pairs and 272 tensors from /tmp/model.gguf (version GGUF V3 (latest))
+/tmp/source/src/llama.cpp:4977: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+/tmp/source/src/llama.cpp:4994: - kv   0:                       general.architecture str              = llama
+/tmp/source/src/llama.cpp:4994: - kv   1:                          general.alignment u32              = 4096
+/tmp/source/src/llama.cpp:4994: - kv   2:                               general.type str              = model
+/tmp/source/src/llama.cpp:4994: - kv   3:                               general.name str              = SmolLM2-135M
+/tmp/source/src/llama.cpp:4994: - kv   4:                         general.size_label str              = 135M
+/tmp/source/src/llama.cpp:4994: - kv   5:                          llama.block_count u32              = 30
+/tmp/source/src/llama.cpp:4994: - kv   6:                       llama.context_length u32              = 8192
+/tmp/source/src/llama.cpp:4994: - kv   7:                     llama.embedding_length u32              = 576
+/tmp/source/src/llama.cpp:4994: - kv   8:                  llama.feed_forward_length u32              = 1536
+/tmp/source/src/llama.cpp:4994: - kv   9:                 llama.attention.head_count u32              = 9
+/tmp/source/src/llama.cpp:4994: - kv  10:              llama.attention.head_count_kv u32              = 3
+/tmp/source/src/llama.cpp:4994: - kv  11:                       llama.rope.freq_base f32              = 100000.000000
+/tmp/source/src/llama.cpp:4994: - kv  12:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+/tmp/source/src/llama.cpp:4994: - kv  13:                 llama.attention.key_length u32              = 64
+/tmp/source/src/llama.cpp:4994: - kv  14:               llama.attention.value_length u32              = 64
+/tmp/source/src/llama.cpp:4994: - kv  15:                          general.file_type u32              = 1
+/tmp/source/src/llama.cpp:4994: - kv  16:                           llama.vocab_size u32              = 49152
+/tmp/source/src/llama.cpp:4994: - kv  17:                 llama.rope.dimension_count u32              = 64
+/tmp/source/src/llama.cpp:4994: - kv  18:               general.quantization_version u32              = 2
+/tmp/source/src/llama.cpp:4994: - kv  19:                       tokenizer.ggml.model str              = gpt2
+/tmp/source/src/llama.cpp:4994: - kv  20:                         tokenizer.ggml.pre str              = smollm
+/tmp/source/src/llama.cpp:4994: - kv  21:                      tokenizer.ggml.tokens arr[str,49152]   = ["<|endoftext|>", "<|im_start|>", "<|...
+/tmp/source/src/llama.cpp:4994: - kv  22:                  tokenizer.ggml.token_type arr[i32,49152]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+/tmp/source/src/llama.cpp:4994: - kv  23:                      tokenizer.ggml.merges arr[str,48900]   = ["Ġ t", "Ġ a", "i n", "h e", "Ġ Ġ...
+/tmp/source/src/llama.cpp:4994: - kv  24:                tokenizer.ggml.bos_token_id u32              = 0
+/tmp/source/src/llama.cpp:4994: - kv  25:                tokenizer.ggml.eos_token_id u32              = 0
+/tmp/source/src/llama.cpp:4994: - kv  26:            tokenizer.ggml.unknown_token_id u32              = 0
+/tmp/source/src/llama.cpp:4994: - kv  27:            tokenizer.ggml.add_space_prefix bool             = false
+/tmp/source/src/llama.cpp:4994: - kv  28:               tokenizer.ggml.add_bos_token bool             = false
+/tmp/source/src/llama.cpp:5003: - type  f32:   61 tensors
+/tmp/source/src/llama.cpp:5003: - type  f16:  211 tensors
+/tmp/source/src/llama.cpp:7388: special tokens cache size = 17
+/tmp/source/src/llama.cpp:7405: token to piece cache size = 0.3170 MB
+/tmp/source/src/llama.cpp:7498: format           = GGUF V3 (latest)
+/tmp/source/src/llama.cpp:7499: arch             = llama
+/tmp/source/src/llama.cpp:7500: vocab type       = BPE
+/tmp/source/src/llama.cpp:7501: n_vocab          = 49152
+/tmp/source/src/llama.cpp:7502: n_merges         = 48900
+/tmp/source/src/llama.cpp:7503: vocab_only       = 0
+/tmp/source/src/llama.cpp:7506: n_ctx_train      = 8192
+/tmp/source/src/llama.cpp:7507: n_embd           = 576
+/tmp/source/src/llama.cpp:7508: n_layer          = 30
+/tmp/source/src/llama.cpp:7509: n_head           = 9
+/tmp/source/src/llama.cpp:7510: n_head_kv        = 3
+/tmp/source/src/llama.cpp:7511: n_rot            = 64
+/tmp/source/src/llama.cpp:7512: n_swa            = 0
+/tmp/source/src/llama.cpp:7513: n_embd_head_k    = 64
+/tmp/source/src/llama.cpp:7514: n_embd_head_v    = 64
+/tmp/source/src/llama.cpp:7515: n_gqa            = 3
+/tmp/source/src/llama.cpp:7516: n_embd_k_gqa     = 192
+/tmp/source/src/llama.cpp:7517: n_embd_v_gqa     = 192
+/tmp/source/src/llama.cpp:7518: f_norm_eps       = 0.0e+00
+/tmp/source/src/llama.cpp:7519: f_norm_rms_eps   = 1.0e-05
+/tmp/source/src/llama.cpp:7520: f_clamp_kqv      = 0.0e+00
+/tmp/source/src/llama.cpp:7521: f_max_alibi_bias = 0.0e+00
+/tmp/source/src/llama.cpp:7522: f_logit_scale    = 0.0e+00
+/tmp/source/src/llama.cpp:7523: n_ff             = 1536
+/tmp/source/src/llama.cpp:7524: n_expert         = 0
+/tmp/source/src/llama.cpp:7525: n_expert_used    = 0
+/tmp/source/src/llama.cpp:7526: causal attn      = 1
+/tmp/source/src/llama.cpp:7527: pooling type     = 0
+/tmp/source/src/llama.cpp:7528: rope type        = 0
+/tmp/source/src/llama.cpp:7529: rope scaling     = linear
+/tmp/source/src/llama.cpp:7530: freq_base_train  = 100000.0
+/tmp/source/src/llama.cpp:7531: freq_scale_train = 1
+/tmp/source/src/llama.cpp:7532: n_ctx_orig_yarn  = 8192
+/tmp/source/src/llama.cpp:7533: rope_finetuned   = unknown
+/tmp/source/src/llama.cpp:7534: ssm_d_conv       = 0
+/tmp/source/src/llama.cpp:7535: ssm_d_inner      = 0
+/tmp/source/src/llama.cpp:7536: ssm_d_state      = 0
+/tmp/source/src/llama.cpp:7537: ssm_dt_rank      = 0
+/tmp/source/src/llama.cpp:7538: ssm_dt_b_c_rms   = 0
+/tmp/source/src/llama.cpp:7541: model type       = ?B
+/tmp/source/src/llama.cpp:7542: model ftype      = F16
+/tmp/source/src/llama.cpp:7548: model params     = 134.52 M
+/tmp/source/src/llama.cpp:7553: model size       = 256.63 MiB (16.00 BPW) 
+/tmp/source/src/llama.cpp:7559: general.name     = SmolLM2-135M
+/tmp/source/src/llama.cpp:7562: BOS token        = 0 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7563: EOS token        = 0 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7564: UNK token        = 0 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7570: LF token         = 143 'Ä'
+/tmp/source/src/llama.cpp:7574: EOT token        = 0 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7578: EOG token        = 0 '<|endoftext|>'
+/tmp/source/src/llama.cpp:7578: EOG token        = 2 '<|im_end|>'
+/tmp/source/src/llama.cpp:7581: max token length = 162
+[FlexInfer] requested_memory=0.440 GB, model=0.251 GB, kv_cache=0.011 GB, min_stream_window=0.073 GB
+[FlexInfer] effective weight budget=0.146 GB
+[FlexInfer] weight loading mode=synchronous read, requested prefetch threads=0
+/tmp/source/src/llama.cpp:7617: loading model tensors, 30 layers in total, 0 layers will be loaded on gpus, 30 layers will be loaded on cpu
+/tmp/source/src/llama.cpp:7741: ggml ctx size =    0.13 MiB
+/tmp/source/src/llama.cpp:9649:        CPU buffer size =   149.31 MiB
+...................................................................[FlexInfer] planning weights: model=0.251 GB, kv_cache=11.2 MB, available=0.146 GB, locked=0.105 GB, stream_buffer=0.020 GB
+[FlexInfer] retained per layer: attention=2.15, mlp=0.0, norm=2.0; locked=0.126 GB, remaining=0.000 GB
+[FlexInfer] prefetch threads=0, streaming tensors=273, release_after_use=true
+.
+/tmp/source/src/llama.cpp:19995: n_batch is less than GGML_KQ_MASK_PAD - increasing to 32
+/tmp/source/src/llama.cpp:20037: n_ctx      = 512
+/tmp/source/src/llama.cpp:20038: n_batch    = 32
+/tmp/source/src/llama.cpp:20039: n_ubatch   = 16
+/tmp/source/src/llama.cpp:20040: flash_attn = 0
+/tmp/source/src/llama.cpp:20041: freq_base  = 100000.0
+/tmp/source/src/llama.cpp:20042: freq_scale = 1
+/tmp/source/src/llama.cpp:3978:        CPU KV buffer size =    11.25 MiB
+/tmp/source/src/llama.cpp:20252: KV self size  =   11.25 MiB, K (f16):    5.62 MiB, V (f16):    5.62 MiB
+/tmp/source/src/llama.cpp:17694: allocated output buffer of size 0.19 MiB
+/tmp/source/src/llama.cpp:20267:        CPU  output buffer size =     0.19 MiB
+/tmp/source/src/llama.cpp:20346:        CPU compute buffer size =     3.04 MiB
+/tmp/source/src/llama.cpp:20354: graph nodes  = 966
+/tmp/source/src/llama.cpp:20355: graph splits = 1
+/tmp/source/examples/main/main.cpp: llama threadpool init, n_threads = 1
+
+system_info: n_threads = 1 (n_threads_batch = 1) / 8 | AVX = 0 | AVX_VNNI = 0 | AVX2 = 0 | AVX512 = 0 | AVX512_VBMI = 0 | AVX512_VNNI = 0 | AVX512_BF16 = 0 | FMA = 0 | NEON = 1 | SVE = 0 | ARM_FMA = 1 | F16C = 0 | FP16_VA = 0 | RISCV_VECT = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 0 | SSSE3 = 0 | VSX = 0 | MATMUL_INT8 = 1 | LLAMAFILE = 0 | 
+
+/tmp/source/examples/main/main.cpp: prompt: 'Once upon'
+/tmp/source/examples/main/main.cpp: number of tokens in prompt = 2
+  6403 -> 'Once'
+  1980 -> ' upon'
+
+sampler seed: 4294967295
+sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	top_k = 40, tfs_z = 1.000, top_p = 0.950, min_p = 0.050, typical_p = 1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000
+sampler chain: logits -> logit-bias -> penalties -> greedy 
+generate: n_ctx = 512, n_batch = 16, n_predict = 16, n_keep = 0
+
+llama_perf_sampler_print:    sampling time =       0.42 ms /    18 runs   (    0.02 ms per token, 42755.34 tokens per second)
+/tmp/source/src/llama.cpp:22581:        load time =     176.49 ms
+/tmp/source/src/llama.cpp:22583: prompt eval time =      60.03 ms /     2 tokens (   30.02 ms per token,    33.32 tokens per second)
+/tmp/source/src/llama.cpp:22585:        eval time =     761.84 ms /    15 runs   (   50.79 ms per token,    19.69 tokens per second)
+/tmp/source/src/llama.cpp:22586:       total time =     940.15 ms /    17 tokens

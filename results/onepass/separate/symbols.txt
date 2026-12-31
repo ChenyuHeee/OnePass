@@ -1,0 +1,5 @@
+00010100 T main
+00010964 T together_four
+00011224 T single_four
+00012234 T after_one
+0001223c T after_four

@@ -1,0 +1,5 @@
+OnePass (Qwen A7)
+Copyright 2026 Chenyu He
+
+Model weights, tokenizers and the external inference engines are separate
+works and are not distributed here. See THIRD_PARTY.md.

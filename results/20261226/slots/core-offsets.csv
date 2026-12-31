@@ -1,0 +1,7 @@
+tag,phase,steps,rows,head_rows,events,head_events
+B0,prefill,3,1368192,49977,39,0
+B0,decode,6,2736384,99954,90,8
+B1,prefill,3,1368192,49977,9,0
+B1,decode,6,2736384,99954,241,209
+B2,prefill,3,1368192,49977,0,0
+B2,decode,6,2736384,99954,4,3

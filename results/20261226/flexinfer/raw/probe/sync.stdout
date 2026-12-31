@@ -1,0 +1,17 @@
+[New LWP 1989]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+0x0000ffffaf03efa8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#0  0x0000ffffaf03efa8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000ffffaf032658 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#2  0x0000ffffaf03269c [PAC] in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#3  0x0000ffffaf08aa24 [PAC] in wait4 () from /lib/aarch64-linux-gnu/libc.so.6
+#4  0x0000aaaad212e124 [PAC] in ggml_abort ()
+#5  0x0000aaaad2173710 in ggml_tallocr_alloc ()
+#6  0x0000aaaad214ecf8 in ggml_prefetch_tensor ()
+#7  0x0000aaaad20e6368 in llama_model_loader::load_all_data(ggml_context*, llama_model&, std::unordered_map<unsigned int, ggml_backend_buffer*, std::hash<unsigned int>, std::equal_to<unsigned int>, std::allocator<std::pair<unsigned int const, ggml_backend_buffer*> > >&, std::vector<std::unique_ptr<llama_mlock, std::default_delete<llama_mlock> >, std::allocator<std::unique_ptr<llama_mlock, std::default_delete<llama_mlock> > > >*, bool (*)(float, void*), void*) ()
+#8  0x0000aaaad20938d0 in llm_load_tensors(llama_model_loader&, llama_model&, int, llama_split_mode, int, float const*, bool, bool (*)(float, void*), void*) ()
+#9  0x0000aaaad20b65bc in llama_load_model_from_file ()
+#10 0x0000aaaad203d1b0 in llama_init_from_gpt_params(gpt_params&) ()
+#11 0x0000aaaad1ff6cc0 in main ()
+[Inferior 1 (process 1988) detached]

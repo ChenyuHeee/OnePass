@@ -1,0 +1,9 @@
+NumPy 2.3.5
+-O3 -Wall -Wextra -Werror -I. -pthread
+--policy B6 --profile --ctx 1024 --batch 8 --new 9 --cache-mib 64 --pool-kib 65536 --tile-kib 512 --budget-mib 80
+a81af8d863d438917e11a2e8d9256960178ce802d26552d93c724775c2709b65  split.py
+523eabc588548d16d44e2260669f9ef8a8d301ad9f893d757b04cd79d24019e4  tier.h
+bf109f2e4d21ada59f465f0aa78576823a384df3fd5e1a6625f5d8f40ff5035c  split.c
+09e8479c02d34482db84f201c44d621d4b5c31cee4f4d5f2348e85268ecde64a  decoder
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  reference.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  reference.a7q4c.sums

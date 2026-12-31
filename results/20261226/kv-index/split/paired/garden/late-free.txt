@@ -1,0 +1,37 @@
+request fff000 fff000 dense 256 64 8 1 279 3015 22962 13 1416 432 594 3347 11
+ready init_s=0.008 cache_mib=63.64 tile_kib=512 tile_count=603 prefetch=double-buffer dot=fixed format=compact36 context=1024 batch=8 budget_mib=80
+plan policy=B6 fill=eager cold=0 cache_tiles=151 cache_payload=66731328 pool_bytes=67108864 estimate=75319964 preload_bytes=66731328 preload_s=0.0070 runner=852088 tile_index=28944 table_bytes=3649480
+decode pos=1016 input=1 elapsed=0.127 input_tok_s=7.87265 read_mib=219.24 read_s=0.015 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1016 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18745344 kv_pool=18874368 evicted=38 check_s=0.0220 advice_errors=641 vocab_s=0.0276 logits=6e5235f9a537574a
+layers_s pos=1016 0.0035 0.0036 0.0035 0.0034 0.0035 0.0034 0.0035 0.0035 0.0035 0.0035 0.0034 0.0035 0.0047 0.0048 0.0048 0.0048 0.0048 0.0047 0.0048 0.0048 0.0048 0.0048 0.0049 0.0049
+choice step=1 input=279 target=3015 answer=3015 nll=1.359341552729 heads=0
+decode pos=1017 input=1 elapsed=0.127 input_tok_s=7.84468 read_mib=219.24 read_s=0.014 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1017 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18763776 kv_pool=18874368 evicted=38 check_s=0.0219 advice_errors=1131 vocab_s=0.0277 logits=67ea742b02565a8c
+layers_s pos=1017 0.0035 0.0035 0.0034 0.0035 0.0034 0.0035 0.0035 0.0035 0.0035 0.0034 0.0035 0.0035 0.0048 0.0048 0.0048 0.0048 0.0049 0.0048 0.0049 0.0049 0.0047 0.0048 0.0049 0.0048
+choice step=2 input=3015 target=22962 answer=22962 nll=0.083429027795 heads=0
+decode pos=1018 input=1 elapsed=0.128 input_tok_s=7.80092 read_mib=219.24 read_s=0.014 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1018 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18782208 kv_pool=18874368 evicted=38 check_s=0.0220 advice_errors=1621 vocab_s=0.0285 logits=23ff3f6dbdcf9644
+layers_s pos=1018 0.0037 0.0035 0.0035 0.0035 0.0035 0.0034 0.0034 0.0034 0.0034 0.0036 0.0034 0.0035 0.0048 0.0049 0.0047 0.0049 0.0048 0.0049 0.0048 0.0048 0.0049 0.0047 0.0047 0.0048
+choice step=3 input=22962 target=13 answer=13 nll=0.769699558659 heads=0
+decode pos=1019 input=1 elapsed=0.128 input_tok_s=7.81561 read_mib=219.24 read_s=0.015 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1019 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18800640 kv_pool=18874368 evicted=38 check_s=0.0218 advice_errors=2111 vocab_s=0.0276 logits=c875ab75c3e5bcd3
+layers_s pos=1019 0.0035 0.0036 0.0034 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0036 0.0048 0.0049 0.0048 0.0048 0.0050 0.0049 0.0048 0.0049 0.0048 0.0049 0.0048 0.0048
+choice step=4 input=13 target=1416 answer=1416 nll=1.815180956790 heads=0
+decode pos=1020 input=1 elapsed=0.127 input_tok_s=7.88339 read_mib=219.24 read_s=0.015 wait_s=0.000 matvec_s=0.080 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1020 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18819072 kv_pool=18874368 evicted=38 check_s=0.0218 advice_errors=2601 vocab_s=0.0276 logits=d51f340f22d0cad2
+layers_s pos=1020 0.0035 0.0034 0.0036 0.0034 0.0034 0.0034 0.0035 0.0035 0.0034 0.0034 0.0034 0.0036 0.0047 0.0047 0.0047 0.0050 0.0048 0.0047 0.0048 0.0049 0.0047 0.0048 0.0049 0.0047
+choice step=5 input=1416 target=432 answer=432 nll=0.519978309790 heads=0
+decode pos=1021 input=1 elapsed=0.129 input_tok_s=7.72595 read_mib=219.24 read_s=0.016 wait_s=0.000 matvec_s=0.082 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1021 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18837504 kv_pool=18874368 evicted=38 check_s=0.0221 advice_errors=3091 vocab_s=0.0289 logits=34695c7c83e6665d
+layers_s pos=1021 0.0035 0.0041 0.0035 0.0036 0.0035 0.0034 0.0035 0.0035 0.0035 0.0034 0.0035 0.0035 0.0047 0.0049 0.0048 0.0048 0.0048 0.0048 0.0048 0.0048 0.0048 0.0049 0.0048 0.0050
+choice step=6 input=432 target=594 answer=594 nll=1.111561905972 heads=0
+decode pos=1022 input=1 elapsed=0.127 input_tok_s=7.86720 read_mib=219.24 read_s=0.015 wait_s=0.000 matvec_s=0.080 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1022 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18855936 kv_pool=18874368 evicted=38 check_s=0.0218 advice_errors=3581 vocab_s=0.0274 logits=6914a6d580621988
+layers_s pos=1022 0.0036 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0035 0.0048 0.0049 0.0048 0.0047 0.0048 0.0047 0.0048 0.0048 0.0049 0.0048 0.0049 0.0048
+choice step=7 input=594 target=3347 answer=3347 nll=2.175394960548 heads=0
+decode pos=1023 input=1 elapsed=0.126 input_tok_s=7.92180 read_mib=219.24 read_s=0.014 wait_s=0.000 matvec_s=0.080 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=1023 read_bytes=229890960 mapped_bytes=0 hit_bytes=47962224 cached=47962224 kv_used=18874368 kv_pool=18874368 evicted=38 check_s=0.0218 advice_errors=4071 vocab_s=0.0274 logits=1eb42e7b268cd3d0
+layers_s pos=1023 0.0035 0.0035 0.0034 0.0035 0.0035 0.0034 0.0035 0.0034 0.0034 0.0034 0.0035 0.0034 0.0047 0.0048 0.0048 0.0048 0.0048 0.0048 0.0048 0.0048 0.0047 0.0048 0.0047 0.0048
+choice step=8 input=3347 target=11 answer=11 nll=0.265472669392 heads=0
+exit rc=0
+vocabulary count=151936 steps=8 sha256=3e32f69652a3eaae674395ed495aaf4a19faa6afad245dddb9f4550659af5363

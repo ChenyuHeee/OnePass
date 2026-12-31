@@ -1,0 +1,21 @@
+original
+  total block device read MiB: 756.052734375
+  matrix read MiB per scored token: 230.62
+  prefill seconds: 151.306
+  decode seconds: [108.122, 109.422]
+  decode tok/s, first token seconds, RSS MiB: 0.00919 174.873 69.66
+  prefill waiting seconds: 3.102
+compact
+  total block device read MiB: 668.56640625
+  matrix read MiB per scored token: 201.34
+  prefill seconds: 147.455
+  decode seconds: [102.642, 103.013]
+  decode tok/s, first token seconds, RSS MiB: 0.00972 170.638 69.56
+  prefill waiting seconds: 0.767
+compact-sync
+  total block device read MiB: 269.0029296875
+  matrix read MiB per scored token: 201.34
+  prefill seconds: 172.98
+  decode seconds: []
+  decode tok/s, first token seconds, RSS MiB: 0.0 196.454 69.06
+  prefill waiting seconds: 55.192

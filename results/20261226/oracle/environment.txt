@@ -1,0 +1,9 @@
+qemu-riscv32 major=10 minor=1 patch=0 package=Debian epoch=1 revision=+ds-5
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0"
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  a7-qwen
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  model.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  model.a7q4c.sums

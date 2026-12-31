@@ -1,0 +1,18 @@
+ a time[New LWP 10]
+[New LWP 9]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+0x0000ffff965befa8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#0  0x0000ffff965befa8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000ffff965b2658 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#2  0x0000ffff965ee29c [PAC] in clock_nanosleep () from /lib/aarch64-linux-gnu/libc.so.6
+#3  0x0000ffff965f8880 [PAC] in nanosleep () from /lib/aarch64-linux-gnu/libc.so.6
+#4  0x0000ffff9661d940 [PAC] in usleep () from /lib/aarch64-linux-gnu/libc.so.6
+#5  0x0000aaaab24c17c0 [PAC] in ggml_graph_compute_thread.isra ()
+#6  0x0000aaaab24c6530 in ggml_graph_compute ()
+#7  0x0000aaaab24d61a0 in ggml_backend_cpu_graph_compute(ggml_backend*, ggml_cgraph*) ()
+#8  0x0000aaaab24d9e50 in ggml_backend_sched_compute_splits(ggml_backend_sched*) ()
+#9  0x0000aaaab23de980 in llama_graph_compute(llama_context&, ggml_cgraph*, int, ggml_threadpool*) ()
+#10 0x0000aaaab24183d0 in llama_decode ()
+#11 0x0000aaaab2358230 in main ()
+[Inferior 1 (process 8) detached]

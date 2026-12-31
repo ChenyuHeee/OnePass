@@ -1,0 +1,14 @@
+command=/work/bin/llama-cli -m /tmp/model.gguf -p 'Once upon' -t 1 -tb 1 -c 512 -b 16 -ub 16 -n 16 -s 1 --temp 0 --repeat-penalty 1 --no-warmup --verbose-prompt --no-display-prompt --simple-io
+mode=llama
+resident_pages=0,0,0
+rc=0
+wall_ns=865417750
+user_s=0.7106509999999999
+system_s=0.056811999999999994
+maxrss_kib=407572
+major=17
+minor=22950
+inblock=688888
+outblock=17
+oom_kill=0
+limit_events=0

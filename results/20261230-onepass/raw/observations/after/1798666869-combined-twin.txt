@@ -1,0 +1,10 @@
+1798666869
+start twin 1798664446
+snapshot phase=ready pos=0 MemFree=100084 MemAvailable=102412 Cached=8580 SwapFree=65276 Dirty=0 AnonPages=4412 VmHWM=3972 VmRSS=3
+Name:	twin
+State:	R (running)
+VmRSS:	   72708 kB
+VmSwap:	       0 kB
+  256734      182 30809186  8636035      294     4454     4998    25299        0  3410940  8661334        0        0        0        0        0        0
+MemAvailable:      33164 kB
+SwapFree:          65276 kB

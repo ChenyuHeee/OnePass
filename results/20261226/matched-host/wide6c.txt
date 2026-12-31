@@ -1,0 +1,17 @@
+case tag=wide6c epoch=1798286655 host=1
+args --policy B6 --cache-mib 40 --pool-kib 65536 --profile --ctx 1024 --new 2 --batch 8 --tile-kib 512 --budget-mib 80 --fill eager --fallback ./qwen2.5.reference.a7q4 ./qwen2.5.reference.a7q4c 12522 5193 264 882 11 1052 572 264 2632 3743 6941 47290 879 10245 311 1486
+ready init_s=0.008 cache_mib=39.65 tile_kib=512 tile_count=603 prefetch=double-buffer dot=fixed format=compact36 context=1024 batch=8 budget_mib=80
+plan policy=B6 fill=eager cold=0 cache_tiles=94 cache_payload=41571648 pool_bytes=67108864 estimate=75315964 preload_bytes=41571648 preload_s=0.0064 runner=852088 tile_index=28944 table_bytes=3649480
+prefill pos=0 input=8 elapsed=0.946 input_tok_s=8.45376 read_mib=152.31 read_s=0.018 wait_s=0.000 matvec_s=0.911 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=0 read_bytes=159705792 mapped_bytes=0 hit_bytes=41571648 cached=41571648 kv_used=196608 kv_pool=196608 evicted=0 check_s=0.0293 advice_errors=456
+layers_s pos=0 0.0393 0.0390 0.0390 0.0390 0.0390 0.0391 0.0390 0.0390 0.0391 0.0391 0.0392 0.0392 0.0392 0.0409 0.0449 0.0393 0.0390 0.0391 0.0390 0.0391 0.0392 0.0392 0.0392 0.0390
+prefill pos=8 input=8 elapsed=0.997 input_tok_s=8.02658 read_mib=225.34 read_s=0.029 wait_s=0.000 matvec_s=0.950 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=8 read_bytes=236281536 mapped_bytes=0 hit_bytes=41571648 cached=41571648 kv_used=393216 kv_pool=393216 evicted=0 check_s=0.0401 advice_errors=965 vocab_s=0.0520 logits=46e9779624b50539
+layers_s pos=8 0.0392 0.0391 0.0391 0.0391 0.0391 0.0391 0.0391 0.0391 0.0391 0.0391 0.0391 0.0391 0.0393 0.0391 0.0391 0.0391 0.0394 0.0430 0.0410 0.0390 0.0390 0.0391 0.0391 0.0391
+TOKEN 448 top 448:18.0296 13:15.2386 4627:14.9668 304:14.9028 4889:14.6328
+decode pos=16 input=1 elapsed=0.195 input_tok_s=5.12460 read_mib=225.34 read_s=0.030 wait_s=0.000 matvec_s=0.154 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=16 read_bytes=236281536 mapped_bytes=0 hit_bytes=41571648 cached=41571648 kv_used=417792 kv_pool=491520 evicted=0 check_s=0.0396 advice_errors=1474 vocab_s=0.0517 logits=7cf097de26be701f
+layers_s pos=16 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0060 0.0059 0.0061 0.0060 0.0060 0.0060
+TOKEN 1059 top 1059:20.9882 5109:17.0718 23069:16.1112 63781:15.6585 7987:15.4998
+done generated=2 total_s=2.147 first_token_s=1.951 decode_tok_s=5.11849 peak_rss_mib=47.38
+exit rc=0 epoch=1798286657

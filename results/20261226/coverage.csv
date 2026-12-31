@@ -1,0 +1,6 @@
+suite,program,completed,rounds,inputs,outputs,phases,decode_steps,suspect_rows,retries,fallback_rows,oom
+core,a7-qwen,21,3,42,63,63,42,437,437,0,0
+extra,a7-qwen,18,3,108,42,51,24,94,94,0,0
+matched,a7-qwen,9,3,144,18,27,9,48,48,0,0
+sustain,a7-qwen,16,4,32,256,256,240,446,447,1,0
+deep,a7-qwen,6,3,384,12,54,6,73,74,1,0

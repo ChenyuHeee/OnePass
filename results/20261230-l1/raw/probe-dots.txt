@@ -1,0 +1,16 @@
+case program=dots epoch=1798644968
+shape tokens=64 rows=96 seed=8317
+probe width=896 pass=1 method=whole elapsed=1.057785 sum=d159b795
+probe width=896 pass=1 method=rows elapsed=1.048753 sum=d159b795
+probe width=896 pass=1 method=window elapsed=0.981929 sum=d159b795
+probe width=896 pass=2 method=window elapsed=0.981566 sum=d159b795
+probe width=896 pass=2 method=rows elapsed=1.048585 sum=d159b795
+probe width=896 pass=2 method=whole elapsed=1.057548 sum=d159b795
+probe width=4864 pass=1 method=whole elapsed=5.981742 sum=e0b1c347
+probe width=4864 pass=1 method=rows elapsed=5.988264 sum=e0b1c347
+probe width=4864 pass=1 method=window elapsed=5.484027 sum=e0b1c347
+probe width=4864 pass=2 method=window elapsed=5.348447 sum=e0b1c347
+probe width=4864 pass=2 method=rows elapsed=5.967933 sum=e0b1c347
+probe width=4864 pass=2 method=whole elapsed=5.965855 sum=e0b1c347
+verified scalar comparison, row tails, zero scale and whole-row fallback
+exit rc=0 epoch=1798645017

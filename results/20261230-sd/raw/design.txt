@@ -1,0 +1,198 @@
+{
+  "design": {
+    "bank_bits": [
+      13,
+      11
+    ],
+    "block_bytes": 512,
+    "bounce_allocation": 131072,
+    "cache_bytes": 8192,
+    "cache_line": 64,
+    "cache_ways": 2,
+    "ddr_banks": 8,
+    "ddr_row_bytes": 2048,
+    "ddr_rows": 8192,
+    "divider_at_limit": 3,
+    "driver_limit_hz": 25000000,
+    "dtlb": 4,
+    "fifo_bytes_per_direction": 512,
+    "max_sg": 32,
+    "period": 4,
+    "physical_page_offset_bits": [
+      11,
+      0
+    ],
+    "pins": {
+      "cd": "A1",
+      "clk": "B1",
+      "cmd": "C1",
+      "data[0]": "C2",
+      "data[1]": "E1",
+      "data[2]": "F1",
+      "data[3]": "D2",
+      "rst": "E2"
+    },
+    "raw_bytes_per_s": 9375000,
+    "request_bytes": 65536,
+    "sys_hz": 75000000,
+    "ungated_hz_at_limit": 18750000,
+    "wires": 4
+  },
+  "evidence": {
+    "board": {
+      "lines": {
+        "device": 87
+      },
+      "sha256": "182f93ea14b850cb894b6857de61bc19395b6ba9134f8d8e33c62c3c07a6ab75",
+      "source": ".work/litex-boards/litex_boards/targets/digilent_nexys4ddr.py"
+    },
+    "clock": {
+      "lines": {
+        "ceiling": 157,
+        "limit": 158,
+        "max": 182,
+        "width": 102
+      },
+      "sha256": "023b8245201a18af15429c6e35245423d78f5528af85a27c2861f785f5587979",
+      "source": "firmware/linux/litesdcard-startup.patch"
+    },
+    "cpu": {
+      "lines": {
+        "page_offset": 10642,
+        "word": 5735
+      },
+      "sha256": "6106583d7feb38620ae1becbc920b860d9e55fcbd4f7f74961ad95026e9ef6e0",
+      "source": "out/fpga/gateware/VexRiscvLitexSmpCluster_Cc1_Iw64Is8192Iy2_Dw64Ds8192Dy2_ITs4DTs4_Ldw64_Ood.v"
+    },
+    "ddr2": {
+      "lines": {
+        "organization": 764
+      },
+      "sha256": "c8042d6d303d53eec4866ad0c802a9392d04373c14d761166b45a40639c72d6e",
+      "source": ".work/litedram/litedram/modules.py"
+    },
+    "design": {
+      "lines": {
+        "l2": 84,
+        "sd": 87
+      },
+      "sha256": "df919da47f749bfa5dd3d0b180f65cdb3285390366ead18dd814b05e3a4ad5fa",
+      "source": "firmware/fpga/gateware.py"
+    },
+    "dma": {
+      "lines": {
+        "block2mem": 18,
+        "mem2block": 70
+      },
+      "sha256": "bdf34701c127b54e8efc401d2d34f0657805954a71697a4fab7ba6ac5bb4f446",
+      "source": ".work/litesdcard/litesdcard/frontend/dma.py"
+    },
+    "driver_input": {
+      "lines": {
+        "bounce": 569,
+        "direct": 316,
+        "from": 435,
+        "to": 331
+      },
+      "sha256": "12435cc7f0571c83ce110b514770e14fcf4d98a74046a83bbe4669fb98b90b0b",
+      "source": ".work/sdcard/litex_mmc.before.c"
+    },
+    "litex": {
+      "lines": {
+        "block2mem": 3297,
+        "mem2block": 3310
+      },
+      "sha256": "f2afa951ea6b22ac19869d03edfb695206407b65f720d9c5b7d880cb513994ea",
+      "source": ".work/litex/litex/soc/integration/soc.py"
+    },
+    "log": {
+      "lines": {
+        "block2mem": 71,
+        "mem2block": 72,
+        "wishbone": 17
+      },
+      "sha256": "3d40ed1bd2b4a466a580ca0b5f41facbaf41e96fc21a2950619b3b72b918d1c2",
+      "source": "out/fpga/litex.log"
+    },
+    "phy": {
+      "lines": {
+        "phases": 23,
+        "x16": 21
+      },
+      "sha256": "786f7422163e0944979abccbbc6fd379f0c9d44f5ceb89b21e6a951c1ff492bb",
+      "source": "out/fpga/software/include/generated/sdram_phy.h"
+    },
+    "req": {
+      "lines": {
+        "blocks": 13,
+        "bytes": 16,
+        "segments": 14
+      },
+      "sha256": "492a21330d839f71a92b3433571ffd6c3f41b2edf6cbbf0acddd4f5d99f4a314",
+      "source": "firmware/linux/litesdcard-bigreq.patch"
+    },
+    "soc": {
+      "lines": {
+        "CLOCK_FREQUENCY": 8,
+        "CPU_DCACHE_BLOCK_SIZE": 16,
+        "CPU_DCACHE_SIZE": 14,
+        "CPU_DCACHE_WAYS": 15,
+        "CPU_DTLB_SIZE": 20,
+        "CPU_DTLB_WAYS": 21,
+        "four": 62
+      },
+      "sha256": "acd4e6044076f982c3a5320a09c14cdbd00dbc0fde1444d0abd5fcf6d3e57a16",
+      "source": "out/fpga/software/include/generated/soc.h"
+    },
+    "top": {
+      "lines": {
+        "bank": 9848,
+        "clk_pad": 28965,
+        "data_0": 28995,
+        "data_1": 29010,
+        "data_2": 29025,
+        "data_3": 29040,
+        "dec": 22932,
+        "half": 12335,
+        "native": 6163,
+        "reload": 22930,
+        "row_col": 19661,
+        "row_hit": 8210,
+        "stop": 12333,
+        "toggle": 22928
+      },
+      "sha256": "4925c8c6418f1eb8c5d9b30126a2cb4e2162fa9aa55045ced307db08801f197f",
+      "source": "out/fpga/gateware/nexys_a7_ssh.v"
+    },
+    "tree": {
+      "lines": {
+        "clock": 20,
+        "sd": 161
+      },
+      "sha256": "831e449359ad612fb013de85bf89d02768f4f24a563cc1dae80e1a739b22f261",
+      "source": "out/boot/rv32.dts"
+    },
+    "xdc": {
+      "lines": {
+        "cd": 374,
+        "cd_voltage": 376,
+        "clk": 369,
+        "clk_voltage": 371,
+        "cmd": 363,
+        "cmd_voltage": 365,
+        "data[0]": 339,
+        "data[0]_voltage": 341,
+        "data[1]": 345,
+        "data[1]_voltage": 347,
+        "data[2]": 351,
+        "data[2]_voltage": 353,
+        "data[3]": 357,
+        "data[3]_voltage": 359,
+        "rst": 333,
+        "rst_voltage": 335
+      },
+      "sha256": "5bf9f294d01f109ae27c2fdc52b5877e94dca635ff434cd00bb09454edb238da",
+      "source": "out/fpga/gateware/nexys_a7_ssh.xdc"
+    }
+  }
+}

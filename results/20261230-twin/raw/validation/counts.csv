@@ -1,0 +1,5 @@
+groups,kernel,instructions,loads,stores,sp_loads,sp_stores,lbu,left12,multiplies
+14,single_four,18652,5093,303,165,183,904,896,3952
+14,together_four,14812,2596,253,133,132,8,0,3952
+76,single_four,93677,26793,799,165,183,4872,4864,21312
+76,together_four,73221,13384,749,133,132,8,0,21312

@@ -1,0 +1,186 @@
+request 000380 000000 shared 64 16 8 0 1345 28512 3949 220 20 20 68344 13 151643
+placement slot=0 tile=0 size=451584 end=451584 layer=1
+placement slot=1 tile=23 size=524160 end=975744 layer=2
+placement slot=2 tile=46 size=354816 end=1330560 layer=3
+placement slot=3 tile=57 size=451584 end=1782144 layer=4
+placement slot=4 tile=80 size=524160 end=2306304 layer=5
+placement slot=5 tile=103 size=354816 end=2661120 layer=6
+placement slot=6 tile=114 size=451584 end=3112704 layer=7
+placement slot=7 tile=137 size=524160 end=3636864 layer=8
+placement slot=8 tile=160 size=354816 end=3991680 layer=9
+placement slot=9 tile=171 size=451584 end=4443264 layer=10
+placement slot=10 tile=194 size=524160 end=4967424 layer=11
+placement slot=11 tile=217 size=354816 end=5322240 layer=12
+placement slot=12 tile=228 size=451584 end=5773824 layer=13
+placement slot=13 tile=251 size=524160 end=6297984 layer=14
+placement slot=14 tile=274 size=354816 end=6652800 layer=15
+placement slot=15 tile=285 size=451584 end=7104384 layer=16
+placement slot=16 tile=308 size=524160 end=7628544 layer=17
+placement slot=17 tile=331 size=354816 end=7983360 layer=18
+placement slot=18 tile=342 size=451584 end=8434944 layer=19
+placement slot=19 tile=365 size=524160 end=8959104 layer=20
+placement slot=20 tile=384 size=524160 end=9483264 layer=21
+placement slot=21 tile=399 size=451584 end=9934848 layer=22
+placement slot=22 tile=422 size=524160 end=10459008 layer=23
+placement slot=23 tile=441 size=524160 end=10983168 layer=24
+placement slot=24 tile=39 size=64512 end=11047680 layer=3
+placement slot=25 tile=108 size=354816 end=11402496 layer=6
+placement slot=26 tile=166 size=522576 end=11925072 layer=9
+placement slot=27 tile=210 size=64512 end=11989584 layer=12
+placement slot=28 tile=279 size=354816 end=12344400 layer=15
+placement slot=29 tile=337 size=522576 end=12866976 layer=18
+placement slot=30 tile=40 size=64512 end=12931488 layer=3
+placement slot=31 tile=222 size=354816 end=13286304 layer=12
+placement slot=32 tile=14 size=522576 end=13808880 layer=1
+placement slot=33 tile=58 size=64512 end=13873392 layer=4
+placement slot=34 tile=122 size=354816 end=14228208 layer=7
+placement slot=35 tile=185 size=522576 end=14750784 layer=10
+placement slot=36 tile=229 size=64512 end=14815296 layer=13
+placement slot=37 tile=293 size=354816 end=15170112 layer=16
+placement slot=38 tile=356 size=522576 end=15692688 layer=19
+placement slot=39 tile=400 size=64512 end=15757200 layer=22
+placement slot=40 tile=51 size=354816 end=16112016 layer=3
+placement slot=41 tile=71 size=522576 end=16634592 layer=4
+placement slot=42 tile=230 size=64512 end=16699104 layer=13
+placement slot=43 tile=407 size=354816 end=17053920 layer=22
+placement slot=44 tile=27 size=354816 end=17408736 layer=2
+placement slot=45 tile=77 size=64512 end=17473248 layer=5
+placement slot=46 tile=141 size=354816 end=17828064 layer=8
+placement slot=47 tile=198 size=354816 end=18182880 layer=11
+placement slot=48 tile=248 size=64512 end=18247392 layer=14
+placement slot=49 tile=309 size=524160 end=18771552 layer=17
+placement slot=50 tile=375 size=522576 end=19294128 layer=20
+placement slot=51 tile=381 size=64512 end=19358640 layer=21
+placement slot=52 tile=423 size=524160 end=19882800 layer=23
+placement slot=53 tile=451 size=522576 end=20405376 layer=24
+placement slot=54 tile=78 size=64512 end=20469888 layer=5
+placement slot=55 tile=232 size=524160 end=20994048 layer=13
+placement slot=56 tile=261 size=522576 end=21516624 layer=14
+placement slot=57 tile=382 size=64512 end=21581136 layer=21
+placement slot=58 tile=81 size=524160 end=22105296 layer=5
+placement slot=59 tile=394 size=522576 end=22627872 layer=21
+placement slot=60 tile=96 size=64512 end=22692384 layer=6
+placement slot=61 tile=270 size=524160 end=23216544 layer=15
+placement slot=62 tile=109 size=522576 end=23739120 layer=6
+placement slot=63 tile=211 size=64512 end=23803632 layer=12
+placement slot=64 tile=118 size=524160 end=24327792 layer=7
+placement slot=65 tile=299 size=522576 end=24850368 layer=16
+placement slot=66 tile=401 size=64512 end=24914880 layer=22
+placement slot=67 tile=42 size=524160 end=25439040 layer=3
+placement slot=68 tile=223 size=522576 end=25961616 layer=12
+placement slot=69 tile=153 size=64512 end=26026128 layer=9
+placement slot=70 tile=327 size=524160 end=26550288 layer=18
+placement slot=71 tile=33 size=522576 end=27072864 layer=2
+placement slot=72 tile=133 size=451584 end=27524448 layer=8
+placement slot=73 tile=195 size=524160 end=28048608 layer=11
+placement slot=74 tile=413 size=522576 end=28571184 layer=22
+placement slot=75 tile=152 size=451584 end=29022768 layer=9
+placement slot=76 tile=4 size=524160 end=29546928 layer=1
+placement slot=77 tile=186 size=522576 end=30069504 layer=10
+placement slot=78 tile=345 size=451584 end=30521088 layer=19
+placement slot=79 tile=61 size=524160 end=31045248 layer=4
+placement slot=80 tile=376 size=522576 end=31567824 layer=20
+placement slot=81 tile=437 size=451584 end=32019408 layer=24
+placement slot=82 tile=310 size=524160 end=32543568 layer=17
+placement slot=83 tile=432 size=522576 end=33066144 layer=23
+placement slot=84 tile=231 size=451584 end=33517728 layer=13
+placement slot=85 tile=252 size=524160 end=34041888 layer=14
+placement slot=86 tile=395 size=522576 end=34564464 layer=21
+placement slot=87 tile=76 size=451584 end=35016048 layer=5
+placement slot=88 tile=271 size=524160 end=35540208 layer=15
+placement slot=89 tile=110 size=522576 end=36062784 layer=6
+placement slot=90 tile=288 size=451584 end=36514368 layer=16
+placement slot=91 tile=119 size=524160 end=37038528 layer=7
+placement slot=92 tile=147 size=522576 end=37561104 layer=8
+placement slot=93 tile=209 size=451584 end=38012688 layer=12
+placement slot=94 tile=43 size=524160 end=38536848 layer=3
+placement slot=95 tile=167 size=522576 end=39059424 layer=9
+placement slot=96 tile=24 size=524160 end=39583584 layer=2
+placement slot=97 tile=328 size=524160 end=40107744 layer=18
+placement slot=98 tile=204 size=522576 end=40630320 layer=11
+placement slot=99 tile=346 size=524160 end=41154480 layer=19
+placement slot=100 tile=403 size=524160 end=41678640 layer=22
+placement slot=101 tile=187 size=522576 end=42201216 layer=10
+placement slot=102 tile=5 size=524160 end=42725376 layer=1
+placement slot=103 tile=442 size=524160 end=43249536 layer=24
+placement slot=104 tile=242 size=522576 end=43772112 layer=13
+placement slot=105 tile=62 size=524160 end=44296272 layer=4
+placement slot=106 tile=366 size=524160 end=44820432 layer=20
+placement slot=107 tile=433 size=522576 end=45343008 layer=23
+placement slot=108 tile=311 size=524160 end=45867168 layer=17
+placement slot=109 tile=82 size=524160 end=46391328 layer=5
+placement slot=110 tile=262 size=522576 end=46913904 layer=14
+placement slot=111 tile=385 size=524160 end=47438064 layer=21
+placement slot=112 tile=272 size=524160 end=47962224 layer=15
+placement slot=113 tile=300 size=522576 end=48484800 layer=16
+placement slot=114 tile=213 size=524160 end=49008960 layer=12
+placement slot=115 tile=99 size=524160 end=49533120 layer=6
+placement slot=116 tile=148 size=522576 end=50055696 layer=8
+placement slot=117 tile=120 size=524160 end=50579856 layer=7
+placement slot=118 tile=44 size=524160 end=51104016 layer=3
+placement slot=119 tile=168 size=522576 end=51626592 layer=9
+placement slot=120 tile=25 size=524160 end=52150752 layer=2
+placement slot=121 tile=196 size=524160 end=52674912 layer=11
+placement slot=122 tile=341 size=361152 end=53036064 layer=18
+placement slot=123 tile=347 size=524160 end=53560224 layer=19
+placement slot=124 tile=404 size=524160 end=54084384 layer=22
+placement slot=125 tile=189 size=361152 end=54445536 layer=10
+placement slot=126 tile=6 size=524160 end=54969696 layer=1
+placement slot=127 tile=443 size=524160 end=55493856 layer=24
+placement slot=128 tile=246 size=361152 end=55855008 layer=13
+placement slot=129 tile=63 size=524160 end=56379168 layer=4
+placement slot=130 tile=367 size=524160 end=56903328 layer=20
+placement slot=131 tile=436 size=361152 end=57264480 layer=23
+placement slot=132 tile=313 size=524160 end=57788640 layer=17
+placement slot=133 tile=83 size=524160 end=58312800 layer=5
+placement slot=134 tile=253 size=524160 end=58836960 layer=14
+placement slot=135 tile=386 size=524160 end=59361120 layer=21
+placement slot=136 tile=273 size=524160 end=59885280 layer=15
+placement slot=137 tile=338 size=522576 end=60407856 layer=18
+placement slot=138 tile=289 size=524160 end=60932016 layer=16
+placement slot=139 tile=224 size=522576 end=61454592 layer=12
+placement slot=140 tile=100 size=524160 end=61978752 layer=6
+placement slot=141 tile=138 size=524160 end=62502912 layer=8
+placement slot=142 tile=121 size=524160 end=63027072 layer=7
+placement slot=143 tile=175 size=524160 end=63551232 layer=10
+placement slot=144 tile=45 size=524160 end=64075392 layer=3
+placement slot=145 tile=156 size=524160 end=64599552 layer=9
+placement slot=146 tile=233 size=524160 end=65123712 layer=13
+placement slot=147 tile=26 size=524160 end=65647872 layer=2
+placement slot=148 tile=208 size=361152 end=66009024 layer=11
+placement slot=149 tile=360 size=361152 end=66370176 layer=19
+placement slot=150 tile=417 size=361152 end=66731328 layer=22
+ready init_s=0.009 cache_mib=63.64 tile_kib=512 tile_count=603 prefetch=double-buffer dot=fixed format=compact36 context=1024 batch=8 budget_mib=80
+plan policy=B6 fill=eager cold=0 cache_tiles=151 cache_payload=66731328 pool_bytes=67108864 estimate=75316892 preload_bytes=66731328 preload_s=0.0080 runner=852088 tile_index=28944 table_bytes=3649480
+decode pos=248 input=1 elapsed=0.108 input_tok_s=9.29273 read_mib=206.87 read_s=0.014 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=248 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5736960 kv_pool=5898240 evicted=12 check_s=0.0226 advice_errors=615 vocab_s=0.0278 logits=285aa0f6a66c0f19
+layers_s pos=248 0.0033 0.0032 0.0033 0.0033 0.0033 0.0033 0.0033 0.0035 0.0036 0.0037 0.0032 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0033 0.0034 0.0032
+choice step=1 input=1345 target=28512 answer=28512 nll=0.000351471782 heads=0
+decode pos=249 input=1 elapsed=0.107 input_tok_s=9.34772 read_mib=206.87 read_s=0.015 wait_s=0.000 matvec_s=0.082 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=249 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5760000 kv_pool=5898240 evicted=12 check_s=0.0218 advice_errors=1079 vocab_s=0.0279 logits=e19f70787457a7c8
+layers_s pos=249 0.0032 0.0033 0.0032 0.0032 0.0033 0.0032 0.0032 0.0036 0.0036 0.0036 0.0032 0.0033 0.0033 0.0032 0.0033 0.0032 0.0033 0.0033 0.0032 0.0032 0.0034 0.0033 0.0032 0.0032
+choice step=2 input=28512 target=3949 answer=3949 nll=0.307036399079 heads=0
+decode pos=250 input=1 elapsed=0.107 input_tok_s=9.35813 read_mib=206.87 read_s=0.014 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=250 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5783040 kv_pool=5898240 evicted=12 check_s=0.0220 advice_errors=1543 vocab_s=0.0277 logits=0c5ffd517badb80a
+layers_s pos=250 0.0033 0.0033 0.0032 0.0032 0.0033 0.0032 0.0032 0.0036 0.0035 0.0036 0.0033 0.0032 0.0033 0.0032 0.0033 0.0032 0.0032 0.0034 0.0033 0.0034 0.0032 0.0033 0.0032 0.0032
+choice step=3 input=3949 target=220 answer=220 nll=0.531498135457 heads=0
+decode pos=251 input=1 elapsed=0.107 input_tok_s=9.38183 read_mib=206.87 read_s=0.014 wait_s=0.000 matvec_s=0.081 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=251 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5806080 kv_pool=5898240 evicted=12 check_s=0.0218 advice_errors=2007 vocab_s=0.0276 logits=af6d043f09d15019
+layers_s pos=251 0.0033 0.0032 0.0033 0.0032 0.0032 0.0032 0.0032 0.0036 0.0036 0.0035 0.0033 0.0032 0.0033 0.0032 0.0032 0.0033 0.0032 0.0033 0.0032 0.0032 0.0033 0.0032 0.0033 0.0032
+choice step=4 input=220 target=20 answer=20 nll=0.203797013449 heads=0
+decode pos=252 input=1 elapsed=0.108 input_tok_s=9.28781 read_mib=206.87 read_s=0.015 wait_s=0.000 matvec_s=0.082 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=252 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5829120 kv_pool=5898240 evicted=12 check_s=0.0220 advice_errors=2471 vocab_s=0.0281 logits=aae7065eb14a7885
+layers_s pos=252 0.0034 0.0032 0.0032 0.0033 0.0033 0.0033 0.0032 0.0036 0.0036 0.0036 0.0034 0.0032 0.0033 0.0033 0.0032 0.0033 0.0032 0.0032 0.0033 0.0032 0.0033 0.0032 0.0033 0.0033
+choice step=5 input=20 target=20 answer=20 nll=0.694047259015 heads=0
+decode pos=253 input=1 elapsed=0.108 input_tok_s=9.26012 read_mib=206.87 read_s=0.015 wait_s=0.000 matvec_s=0.082 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=253 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5852160 kv_pool=5898240 evicted=12 check_s=0.0219 advice_errors=2935 vocab_s=0.0283 logits=7bec67da1b0601c3
+layers_s pos=253 0.0033 0.0033 0.0032 0.0034 0.0032 0.0032 0.0033 0.0036 0.0036 0.0036 0.0033 0.0033 0.0033 0.0033 0.0032 0.0033 0.0033 0.0033 0.0033 0.0032 0.0032 0.0032 0.0032 0.0032
+choice step=6 input=20 target=68344 answer=68344 nll=0.230831839631 heads=0
+decode pos=254 input=1 elapsed=0.109 input_tok_s=9.19253 read_mib=206.87 read_s=0.016 wait_s=0.000 matvec_s=0.083 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=254 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5875200 kv_pool=5898240 evicted=12 check_s=0.0219 advice_errors=3399 vocab_s=0.0283 logits=810e8928791e2269
+layers_s pos=254 0.0037 0.0033 0.0033 0.0033 0.0033 0.0033 0.0032 0.0036 0.0038 0.0036 0.0034 0.0032 0.0032 0.0033 0.0032 0.0034 0.0033 0.0032 0.0033 0.0032 0.0033 0.0032 0.0035 0.0033
+choice step=7 input=68344 target=13 answer=13 nll=1.283571535414 heads=0
+decode pos=255 input=1 elapsed=0.108 input_tok_s=9.22109 read_mib=206.87 read_s=0.014 wait_s=0.000 matvec_s=0.083 retries=0 fallback_rows=0 reread_mib=0.00
+traffic pos=255 read_bytes=216921168 mapped_bytes=0 hit_bytes=60932016 cached=60932016 kv_used=5898240 kv_pool=5898240 evicted=12 check_s=0.0219 advice_errors=3863 vocab_s=0.0279 logits=ee1c2023fc97cb75
+layers_s pos=255 0.0033 0.0033 0.0034 0.0032 0.0032 0.0033 0.0034 0.0040 0.0037 0.0036 0.0033 0.0032 0.0034 0.0033 0.0034 0.0034 0.0033 0.0033 0.0032 0.0033 0.0033 0.0032 0.0033 0.0033
+choice step=8 input=13 target=151643 answer=576 nll=1.212103409687 heads=0

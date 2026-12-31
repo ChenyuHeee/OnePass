@@ -1,0 +1,11 @@
+prompt.txt: OK
+b6: OK
+archive=a7bench.kaFeij.initial.onepass
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  b6
+3f6d4694872a93200be7780ed5cf9d5eef26376816528696ec9b148faf89f3ca  base.sh
+5baa7ff16e4cef4ca0c57c5aaa25f570e2590cc16e06958f9027e76663fc5cf6  prompt.txt
+start b6 1798659743
+done generated=2 total_s=4622.685 first_token_s=4457.231 decode_tok_s=0.00604 peak_rss_mib=104.32
+exit rc=0 epoch=1798664367
+ce586e54fecad730c0f10e5871e3b99b74019785ca93eca4a393f7dad84fdc5b  initial-b6.txt
+b6 complete initial

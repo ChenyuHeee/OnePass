@@ -1,0 +1,14 @@
+command=/tmp/bin/a7-qwen --policy B4 --cold --profile --ctx 512 --cache-mib 52 --tile-kib 512 --budget-mib 80 --batch 4 --new 3 /tmp/model.a7q4c 12522 5193
+mode=B4
+resident_pages=0,0,0
+rc=0
+wall_ns=415131250
+user_s=0.394221
+system_s=0.086362
+maxrss_kib=68004
+major=1
+minor=1852
+inblock=1458408
+outblock=7
+oom_kill=0
+limit_events=0

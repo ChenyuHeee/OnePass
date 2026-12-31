@@ -1,0 +1,16 @@
+make: Entering directory '/work/checked/onepass'
+mkdir -p "../out/safe2"
+cc -O1 -g -fsanitize=undefined -fsanitize-undefined-trap-on-error -fno-omit-frame-pointer -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread  -o "../out/safe2/a7-qwen-onepass" main.c plan.c ../stream.c ../compact.c -lm
+cc -O1 -g -fsanitize=undefined -fsanitize-undefined-trap-on-error -fno-omit-frame-pointer -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread  -o "../out/safe2/check" check.c plan.c ../stream.c ../compact.c -lm
+"../out/safe2/check"
+1024 bitwise dot comparisons passed, including zero and fallback scales
+524800 layouts, 3072 complete matrix walks, max unused 11968 bytes
+"../out/safe2/a7-qwen-onepass" --plan 64 2
+onepass prompt=64 outputs=2 body=67108864 head=0 slab=2796200 scratch=2237696 arena=69346560 reserve=8388608 planned=490182336 gap=11968
+"../out/safe2/a7-qwen-onepass" --plan 512 17
+onepass prompt=512 outputs=17 body=57149824 head=9959040 slab=2381240 scratch=17901568 arena=75051392 reserve=8388608 planned=3854100096 gap=62080
+! "../out/safe2/a7-qwen-onepass" --plan 1024 2
+a7-qwen-onepass: request exceeds 1024 positions
+make: Leaving directory '/work/checked/onepass'
+9868733913c755f285ef76a71e295f4ba767f26c3ccb90e98b5e75e90ced6418  out/safe2/a7-qwen-onepass
+0059ae81da8303c554915fcc9a7780b8afbecdeba8a8975ee8eaf55afd18ea42  out/safe2/check

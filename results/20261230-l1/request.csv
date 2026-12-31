@@ -1,0 +1,2 @@
+run,program,start_epoch,end_epoch,first_s,total_s,decode_s,prefill_s,body_s,vocab_s,init_and_profile_s,read_s,wait_s,check_s,matvec_s,estimate_bytes,peak_rss_mib,matrix_bytes,prefill_bytes,decode_bytes,mmc_sectors,init_sectors,first_sectors,mmc_mib,retries,fallback_rows,advice_errors,suspect_rows,pswpin,pswpout,oom_kill,mmc_written
+cache-D,window,1798645329,1798650678,5234.283,5347.771,113.412,5232.713,5206.1194,26.5936,1.570,92.418,0.143,17.8757,4735.629,77009280,71.00,490182336,277853184,212329152,972940,7896,550802,475.068359375,0,0,0,0,0,0,0,2

@@ -1,0 +1,100 @@
+smol360-low
+staging smol360-q4_0.gguf
+model staged
+r01-mmap: rc=0, initial_pages=0, peak=183.48 MiB, read=3700.81 MiB
+r01-sync: rc=0, initial_pages=0, peak=160.75 MiB, read=2599.92 MiB
+r01-prefetch: rc=0, initial_pages=0, peak=171.95 MiB, read=2608.83 MiB
+r02-sync: rc=0, initial_pages=0, peak=160.72 MiB, read=2599.92 MiB
+r02-prefetch: rc=0, initial_pages=0, peak=172.82 MiB, read=2608.83 MiB
+r02-mmap: rc=0, initial_pages=0, peak=183.04 MiB, read=3699.43 MiB
+r03-prefetch: rc=0, initial_pages=0, peak=174.77 MiB, read=2608.83 MiB
+r03-mmap: rc=0, initial_pages=0, peak=183.14 MiB, read=3699.76 MiB
+r03-sync: rc=0, initial_pages=0, peak=160.72 MiB, read=2599.92 MiB
+r04-prefetch: rc=0, initial_pages=0, peak=172.82 MiB, read=2608.83 MiB
+r04-sync: rc=0, initial_pages=0, peak=160.75 MiB, read=2599.92 MiB
+r04-mmap: rc=0, initial_pages=0, peak=183.23 MiB, read=3700.36 MiB
+r05-mmap: rc=0, initial_pages=0, peak=183.33 MiB, read=3699.53 MiB
+r05-prefetch: rc=0, initial_pages=0, peak=172.82 MiB, read=2608.83 MiB
+r05-sync: rc=0, initial_pages=0, peak=160.72 MiB, read=2599.92 MiB
+r06-sync: rc=0, initial_pages=0, peak=162.73 MiB, read=2599.92 MiB
+r06-mmap: rc=0, initial_pages=0, peak=183.13 MiB, read=3700.70 MiB
+r06-prefetch: rc=0, initial_pages=0, peak=172.82 MiB, read=2608.83 MiB
+smol360-high
+staging smol360-q4_0.gguf
+model staged
+r01-mmap: rc=0, initial_pages=0, peak=265.29 MiB, read=219.02 MiB
+r01-sync: rc=0, initial_pages=0, peak=162.72 MiB, read=2599.92 MiB
+r01-prefetch: rc=0, initial_pages=0, peak=173.93 MiB, read=2608.83 MiB
+r02-sync: rc=0, initial_pages=0, peak=160.75 MiB, read=2599.92 MiB
+r02-prefetch: rc=0, initial_pages=0, peak=172.76 MiB, read=2608.83 MiB
+r02-mmap: rc=0, initial_pages=0, peak=267.29 MiB, read=219.02 MiB
+r03-prefetch: rc=0, initial_pages=0, peak=172.76 MiB, read=2608.83 MiB
+r03-mmap: rc=0, initial_pages=0, peak=265.18 MiB, read=219.02 MiB
+r03-sync: rc=0, initial_pages=0, peak=160.23 MiB, read=2599.92 MiB
+r04-prefetch: rc=0, initial_pages=0, peak=172.81 MiB, read=2608.83 MiB
+r04-sync: rc=0, initial_pages=0, peak=162.79 MiB, read=2599.92 MiB
+r04-mmap: rc=0, initial_pages=0, peak=265.20 MiB, read=219.02 MiB
+r05-mmap: rc=0, initial_pages=0, peak=265.27 MiB, read=219.02 MiB
+r05-prefetch: rc=0, initial_pages=0, peak=172.82 MiB, read=2608.83 MiB
+r05-sync: rc=0, initial_pages=0, peak=160.72 MiB, read=2599.92 MiB
+r06-sync: rc=0, initial_pages=0, peak=160.73 MiB, read=2599.92 MiB
+r06-mmap: rc=0, initial_pages=0, peak=265.30 MiB, read=219.02 MiB
+r06-prefetch: rc=0, initial_pages=0, peak=172.76 MiB, read=2608.83 MiB
+smol-low
+staging smol-f16.gguf
+model staged
+r01-mmap: rc=0, initial_pages=0, peak=214.89 MiB, read=4370.18 MiB
+r01-sync: rc=0, initial_pages=0, peak=172.60 MiB, read=3017.95 MiB
+r01-prefetch: rc=0, initial_pages=0, peak=188.60 MiB, read=3029.34 MiB
+r02-sync: rc=0, initial_pages=0, peak=174.59 MiB, read=3017.95 MiB
+r02-prefetch: rc=0, initial_pages=0, peak=188.05 MiB, read=3029.34 MiB
+r02-mmap: rc=0, initial_pages=0, peak=214.91 MiB, read=4370.11 MiB
+r03-prefetch: rc=0, initial_pages=0, peak=188.09 MiB, read=3029.34 MiB
+r03-mmap: rc=0, initial_pages=0, peak=214.64 MiB, read=4367.73 MiB
+r03-sync: rc=0, initial_pages=0, peak=172.58 MiB, read=3017.95 MiB
+r04-prefetch: rc=0, initial_pages=0, peak=188.68 MiB, read=3029.34 MiB
+r04-sync: rc=0, initial_pages=0, peak=173.53 MiB, read=3017.95 MiB
+r04-mmap: rc=0, initial_pages=0, peak=214.66 MiB, read=4367.29 MiB
+r05-mmap: rc=0, initial_pages=0, peak=214.87 MiB, read=4370.15 MiB
+r05-prefetch: rc=0, initial_pages=0, peak=188.59 MiB, read=3029.34 MiB
+r05-sync: rc=0, initial_pages=0, peak=172.09 MiB, read=3017.95 MiB
+r06-sync: rc=0, initial_pages=0, peak=172.46 MiB, read=3017.95 MiB
+r06-mmap: rc=0, initial_pages=0, peak=214.58 MiB, read=4369.46 MiB
+r06-prefetch: rc=0, initial_pages=0, peak=190.60 MiB, read=3029.34 MiB
+smol-high
+staging smol-f16.gguf
+model staged
+r01-mmap: rc=0, initial_pages=0, peak=295.68 MiB, read=258.44 MiB
+r01-sync: rc=0, initial_pages=0, peak=172.61 MiB, read=3017.95 MiB
+r01-prefetch: rc=0, initial_pages=0, peak=188.68 MiB, read=3029.34 MiB
+r02-sync: rc=0, initial_pages=0, peak=173.50 MiB, read=3017.95 MiB
+r02-prefetch: rc=0, initial_pages=0, peak=188.25 MiB, read=3029.34 MiB
+r02-mmap: rc=0, initial_pages=0, peak=295.68 MiB, read=258.44 MiB
+r03-prefetch: rc=0, initial_pages=0, peak=188.61 MiB, read=3029.34 MiB
+r03-mmap: rc=0, initial_pages=0, peak=295.76 MiB, read=258.44 MiB
+r03-sync: rc=0, initial_pages=0, peak=172.58 MiB, read=3017.95 MiB
+r04-prefetch: rc=0, initial_pages=0, peak=188.68 MiB, read=3029.34 MiB
+r04-sync: rc=0, initial_pages=0, peak=172.61 MiB, read=3017.95 MiB
+r04-mmap: rc=0, initial_pages=0, peak=295.67 MiB, read=258.44 MiB
+r05-mmap: rc=0, initial_pages=0, peak=295.69 MiB, read=258.44 MiB
+r05-prefetch: rc=0, initial_pages=0, peak=190.59 MiB, read=3029.34 MiB
+r05-sync: rc=0, initial_pages=0, peak=172.56 MiB, read=3017.95 MiB
+r06-sync: rc=0, initial_pages=0, peak=172.58 MiB, read=3017.95 MiB
+r06-mmap: rc=0, initial_pages=0, peak=295.62 MiB, read=258.44 MiB
+r06-prefetch: rc=0, initial_pages=0, peak=188.67 MiB, read=3029.34 MiB
+qwen-compatible
+staging qwen-q4_0.gguf
+model staged
+r01-mmap: rc=0, initial_pages=0, peak=397.91 MiB, read=336.37 MiB
+r01-sync: rc=0, initial_pages=0, peak=422.25 MiB, read=2189.93 MiB
+r01-prefetch: rc=-6, initial_pages=0, peak=432.24 MiB, read=469.88 MiB
+Traceback (most recent call last):
+  File "/scripts/measure.py", line 149, in <module>
+    main()
+    ~~~~^^
+  File "/scripts/measure.py", line 145, in main
+    run(directory, f"r{i+1:02d}-{mode}", mode, args.am, args.tokens, args.trace)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scripts/measure.py", line 102, in run
+    raise RuntimeError(f"see {label}.stderr")
+RuntimeError: see r01-prefetch.stderr

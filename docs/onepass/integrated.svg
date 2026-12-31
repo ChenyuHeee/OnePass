@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-labelledby="integrated-title integrated-desc" font-family="Helvetica Neue,Arial,Liberation Sans,sans-serif">
+<title id="integrated-title">Request latency and device reads on the same 64-token prompt</title>
+<desc id="integrated-desc">A thin divider marks each prefill batch. The last segment covers one more generated token.</desc>
+<defs>
+</defs>
+<rect x="0" y="0" width="1000" height="260" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="integrated-legend">
+<rect x="147" y="8" width="24" height="14" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="180" y="22" text-anchor="start" font-size="18" font-weight="400" fill="#183341">Through first token</text>
+<rect x="384" y="8" width="24" height="14" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="417" y="22" text-anchor="start" font-size="18" font-weight="400" fill="#183341">After first token</text>
+<rect x="610" y="8" width="28" height="14" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<path d="M624 8 L624 22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+<text x="647" y="22" text-anchor="start" font-size="18" font-weight="400" fill="#183341">Prefill batch boundary</text>
+</g>
+<g id="integrated-time">
+<text x="9" y="64" text-anchor="start" font-size="20" font-weight="650" fill="#183341">(a)  Request time (s)</text>
+<path d="M93 82 L93 210" fill="none" stroke="#536d79" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M93 210 L93 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="93" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">0</text>
+<path d="M158 82 L158 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M158 210 L158 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="158" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">1,000</text>
+<path d="M223 82 L223 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M223 210 L223 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="223" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">2,000</text>
+<path d="M288 82 L288 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M288 210 L288 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="288" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">3,000</text>
+<path d="M353 82 L353 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M353 210 L353 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="353" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">4,000</text>
+<path d="M418 82 L418 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M418 210 L418 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="418" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">5,000</text>
+<path d="M93 210 L418 210" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="81" y="119" text-anchor="end" font-size="18" font-weight="550" fill="#183341">B0</text>
+<rect x="93" y="99" width="289.72" height="28" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="382.72" y="99" width="10.755" height="28" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<path d="M382.72 99 L382.72 127" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="401.475" y="119" text-anchor="start" font-size="17" font-weight="550" fill="#183341">4,622.7</text>
+<path d="M109.381 99 L109.381 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M126.058 99 L126.058 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M143.027 99 L143.027 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M160.161 99 L160.161 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M177.506 99 L177.506 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M195.073 99 L195.073 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M212.813 99 L212.813 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M230.824 99 L230.824 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M248.846 99 L248.846 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M267.032 99 L267.032 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M285.544 99 L285.544 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M304.08 99 L304.08 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M322.889 99 L322.889 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M341.69 99 L341.69 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M360.679 99 L360.679 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="81" y="180" text-anchor="end" font-size="18" font-weight="550" fill="#183341">OnePass</text>
+<rect x="93" y="160" width="161.712" height="28" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="254.712" y="160" width="5.543" height="28" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<path d="M254.712 160 L254.712 188" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="268.255" y="180" text-anchor="start" font-size="17" font-weight="550" fill="#183341">2,573.2</text>
+</g>
+<g id="integrated-reads">
+<text x="515" y="64" text-anchor="start" font-size="20" font-weight="650" fill="#183341">(b)  Device reads (MiB)</text>
+<path d="M599 82 L599 210" fill="none" stroke="#536d79" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M599 210 L599 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="599" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">0</text>
+<path d="M664 82 L664 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M664 210 L664 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="664" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">800</text>
+<path d="M729 82 L729 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M729 210 L729 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="729" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">1,600</text>
+<path d="M794 82 L794 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M794 210 L794 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="794" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">2,400</text>
+<path d="M859 82 L859 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M859 210 L859 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="859" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">3,200</text>
+<path d="M924 82 L924 210" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M924 210 L924 216" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="924" y="237" text-anchor="middle" font-size="17" font-weight="400" fill="#183341">4,000</text>
+<path d="M599 210 L924 210" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="587" y="119" text-anchor="end" font-size="18" font-weight="550" fill="#183341">B0</text>
+<rect x="599" y="99" width="248.842" height="28" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="847.842" y="99" width="20.402" height="28" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<path d="M847.842 99 L847.842 127" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="876.245" y="119" text-anchor="start" font-size="17" font-weight="550" fill="#183341">3,313.8</text>
+<path d="M614.94 99 L614.94 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M630.587 99 L630.587 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M646.188 99 L646.188 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M661.777 99 L661.777 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M677.359 99 L677.359 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M692.863 99 L692.863 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M708.334 99 L708.334 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M723.631 99 L723.631 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M738.687 99 L738.687 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M753.678 99 L753.678 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M768.589 99 L768.589 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M783.457 99 L783.457 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M798.31 99 L798.31 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M812.83 99 L812.83 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M827.43 99 L827.43 127" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="587" y="180" text-anchor="end" font-size="18" font-weight="550" fill="#183341">OnePass</text>
+<rect x="599" y="160" width="22.135" height="28" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="621.135" y="160" width="16.453" height="28" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<path d="M621.135 160 L621.135 188" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="645.588" y="180" text-anchor="start" font-size="17" font-weight="550" fill="#183341">474.9</text>
+</g>
+</svg>

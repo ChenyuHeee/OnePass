@@ -1,0 +1,4 @@
+==26==Installed the sigaction for signal 11
+==26==Installed the sigaction for signal 7
+==26==Installed the sigaction for signal 8
+***** Running under ThreadSanitizer v3 (pid 26) *****

@@ -1,0 +1,14 @@
+shape tokens=64 rows=96 seed=8317
+probe width=896 pass=1 method=whole elapsed=0.006491 sum=d159b795
+probe width=896 pass=1 method=rows elapsed=0.006463 sum=d159b795
+probe width=896 pass=1 method=window elapsed=0.003332 sum=d159b795
+probe width=896 pass=2 method=window elapsed=0.003247 sum=d159b795
+probe width=896 pass=2 method=rows elapsed=0.006415 sum=d159b795
+probe width=896 pass=2 method=whole elapsed=0.006297 sum=d159b795
+probe width=4864 pass=1 method=whole elapsed=0.036435 sum=e0b1c347
+probe width=4864 pass=1 method=rows elapsed=0.035448 sum=e0b1c347
+probe width=4864 pass=1 method=window elapsed=0.019453 sum=e0b1c347
+probe width=4864 pass=2 method=window elapsed=0.019458 sum=e0b1c347
+probe width=4864 pass=2 method=rows elapsed=0.035414 sum=e0b1c347
+probe width=4864 pass=2 method=whole elapsed=0.036084 sum=e0b1c347
+verified scalar comparison, row tails, zero scale and whole-row fallback

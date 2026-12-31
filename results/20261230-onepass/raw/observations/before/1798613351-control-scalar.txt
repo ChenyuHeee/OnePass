@@ -1,0 +1,10 @@
+1798613351
+control complete control
+rc=0
+exit rc=0 epoch=1798613295
+decode pos=64 input=1 elapsed=112.245 input_tok_s=0.00891 read_mib=202.49 read_s=71.616 wait_s=3.064 matvec_s=76.536 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=3456.317 first_token_s=3343.996 decode_tok_s=0.00890 peak_rss_mib=71.10
+exit rc=0 epoch=1798613295
+MemAvailable:     106216 kB
+SwapFree:          65532 kB

@@ -1,0 +1,3 @@
+[    8.350425] exFAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+/dev/mmcblk0p1 /mnt/sd exfat rw,relatime,fmask=0022,dmask=0022,iocharset=utf8,errors=remount-ro
+1798634847

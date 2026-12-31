@@ -1,0 +1,3 @@
+snapshot phase=start pos=0 MemFree=13538976 MemAvailable=15447912 Cached=542640 SwapFree=4194300 Dirty=524 AnonPages=263196 VmHWM=26344 VmRSS=26344 RssAnon=23364 RssFile=2980 VmPTE=264 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=4085 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0
+requested 72.20 MiB with a 12 MiB budget
+a7-qwen: lower --ctx, --pool-kib or --cache-mib, or raise --budget-mib

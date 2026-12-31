@@ -1,0 +1,9 @@
+twin: OK
+archive=a7bench.kaFeij.micro.onepass
+d09170cd05fad06ba94145a0974e757ca2da13162b24f6b1bcb8ff3f85c1cba4  twin
+5733c38b8e3ec8d481e71afb044f6aa7054a6797a118245c11c4575b492dc4dc  twin.sh
+start twin 1798659667
+probe width=4864 pass=2 mode=single seconds=2.524669 equal=6144
+exit rc=0 epoch=1798659695
+4a3ce6142f7e4a62df5f8af875dd39048467976b3cee6ee6722f4adb7621b9dd  micro-twin.txt
+twin complete micro

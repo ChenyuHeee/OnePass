@@ -1,0 +1,1 @@
+word_decode_pass=1

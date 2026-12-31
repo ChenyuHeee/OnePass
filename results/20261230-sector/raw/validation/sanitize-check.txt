@@ -1,0 +1,2 @@
+1024 bitwise dot comparisons passed, including zero and fallback scales
+524800 layouts, 9216 complete matrix walks, max unused 11968 bytes

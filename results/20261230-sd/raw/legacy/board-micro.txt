@@ -1,0 +1,19 @@
+cache 2 KiB: 118.61 ns/load (0)
+cache 3 KiB: 113.46 ns/load (528)
+cache 4 KiB: 113.30 ns/load (0)
+cache 5 KiB: 116.00 ns/load (0)
+cache 6 KiB: 125.49 ns/load (832)
+cache 8 KiB: 128.24 ns/load (1072)
+cache 10 KiB: 318.48 ns/load (0)
+cache 12 KiB: 448.38 ns/load (1008)
+cache 16 KiB: 588.49 ns/load (1840)
+cache 32 KiB: 725.10 ns/load (4544)
+cache 64 KiB: 784.96 ns/load (2816)
+width=896 scalar packed      0.400564 s
+width=896 table              0.357672 s
+width=896 paired rows        0.417950 s
+width=896 paired rows table  0.408023 s
+width=4864 scalar packed      2.386439 s
+width=4864 table              2.237926 s
+width=4864 paired rows        2.378799 s
+width=4864 paired rows table  2.969776 s

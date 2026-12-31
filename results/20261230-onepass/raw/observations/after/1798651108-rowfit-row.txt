@@ -1,0 +1,10 @@
+1798651108
+start row 1798651103
+snapshot phase=ready pos=0 MemFree=98072 MemAvailable=103268 Cached=8328 SwapFree=65532 Dirty=0 AnonPages=4416 VmHWM=3972 VmRSS=39
+Name:	row
+State:	R (running)
+VmRSS:	    5380 kB
+VmSwap:	       0 kB
+   46692       84  4785249  1183181      120     1979     2138    11155        0   609680  1194336        0        0        0        0        0        0
+MemAvailable:     101704 kB
+SwapFree:          65532 kB

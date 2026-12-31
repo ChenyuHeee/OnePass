@@ -1,0 +1,10 @@
+1798616566
+lanes complete late
+rc=0
+exit rc=0 epoch=1798616521
+decode pos=64 input=1 elapsed=113.245 input_tok_s=0.00883 read_mib=202.49 read_s=71.443 wait_s=3.111 matvec_s=77.518 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=3148.516 first_token_s=3035.197 decode_tok_s=0.00882 peak_rss_mib=71.04
+exit rc=0 epoch=1798616521
+MemAvailable:     106452 kB
+SwapFree:          65532 kB

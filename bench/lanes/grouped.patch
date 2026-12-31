@@ -1,0 +1,119 @@
+--- a/kernel.h
++++ b/kernel.h
+@@ -15 +15 @@
+-static inline float a7_quantize(Activation *dst, const float *src, unsigned cols)
++static inline float a7_quantize_stride(Activation *dst, const float *src, unsigned cols, unsigned stride)
+@@ -19 +19 @@
+-        Activation *a = &dst[group];
++        Activation *a = &dst[group*stride];
+@@ -47 +47 @@
+-        dst[g].fixed_scale = (int)(dst[g].scale * multiplier + 0.5f);
++        dst[g*stride].fixed_scale = (int)(dst[g*stride].scale * multiplier + 0.5f);
+@@ -48,0 +49,5 @@
++}
++
++static inline float a7_quantize(Activation *dst, const float *src, unsigned cols)
++{
++    return a7_quantize_stride(dst, src, cols, 1);
+@@ -110 +115,2 @@
+-static inline float a7_dot_compact_row(const CompactBlock *w, const Activation *x, unsigned groups)
++static inline float a7_dot_compact_stride(const CompactBlock *w, const Activation *x,
++                                          unsigned groups, unsigned stride)
+@@ -114,2 +120,2 @@
+-        sum += (float)a7_dot64_weights(w[g].weights, w[g].sum, &x[g]) *
+-               (a7_compact_scale(w[g].maximum) * x[g].scale);
++        sum += (float)a7_dot64_weights(w[g].weights, w[g].sum, &x[g*stride]) *
++               (a7_compact_scale(w[g].maximum) * x[g*stride].scale);
+@@ -116,0 +123,5 @@
++}
++
++static inline float a7_dot_compact_row(const CompactBlock *w, const Activation *x, unsigned groups)
++{
++    return a7_dot_compact_stride(w, x, groups, 1);
+--- a/onepass/check.c
++++ b/onepass/check.c
+@@ -22,0 +23 @@
++    Activation lanes[4*(A7_FFN/A7_GROUP)];
+@@ -31,0 +33,4 @@
++            float grouped=a7_quantize_stride(lanes+t,input,cols,4);
++            assert(!memcmp(&grouped,&factors[t],sizeof(float)));
++            for (unsigned k=0; k<groups; ++k)
++                assert(!memcmp(&x[t][k],&lanes[4*k+t],sizeof(Activation)));
+@@ -45 +50 @@
+-        dot4(tiled,w,x,groups,factors,lut);
++        dot4(tiled,w,lanes,groups,factors,lut);
+--- a/onepass/dot4.S
++++ b/onepass/dot4.S
+@@ -2 +2 @@
+- * a0: CompactBlock*, a1: PackedInput*, a2: groups, a3: raw[][4].
++ * a0: CompactBlock*, a1: Activation* (four lanes per group), a2: groups, a3: raw[][4].
+@@ -18 +18 @@
+-    li t4, 10640
++    li t4, 140
+@@ -72,4 +72,4 @@
+-    addi a1, a1, 140
+-    addi a4, a4, 140
+-    addi a5, a5, 140
+-    addi a6, a6, 140
++    addi a1, a1, 560
++    addi a4, a4, 560
++    addi a5, a5, 560
++    addi a6, a6, 560
+--- a/onepass/dot4.h
++++ b/onepass/dot4.h
+@@ -12 +12 @@
+-void a7_raw_four(const CompactBlock *w, const PackedInput *x, unsigned groups, unsigned raw[][4]);
++void a7_raw_four(const CompactBlock *w, const Activation *x, unsigned groups, unsigned raw[][4]);
+@@ -15 +15 @@
+-static inline void dot4(float out[4], const CompactBlock *w, const PackedInput *x,
++static inline void dot4(float out[4], const CompactBlock *w, const Activation *x,
+@@ -30 +30 @@
+-                out[t] = a7_dot_compact_row(w,x[t],groups);
++                out[t] = a7_dot_compact_stride(w,x+t,groups,4);
+@@ -45 +45 @@
+-                    sum[t] += lanes*x[t][g].pairs[j];
++                    sum[t] += lanes*x[4*g+t].pairs[j];
+@@ -51,2 +51,2 @@
+-            int centered = (int)dot[t] - x[t][g].sum_bias - 127*w[g].sum;
+-            int scaled = centered*x[t][g].fixed_scale;
++            int centered = (int)dot[t] - x[4*g+t].sum_bias - 127*w[g].sum;
++            int scaled = centered*x[4*g+t].fixed_scale;
+--- a/onepass/main.c
++++ b/onepass/main.c
+@@ -186,2 +186,15 @@
+-    for (unsigned i = 0; i < count; ++i) {
+-        b->scales[i] = a7_quantize(b->quant[i], in[i], cols);
++    /* Four complete lanes share a stripe. Each tail input keeps a single
++       contiguous record, as do the vocabulary head and all decoding steps. */
++    unsigned i = 0;
++#ifndef ONEPASS_SCALAR
++    for (; i+4 <= count; i += 4) {
++        Activation *base = b->quant + i*(A7_FFN/A7_GROUP);
++        for (unsigned lane = 0; lane < 4; ++lane) {
++            b->scales[i+lane] = a7_quantize_stride(base+lane, in[i+lane], cols, 4);
++            if (!isfinite(b->scales[i+lane]))
++                fail("invalid activation before a matrix projection");
++        }
++    }
++#endif
++    for (; i < count; ++i) {
++        b->scales[i] = a7_quantize(b->quant + i*(A7_FFN/A7_GROUP), in[i], cols);
+@@ -196 +209 @@
+-    return a7_dot_compact_row_fixed(weight, b->quant[t], groups, b->scales[t], r->compact_q24);
++    return a7_dot_compact_row_fixed(weight, b->quant + t*(A7_FFN/A7_GROUP), groups, b->scales[t], r->compact_q24);
+@@ -230 +243 @@
+-                    dot4(v,blocks+row*groups,b->quant+t,groups,b->scales+t,r->compact_q24);
++                    dot4(v,blocks+row*groups,b->quant+t*(A7_FFN/A7_GROUP),groups,b->scales+t,r->compact_q24);
+@@ -320 +333 @@
+-    b->scales[last] = a7_quantize(b->quant[last], b->norm[last], A7_DIM);
++    b->scales[last] = a7_quantize(b->quant + last*(A7_FFN/A7_GROUP), b->norm[last], A7_DIM);
+--- a/onepass/plan.h
++++ b/onepass/plan.h
+@@ -52 +52 @@
+-    PackedInput *quant;
++    Activation *quant;
+@@ -64 +64,3 @@
+-    SLICE(x); SLICE(k); SLICE(v); SLICE(scales); SLICE(cos); SLICE(sin); SLICE(quant);
++    SLICE(x); SLICE(k); SLICE(v); SLICE(scales); SLICE(cos); SLICE(sin);
++    b->quant = (void *)p;
++    p += width * sizeof(PackedInput);

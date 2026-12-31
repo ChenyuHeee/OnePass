@@ -1,0 +1,12 @@
+Host = Darwin arm64 27.2.1
+Python = 3.13.7
+transformers==5.7.0
+torch==2.11.0
+numpy==2.3.5
+tokenizers==0.22.1
+safetensors==0.7.0
+pyyaml==6.0.2
+protobuf==5.29.5
+tqdm==4.67.1
+sentencepiece==0.2.1
+Linux CMake 3.31.6, GCC/G++ 15.2.0, cmake Release, C++17, static GGML libraries

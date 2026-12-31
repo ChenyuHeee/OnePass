@@ -1,0 +1,25 @@
+archive=a7bench.ofbNii.records
+b4b643ca44124c6806c702264a6d4754a8dbfc776172c304969dfd25eb42555b  save.sh
+7f51ef5e69ed51787e87ec4853392eb96afd6eb540f02bbc910a2b15f25d734d  deep.sh
+542fd23d85f98b1c35cfc6326941757f85f3be2bbd4c4fcebd4400b8ef523f2b  slots.sh
+session=restart epoch=1798297418
+Linux 6.12.0 riscv32
+processor	: 0
+isa		: rv32ima_zicsr_zifencei
+mmu		: sv32
+MemTotal:         120328 kB
+SwapTotal:         65532 kB
+swappiness=60
+read_ahead_kib=128
+sector_bytes=512
+zram_bytes=67108864
+/mnt/sd exfat
+278344704 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c
+3649504 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c.sums
+309069824 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+86b5e0aa787d5f78b0faf1f9c3e7feb7c7f1e8175bda4e112d3a99e6a2443137  board.sh
+ff9a8ce0274837e70e7833ed9b435ff1f84f155cfb87c098f9e7ef4bc349c78c  suite.sh
+dfcd67bace9ca2d969bdb33e8878bc3a6bd1ccb7a21fd6c0987642408bc95023  matched.sh
+52b23175110d97369038106a46f5718b242952fa671124b4cb382edab4943dd2  system.sh
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c.sums

@@ -1,0 +1,14 @@
+1798657341
+start s2 1798656872
+retry_row canonical=96595016 physical=96595016 row=1079 from=read slot=1
+decode pos=2 input=1 elapsed=103.499 input_tok_s=0.00966 read_mib=201.04 read_s=70.383 wait_s=2.610 matvec_s=78.872 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 882 top 882:20.5944 4102:14.0608 10464:13.1347 1459:12.8244 3887:12.7687
+decode pos=3 input=1 elapsed=104.111 input_tok_s=0.00961 read_mib=201.06 read_s=69.842 wait_s=2.741 matvec_s=78.748 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 11 top 11:17.5619 3837:15.8506 304:15.6688 358:14.8702 1052:14.1646
+Name:	sector
+State:	R (running)
+VmRSS:	   70720 kB
+VmSwap:	       0 kB
+  141745      126 16435251  4313000      172     2475     2750    14316        0  1886140  4327316        0        0        0        0        0        0
+MemAvailable:      35384 kB
+SwapFree:          65532 kB

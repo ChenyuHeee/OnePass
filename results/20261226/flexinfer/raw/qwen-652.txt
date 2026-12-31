@@ -1,0 +1,20 @@
+staging qwen-q4_0.gguf
+model staged
+r01-mmap: rc=0, initial_pages=0, peak=397.89 MiB, read=336.37 MiB
+r01-sync: rc=0, initial_pages=0, peak=423.57 MiB, read=2163.91 MiB
+r01-prefetch: rc=0, initial_pages=0, peak=435.16 MiB, read=2173.29 MiB
+r02-sync: rc=0, initial_pages=0, peak=426.33 MiB, read=2163.91 MiB
+r02-prefetch: rc=0, initial_pages=0, peak=436.75 MiB, read=2173.29 MiB
+r02-mmap: rc=0, initial_pages=0, peak=397.88 MiB, read=336.37 MiB
+r03-prefetch: rc=0, initial_pages=0, peak=438.50 MiB, read=2173.29 MiB
+r03-mmap: rc=0, initial_pages=0, peak=397.89 MiB, read=336.37 MiB
+r03-sync: rc=0, initial_pages=0, peak=426.33 MiB, read=2163.91 MiB
+r04-prefetch: rc=0, initial_pages=0, peak=436.81 MiB, read=2173.29 MiB
+r04-sync: rc=0, initial_pages=0, peak=424.85 MiB, read=2163.91 MiB
+r04-mmap: rc=0, initial_pages=0, peak=397.94 MiB, read=336.37 MiB
+r05-mmap: rc=0, initial_pages=0, peak=397.95 MiB, read=336.37 MiB
+r05-prefetch: rc=0, initial_pages=0, peak=438.48 MiB, read=2173.29 MiB
+r05-sync: rc=0, initial_pages=0, peak=424.88 MiB, read=2163.91 MiB
+r06-sync: rc=0, initial_pages=0, peak=424.88 MiB, read=2163.91 MiB
+r06-mmap: rc=0, initial_pages=0, peak=397.89 MiB, read=336.37 MiB
+r06-prefetch: rc=0, initial_pages=0, peak=435.41 MiB, read=2173.29 MiB

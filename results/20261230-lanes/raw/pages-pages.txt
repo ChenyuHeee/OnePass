@@ -1,0 +1,10 @@
+case program=pages epoch=1798605628 swappiness=60 readahead_kib=128
+shape page_bytes=4096 groups=65536 loads_per_group=160
+pages pass=1 count=3 elapsed=0.753433 sums=51455,56039,56543,68267
+pages pass=1 count=4 elapsed=0.751614 sums=51455,56039,56543,68267
+pages pass=1 count=5 elapsed=2.547450 sums=51455,56039,56543,68267
+pages pass=2 count=5 elapsed=2.547422 sums=51455,56039,56543,68267
+pages pass=2 count=4 elapsed=0.750164 sums=51455,56039,56543,68267
+pages pass=2 count=3 elapsed=0.749887 sums=51455,56039,56543,68267
+same arithmetic, page offsets and output sums
+exit rc=0 epoch=1798605636

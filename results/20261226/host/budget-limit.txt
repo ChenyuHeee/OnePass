@@ -1,0 +1,2 @@
+requested 72.20 MiB with a 12 MiB budget
+a7-qwen: lower --ctx, --pool-kib or --cache-mib, or raise --budget-mib

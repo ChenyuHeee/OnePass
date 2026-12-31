@@ -1,0 +1,5 @@
+flip offset=4165631 row_at=4165504 stride=504
+flip offset=6619137 row_at=6617424 stride=2736
+flip offset=202817537 row_at=202817280 stride=504
+flip offset=203341823 row_at=203341440 stride=504
+damaged_sha256=49b7b5c06bb03ffdc00431d973559704e73adee9a8797b038dea37d78e9c09e3

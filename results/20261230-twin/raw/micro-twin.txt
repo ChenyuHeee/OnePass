@@ -1,0 +1,12 @@
+case program=twin epoch=1798659667 swappiness=60 readahead_kib=128
+args --pair-probe
+shape tokens=64 rows=96 seed=8317
+probe width=896 pass=1 mode=single seconds=0.428476 equal=6144
+probe width=896 pass=1 mode=twin seconds=0.323574 equal=6144
+probe width=896 pass=2 mode=twin seconds=0.325215 equal=6144
+probe width=896 pass=2 mode=single seconds=0.428173 equal=6144
+probe width=4864 pass=1 mode=single seconds=2.514985 equal=6144
+probe width=4864 pass=1 mode=twin seconds=1.758733 equal=6144
+probe width=4864 pass=2 mode=twin seconds=1.769407 equal=6144
+probe width=4864 pass=2 mode=single seconds=2.524669 equal=6144
+exit rc=0 epoch=1798659695

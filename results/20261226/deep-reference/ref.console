@@ -1,0 +1,12 @@
+begin ref-h1 1798294594
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+cbc3bed97ac33d2189df6e0cc86566e73724fda04f11383e8f4930581fc95e9c  deep.sh
+start deep4 1798294594
+done generated=2 total_s=68.351 first_token_s=66.628 decode_tok_s=0.58051 peak_rss_mib=76.49
+exit rc=0 epoch=1798294662
+153521933678ce910efb7190271748d75e2124473c0325eb05edefddc3989003  ref-h1-deep4.txt
+start deep6 1798294662
+done generated=2 total_s=67.325 first_token_s=65.790 decode_tok_s=0.65132 peak_rss_mib=80.81
+exit rc=0 epoch=1798294730
+4597301a2c7984028b8186a7fb8e7f0f5fa157878ef2a31a68b867b975d83893  ref-h1-deep6.txt
+end ref-h1 1798294730

@@ -1,0 +1,21 @@
+word: OK
+archive=a7bench.kaFeij.word.onepass
+e2a5119b8bf349b79f2e7df8ca872fdd2740b73ca14400248137d29bebda4038  word
+2875d493dad0324e22211865fcb5b52ac14570d1b0ee9f51032c2558aa349324  word.sh
+start b1 1798657719
+done generated=4 total_s=423.030 first_token_s=161.585 decode_tok_s=0.01147 peak_rss_mib=69.57
+exit rc=0 epoch=1798658143
+37c0283b55c97d97c7ca655ecabc5848a483d0e31f9f15bf44f7902933494de1  word-b1.txt
+start w1 1798658144
+done generated=4 total_s=362.810 first_token_s=136.635 decode_tok_s=0.01326 peak_rss_mib=69.57
+exit rc=0 epoch=1798658508
+16ffbdefcf9b105b49bb9a0a59ef98f168efec6eebc2c0cca3af46d07b8cc459  word-w1.txt
+start w2 1798658508
+done generated=4 total_s=358.706 first_token_s=137.970 decode_tok_s=0.01359 peak_rss_mib=69.57
+exit rc=0 epoch=1798658868
+64a1e2a6df4a5c60249fcf534f80533a306d540911bddee4f54018a62d51aa7b  word-w2.txt
+start b2 1798658869
+done generated=4 total_s=428.470 first_token_s=161.315 decode_tok_s=0.01123 peak_rss_mib=69.57
+exit rc=0 epoch=1798659298
+968bdf60d7be99fdd6a88b681a21a8e1338b905f2f80379e8e37679e0e7699b1  word-b2.txt
+word complete word

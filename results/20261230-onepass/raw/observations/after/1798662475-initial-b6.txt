@@ -1,0 +1,14 @@
+1798662475
+start b6 1798659743
+retry_row canonical=19229472 physical=19229472 row=2460 from=mmap slot=-1
+prefill pos=24 input=4 elapsed=272.912 input_tok_s=0.01466 read_mib=0.00 read_s=0.000 wait_s=2.152 matvec_s=148.380 retries=21 fallback_rows=0 reread_mib=0.02
+prefill pos=28 input=4 elapsed=277.096 input_tok_s=0.01444 read_mib=0.00 read_s=0.000 wait_s=0.990 matvec_s=150.168 retries=11 fallback_rows=0 reread_mib=0.01
+prefill pos=32 input=4 elapsed=277.259 input_tok_s=0.01443 read_mib=0.00 read_s=0.000 wait_s=1.979 matvec_s=147.932 retries=10 fallback_rows=0 reread_mib=0.01
+prefill pos=36 input=4 elapsed=279.789 input_tok_s=0.01430 read_mib=0.00 read_s=0.000 wait_s=2.266 matvec_s=149.026 retries=13 fallback_rows=0 reread_mib=0.01
+Name:	b6
+State:	R (running)
+VmRSS:	  104976 kB
+VmSwap:	       0 kB
+  230345      168 27590925  7949797      268     3959     4403    22857        0  3035380  7972654        0        0        0        0        0        0
+MemAvailable:     100992 kB
+SwapFree:          65276 kB

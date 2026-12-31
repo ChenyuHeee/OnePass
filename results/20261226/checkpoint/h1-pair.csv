@@ -1,0 +1,7 @@
+suite,base,variant,metric,n,lower,tied,paired_delta,paired_pct,min_pct,max_pct
+deep,deep4,deep6,first_s,1,1,0,-32.652,-0.888989,-0.888989,-0.888989
+deep,deep4,deep6,decode_s,1,1,0,-3.307,-2.864791,-2.864791,-2.864791
+deep,deep4,deep6,total_s,1,1,0,-35.96,-0.949201,-0.949201,-0.949201
+deep,deep4,deep6,peak_rss_mib,1,0,0,22.83,48.389148,48.389148,48.389148
+deep,deep4,deep6,mmc_mib,1,1,0,-184.851562,-11.875821,-11.875821,-11.875821
+deep,deep4,deep6,decode_mmc_mib,1,1,0,-22.253906,-9.951744,-9.951744,-9.951744

@@ -1,0 +1,227 @@
+--- a/onepass/Makefile
++++ b/onepass/Makefile
+@@ -12 +12 @@
+-HEADERS = plan.h dot4.h ../profile.h ../model.h ../kernel.h ../compact.h ../stream.h ../weights-check.h
++HEADERS = plan.h dot4.h attention.h ../profile.h ../model.h ../kernel.h ../compact.h ../stream.h ../weights-check.h
+@@ -31 +31 @@
+-$(OUT)/check: check.c $(COMMON) $(HEADERS) | $(OUT)
++$(OUT)/check: check.c reference.h $(COMMON) $(HEADERS) | $(OUT)
+--- a/onepass/check.c
++++ b/onepass/check.c
+@@ -16,0 +17,2 @@
++
++#include "reference.h"
+@@ -65,2 +67,2 @@
+-        unsigned at=head ? a.body : l*a.slab;
+-        unsigned limit=head ? RESIDENT : (l+1)*a.slab-n*KV_ROW;
++        unsigned at=head ? a.body : boundary(a,l);
++        unsigned limit=head ? RESIDENT : boundary(a,l+1)-n*KV_ROW;
+@@ -93 +95 @@
+-            assert(at<=limit && limit-at<ROW);
++            assert(at<=limit && limit-at<ROW+(l ? 0u : a.body-a.slab*A7_LAYERS));
+@@ -95 +97 @@
+-            assert((uint8_t*)(history(s->cache,a,l,0,1)+A7_KV)==s->cache+(l+1)*a.slab);
++            assert((uint8_t*)(history(s->cache,a,l,0,1)+A7_KV)==s->cache+boundary(a,l+1));
+@@ -108,2 +110,2 @@
+-    s.cache=malloc(ARENA);
+-    assert(s.cache && s.tiles);
++    uint8_t *owner=malloc(ARENA+PAD);
++    assert(owner && s.tiles);
+@@ -115,0 +118,2 @@
++        assert((a.slab & 7u)==0 && (a.body-a.slab*A7_LAYERS)==64u);
++        s.cache=place_at(owner,0u-a.body);
+@@ -117,0 +122,7 @@
++        assert(!((uintptr_t)b.kv & PAD));
++        for (unsigned l=0; l<A7_LAYERS; ++l) {
++            uintptr_t top=(uintptr_t)(s.cache+boundary(a,l+1));
++            assert(!(top & (BANK_ROW-1)));
++            assert((uintptr_t)history(s.cache,a,l,1,0)==top-BANK_ROW);
++            assert((uintptr_t)history(s.cache,a,l,0,1)+KV_ROW/2==top);
++        }
+@@ -127,0 +139,10 @@
++            unsigned sum=0;
++            for (unsigned l=0; l<A7_LAYERS; ++l) {
++                unsigned keep=retained(a,n,l);
++                assert(keep%ROW==0 && keep>0 && keep<=(2*A7_DIM+2*A7_KV+A7_FFN)*ROW);
++                unsigned at=boundary(a,l)+keep+n*KV_ROW, limit=boundary(a,l+1);
++                assert(at<=limit && limit-at==(a.slab-n*KV_ROW)%ROW+(l ? 0u : 64u));
++                if (n>p) assert(keep<=retained(a,n-1,l));
++                sum+=keep;
++            }
++            assert(sum==layer_hot(a,n)*A7_LAYERS);
+@@ -132,0 +154 @@
++    s.cache=owner;
+@@ -139,0 +162 @@
++    compare_attention();
+--- a/onepass/main.c
++++ b/onepass/main.c
+@@ -6,0 +7 @@
++#include "attention.h"
+@@ -48 +49,2 @@
+-    float scores[MAX_POSITIONS];
++    Scores scores;
++    uint8_t *owner[3];
+@@ -146 +148 @@
+-    size_t fixed = 3*TILE_SIZE + A7_CHECKS*sizeof(WeightSum) + sizeof(*r)
++    size_t fixed = 3*(TILE_SIZE+PAD) + A7_CHECKS*sizeof(WeightSum) + sizeof(*r)
+@@ -154,2 +156,6 @@
+-    for (unsigned i=0; i<2; ++i) s->slots[i].data = allocate(TILE_SIZE,1);
+-    s->cache = allocate(r->arena.bytes,1);
++    for (unsigned i=0; i<2; ++i) {
++        r->owner[i+1]=allocate(TILE_SIZE+PAD,1);
++        s->slots[i].data=place_at(r->owner[i+1],i*BANK_ROW);
++    }
++    r->owner[0]=allocate(r->arena.bytes+PAD,1);
++    s->cache=place_at(r->owner[0],0u-r->arena.body);
+@@ -214 +220 @@
+-enum Write { STORE, SWIGLU };
++enum Write { STORE, STORE_V, SWIGLU };
+@@ -219,2 +225,2 @@
+-    if (how == STORE) {
+-        out[t][j] = value;
++    if (how != SWIGLU) {
++        out[t][j + (how == STORE_V ? A7_KV : 0)] = value;
+@@ -268,13 +273,0 @@
+-static inline float *kv_row(Runner *r, unsigned layer, unsigned pos, unsigned value)
+-{
+-    /* Projections for the current causal prefix already occupy the Batch
+-       workspace. Apply the bias and rotation in place. Only old rows live in
+-       the pool while this layer's weights are still needed. */
+-    if (pos>=r->batch_start) {
+-        unsigned local=pos-r->batch_start;
+-        if (local>=r->batch.width) fail("invalid in-batch index");
+-        return value ? r->batch.v[local] : r->batch.k[local];
+-    }
+-    return history(r->stream.cache, r->arena, layer, pos, value);
+-}
+-
+@@ -285,2 +278,2 @@
+-    float *key = kv_row(r, layer, position, 0);
+-    float *value = kv_row(r, layer, position, 1);
++    float *key = b->kv[token];
++    float *value = key + A7_KV;
+@@ -288,2 +281,2 @@
+-        key[j] = b->k[token][j] + l->k_bias[j];
+-        value[j] = b->v[token][j] + l->v_bias[j];
++        key[j] += l->k_bias[j];
++        value[j] += l->v_bias[j];
+@@ -292,2 +285 @@
+-        rotary(key + head * A7_HEAD, b->cos[token], b->sin[token]);
+-
++        rotary(key + head*A7_HEAD,b->cos[token],b->sin[token]);
+@@ -295,3 +287 @@
+-        float *q = b->q[token] + head * A7_HEAD;
+-        float *out = b->att[token] + head * A7_HEAD;
+-        unsigned kv_offset = (head / (A7_HEADS / A7_KV_HEADS)) * A7_HEAD;
++        float *q = b->q[token] + head*A7_HEAD;
+@@ -299,28 +289,5 @@
+-            q[j] += l->q_bias[head * A7_HEAD + j];
+-        rotary(q, b->cos[token], b->sin[token]);
+-
+-        float maximum = -INFINITY;
+-        for (unsigned p = 0; p <= position; ++p) {
+-            const float *k = kv_row(r, layer, p, 0) + kv_offset;
+-            float dot = 0.0f;
+-            for (unsigned j = 0; j < A7_HEAD; ++j)
+-                dot += q[j] * k[j];
+-            float score = dot * 0.125f;
+-            r->scores[p] = score;
+-            if (score > maximum)
+-                maximum = score;
+-        }
+-        float total = 0.0f;
+-        for (unsigned p = 0; p <= position; ++p) {
+-            r->scores[p] = expf(r->scores[p] - maximum);
+-            total += r->scores[p];
+-        }
+-        memset(out, 0, A7_HEAD * sizeof(float));
+-        float inverse = 1.0f / total;
+-        for (unsigned p = 0; p <= position; ++p) {
+-            const float *v = kv_row(r, layer, p, 1) + kv_offset;
+-            float fraction = r->scores[p] * inverse;
+-            for (unsigned j = 0; j < A7_HEAD; ++j)
+-                out[j] += fraction * v[j];
+-        }
+-    }
++            q[j] += l->q_bias[head*A7_HEAD+j];
++        rotary(q,b->cos[token],b->sin[token]);
++    }
++    Rows rows = {r->stream.cache + boundary(r->arena,layer+1), b->kv, r->batch_start};
++    row_attention(b->att[token],b->q[token],r->scores,rows,position+1);
+@@ -424,2 +391,2 @@
+-        matvec(r, range[K_WEIGHT], A7_KV, b->k, A7_DIM, count, STORE);
+-        matvec(r, range[V_WEIGHT], A7_KV, b->v, A7_DIM, count, STORE);
++        matvec(r, range[K_WEIGHT], 2*A7_KV, b->kv, A7_DIM, count, STORE);
++        matvec(r, range[V_WEIGHT], 2*A7_KV, b->kv, A7_DIM, count, STORE_V);
+@@ -447,2 +414 @@
+-            memcpy(history(s->cache,r->arena,layer,position+t,0),b->k[t],sizeof b->k[t]);
+-            memcpy(history(s->cache,r->arena,layer,position+t,1),b->v[t],sizeof b->v[t]);
++            memcpy(history(s->cache,r->arena,layer,position+t,0),b->kv[t],KV_ROW);
+@@ -590,0 +557,4 @@
++        fprintf(stderr,"rows bytes=%u records=2 score_bytes=%zu scratch_offset=%u slots=%u,%u\n",
++                BANK_ROW,sizeof(r->scores),(unsigned)((uintptr_t)r->batch.kv & PAD),
++                (unsigned)((uintptr_t)r->stream.slots[0].data & PAD),
++                (unsigned)((uintptr_t)r->stream.slots[1].data & PAD));
+@@ -618,0 +589,2 @@
++    r->stream.cache=r->owner[0];
++    for (unsigned i=0; i<2; ++i) r->stream.slots[i].data=r->owner[i+1];
+--- a/onepass/plan.c
++++ b/onepass/plan.c
+@@ -40 +40 @@
+-        !s->compact || a.slab < MAX_POSITIONS*KV_ROW || a.bytes > ARENA ||
++        !s->compact || (a.slab & 7u) || a.slab != a.body/A7_LAYERS/4u*4u || a.slab < MAX_POSITIONS*KV_ROW || a.bytes > ARENA ||
+@@ -47,2 +47,2 @@
+-        unsigned left = layer_hot(a,n);
+-        unsigned base = l*a.slab;
++        unsigned left = retained(a,n,l);
++        unsigned base = boundary(a,l);
+@@ -57 +57 @@
+-        if (left || base+n*KV_ROW > (l+1)*a.slab) return -1;
++        if (left || base+n*KV_ROW > boundary(a,l+1)) return -1;
+--- a/onepass/plan.h
++++ b/onepass/plan.h
+@@ -43,0 +44,35 @@
++/* DDR2 x16: one open row in one bank spans 1024 columns, i.e. 2048 bytes.
++ * Move boundaries by WHOLE 504-byte rows. 63*191 == 1 mod 256.
++ * All ends are congruent to the body end mod 2048. The body starts
++ * with the original division remainder, before the first KV interval. */
++enum { BANK_ROW = 2048, PAD = A7_PAGE - 1 };
++_Static_assert(2*KV_ROW == BANK_ROW && 2*BANK_ROW == A7_PAGE, "row geometry");
++_Static_assert(ROW == 8*63 && ((63*191)&255) == 1, "row congruence");
++
++static inline int shift_rows(Arena a, unsigned edge)
++{
++    if (!edge) return 0;
++    unsigned q = ((A7_LAYERS-edge)*(a.slab/8u)*191u + 128u) & 255u;
++    return (int)q - 128;
++}
++
++static inline unsigned boundary(Arena a, unsigned edge)
++{
++    if (!edge) return 0;
++    int cut = (int)(a.body - (A7_LAYERS-edge)*a.slab);
++    return (unsigned)(cut + shift_rows(a,edge)*ROW);
++}
++
++static inline unsigned retained(Arena a, unsigned n, unsigned layer)
++{
++    int rows = shift_rows(a,layer+1) - shift_rows(a,layer);
++    return (unsigned)((int)layer_hot(a,n) + rows*ROW);
++}
++
++/* Owner has PAD bytes of extra space. Place only the accessible page
++ * offset. An ordinary user pointer cannot specify the other bank bits. */
++static inline uint8_t *place_at(uint8_t *owner, unsigned offset)
++{
++    return owner + ((offset - (uintptr_t)owner) & PAD);
++}
++
+@@ -46 +81 @@
+-    return (float *)(base + (layer+1)*a.slab - (pos+1)*KV_ROW) + value*A7_KV;
++    return (float *)(base + boundary(a,layer+1) - (pos+1)*KV_ROW) + value*A7_KV;
+@@ -50 +85 @@
+-    float (*x)[A7_DIM], (*k)[A7_KV], (*v)[A7_KV], *scales;
++    float (*x)[A7_DIM], (*kv)[2*A7_KV], *scales;
+@@ -64 +99 @@
+-    SLICE(x); SLICE(k); SLICE(v); SLICE(scales); SLICE(cos); SLICE(sin);
++    SLICE(kv); SLICE(x); SLICE(scales); SLICE(cos); SLICE(sin);

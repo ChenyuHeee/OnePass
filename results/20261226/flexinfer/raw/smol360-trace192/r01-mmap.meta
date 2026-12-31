@@ -1,0 +1,18 @@
+command=strace -qq -f -s 0 -e trace=pread64,mlock,openat -o /work/smol360-trace192/r01-mmap.trace /work/bin/llama-cli -m /tmp/model.gguf -p 'Once upon' -t 1 -tb 1 -c 512 -b 16 -ub 16 -n 3 -s 1 --temp 0 --repeat-penalty 1 --no-warmup --verbose-prompt --no-display-prompt --simple-io
+mode=mmap
+requested=3
+resident_pages_before=0
+rc=0
+wall_s=1.142931
+user_s=0.374156
+system_s=0.614525
+maxrss_kib=187108
+maxlocked_kib=0
+maxswap_kib=0
+maxthreads=1
+majflt=375
+minflt=29933
+inblock=1789864
+outblock=20
+oom_kill=0
+memory_events_max=2904

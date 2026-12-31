@@ -1,0 +1,10 @@
+1798657381
+sector complete sector
+rc=0
+exit rc=0 epoch=1798657350
+decode pos=4 input=1 elapsed=107.890 input_tok_s=0.00927 read_mib=201.09 read_s=70.802 wait_s=2.816 matvec_s=81.424 retries=1 fallback_rows=0 reread_mib=0.00
+TOKEN 279 top 279:15.2466 1052:15.0326 304:14.9678 358:14.6586 264:14.5476
+done generated=4 total_s=477.232 first_token_s=161.500 decode_tok_s=0.00950 peak_rss_mib=69.48
+exit rc=0 epoch=1798657350
+MemAvailable:     105976 kB
+SwapFree:          65532 kB

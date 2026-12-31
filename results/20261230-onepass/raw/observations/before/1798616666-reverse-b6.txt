@@ -1,0 +1,10 @@
+1798616666
+start b6 1798616590
+retry_row canonical=6871872 physical=6871872 row=284 from=read slot=1
+Name:	b6
+State:	R (running)
+VmRSS:	   16424 kB
+VmSwap:	       0 kB
+   63368       51  7183680  1680365      184     3468     3707    17655        0   830090  1698021        0        0        0        0        0        0
+MemAvailable:      90240 kB
+SwapFree:          65532 kB

@@ -1,0 +1,2 @@
+snapshot phase=start pos=0 MemFree=13679356 MemAvailable=15425024 Cached=385540 SwapFree=4194300 Dirty=4 AnonPages=293572 VmHWM=12444 VmRSS=12444 RssAnon=7740 RssFile=4704 VmPTE=416 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=3148 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0
+layout: sidecar does not match model, checksums, tile size or cache limit

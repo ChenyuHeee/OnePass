@@ -1,0 +1,12 @@
+Running seq1
+done generated=16 total_s=14.789 first_token_s=1.340 decode_tok_s=1.11528 peak_rss_mib=15.15
+exit rc=0
+Running wide4
+done generated=2 total_s=11.763 first_token_s=10.732 decode_tok_s=0.96984 peak_rss_mib=76.03
+exit rc=0
+Running long4
+done generated=2 total_s=6.520 first_token_s=5.625 decode_tok_s=1.11718 peak_rss_mib=80.17
+exit rc=0
+Running seq6first
+done generated=16 total_s=15.694 first_token_s=1.489 decode_tok_s=1.05593 peak_rss_mib=80.59
+exit rc=0

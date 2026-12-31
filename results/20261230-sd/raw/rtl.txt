@@ -1,0 +1,14 @@
+Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228
+synthesis_input=4925c8c6418f1eb8c5d9b30126a2cb4e2162fa9aa55045ced307db08801f197f
+harness=aac24420b9d244656f1534022cac615d3bcddfb5c3fae2c4792af8ecd1081773
+combination=UNOPTFLAT_dataw_sink_ready
+stream blocks=128 stall=0 fault=0 words=16384 bytes=65536 crc_bytes=1024 crc_error=0 sys_cycles=537603 max_period=4 rx_peak=1 dma_peak=1 held=0 cycles_to_hold=-1 first_ack=77 last_ack=537541
+stream blocks=4 stall=0 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=16803 max_period=4 rx_peak=1 dma_peak=1 held=0 cycles_to_hold=-1 first_ack=77 last_ack=16741
+stream blocks=4 stall=4096 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=16803 max_period=4 rx_peak=1 dma_peak=507 held=0 cycles_to_hold=-1 first_ack=4173 last_ack=16741
+stream blocks=4 stall=4722 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=16803 max_period=4 rx_peak=64 dma_peak=512 held=0 cycles_to_hold=-1 first_ack=4799 last_ack=16741
+stream blocks=4 stall=4723 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=16804 max_period=5 rx_peak=64 dma_peak=512 held=1 cycles_to_hold=4724 first_ack=4800 last_ack=16742
+stream blocks=4 stall=8192 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=20273 max_period=3474 rx_peak=64 dma_peak=512 held=3470 cycles_to_hold=4724 first_ack=8269 last_ack=20211
+stream blocks=4 stall=0 fault=1 words=512 bytes=2048 crc_bytes=32 crc_error=1 sys_cycles=16803 max_period=4 rx_peak=1 dma_peak=1 held=0 cycles_to_hold=-1 first_ack=77 last_ack=16741
+transmit blocks=128 stall=0 fault=0 words=16384 bytes=65536 crc_bytes=1024 crc_error=0 sys_cycles=542228 max_period=4 word_peak=16 dma_peak=512 held=0 cycles_to_hold=-1 accepts=128
+transmit blocks=4 stall=0 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=16964 max_period=4 word_peak=16 dma_peak=512 held=0 cycles_to_hold=-1 accepts=4
+transmit blocks=4 stall=8192 fault=0 words=512 bytes=2048 crc_bytes=32 crc_error=0 sys_cycles=24187 max_period=7227 word_peak=16 dma_peak=512 held=7223 cycles_to_hold=972 accepts=4

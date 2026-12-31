@@ -1,0 +1,11 @@
+1798660009
+start b6 1798659743
+snapshot phase=prefill pos=0 MemFree=4416 MemAvailable=100760 Cached=99144 SwapFree=65532 Dirty=0 AnonPages=4968 VmHWM=101992 VmRS
+prefill pos=0 input=4 elapsed=249.229 input_tok_s=0.01605 read_mib=0.00 read_s=0.000 wait_s=0.307 matvec_s=147.567 retries=2 fallback_rows=0 reread_mib=0.00
+Name:	b6
+State:	R (running)
+VmRSS:	  101804 kB
+VmSwap:	       0 kB
+  201871      168 24045005  7210021      268     3959     4403    22857        0  2630600  7232878        0        0        0        0        0        0
+MemAvailable:     101780 kB
+SwapFree:          65532 kB

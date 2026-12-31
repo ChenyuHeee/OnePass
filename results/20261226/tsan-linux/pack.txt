@@ -1,0 +1,2 @@
+snapshot phase=start pos=0 MemFree=13528228 MemAvailable=15435416 Cached=540800 SwapFree=4194300 Dirty=6200 AnonPages=305092 VmHWM=26892 VmRSS=26892 RssAnon=23896 RssFile=2996 VmPTE=260 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=4084 pgsteal_kswapd=0 pgsteal_direct=0 pgscan_kswapd=0 pgscan_direct=0 oom_kill=0
+layout_created bytes=277857984 verified_tiles=603

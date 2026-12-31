@@ -1,0 +1,13 @@
+baseline,variant,metric,before,after,saved,reduction_pct
+early-E,rowfit-F,first_s,3048.734,3045.672,3.062,0.10044
+early-E,rowfit-F,body_s,3019.0175,3016.5947,2.4228,0.08025
+early-E,rowfit-F,total_s,3161.312,3158.771,2.541,0.08038
+early-E,rowfit-F,decode_s,112.501,113.024,-0.523,-0.46488
+early-E,rowfit-F,mmc_mib,475.068359375,477.376953125,-2.308593750,-0.48595
+early-E,rowfit-F,peak_rss_mib,71.00,71.63,-0.63,-0.88732
+late-E,rowfit-F,first_s,3035.197,3045.672,-10.475,-0.34512
+late-E,rowfit-F,body_s,3007.3361,3016.5947,-9.2586,-0.30787
+late-E,rowfit-F,total_s,3148.516,3158.771,-10.255,-0.32571
+late-E,rowfit-F,decode_s,113.245,113.024,0.221,0.19515
+late-E,rowfit-F,mmc_mib,475.072265625,477.376953125,-2.304687500,-0.48512
+late-E,rowfit-F,peak_rss_mib,71.04,71.63,-0.59,-0.83052

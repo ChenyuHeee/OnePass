@@ -1,0 +1,18 @@
+command=strace -qq -f -s 0 -e trace=pread64,mlock,openat -o /work/smol-trace224/r01-sync.trace /work/bin/flexinfer-cli -am 0.44 -tp 0 -m /tmp/model.gguf -p 'Once upon' -t 1 -tb 1 -c 512 -b 16 -ub 16 -n 3 -s 1 --temp 0 --repeat-penalty 1 --no-warmup --verbose-prompt --no-display-prompt --simple-io
+mode=sync
+requested=3
+resident_pages_before=0
+rc=0
+wall_s=0.403445
+user_s=0.17798799999999998
+system_s=0.05706
+maxrss_kib=176604
+maxlocked_kib=0
+maxswap_kib=0
+maxthreads=1
+majflt=16
+minflt=8242
+inblock=1379080
+outblock=89
+oom_kill=0
+memory_events_max=0

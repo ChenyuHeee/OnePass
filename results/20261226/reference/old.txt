@@ -1,0 +1,36 @@
+args qemu-riscv32 /tmp/rv/a7-qwen --cache-mib 64 --tile-kib 512 --batch 4 --budget-mib 80 --ctx 32 --new 16 model.a7q4c 12522 5193
+ready init_s=0.026 cache_mib=63.75 tile_kib=512 tile_count=603 prefetch=double-buffer dot=fixed format=compact36 context=32 batch=4 budget_mib=80
+prefill pos=0 input=2 elapsed=1.478 input_tok_s=1.35352 read_mib=201.34 read_s=0.047 wait_s=0.001 matvec_s=1.049 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 264 top 264:20.7093 458:16.6358 279:16.2754 4102:13.2884 5193:12.6981
+decode pos=2 input=1 elapsed=0.889 input_tok_s=1.12475 read_mib=201.34 read_s=0.056 wait_s=0.001 matvec_s=0.617 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 882 top 882:20.5944 4102:14.0608 10464:13.1347 1459:12.8244 3887:12.7687
+decode pos=3 input=1 elapsed=0.886 input_tok_s=1.12886 read_mib=201.34 read_s=0.052 wait_s=0.000 matvec_s=0.615 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 11 top 11:17.5619 3837:15.8506 304:15.6688 358:14.8702 1052:14.1646
+decode pos=4 input=1 elapsed=0.923 input_tok_s=1.08327 read_mib=201.34 read_s=0.088 wait_s=0.003 matvec_s=0.631 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 279 top 279:15.2466 1052:15.0326 304:14.9678 358:14.6586 264:14.5476
+decode pos=5 input=1 elapsed=0.904 input_tok_s=1.10618 read_mib=201.34 read_s=0.048 wait_s=0.001 matvec_s=0.621 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 1879 top 1879:14.1816 9237:12.8310 6290:12.2816 8513:12.2125 7042:12.1668
+decode pos=6 input=1 elapsed=0.891 input_tok_s=1.12210 read_mib=201.34 read_s=0.046 wait_s=0.000 matvec_s=0.615 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 572 top 572:21.0633 594:19.7048 315:18.8631 1030:17.8561 24472:16.4767
+decode pos=7 input=1 elapsed=0.906 input_tok_s=1.10332 read_mib=201.34 read_s=0.060 wait_s=0.001 matvec_s=0.616 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 17779 top 17779:17.5674 304:17.0844 10199:16.8875 264:16.7820 537:16.2150
+decode pos=8 input=1 elapsed=0.924 input_tok_s=1.08252 read_mib=201.34 read_s=0.065 wait_s=0.002 matvec_s=0.617 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 1119 top 1119:24.5651 1948:19.9344 553:19.7271 304:19.6498 705:19.1684
+decode pos=9 input=1 elapsed=0.932 input_tok_s=1.07311 read_mib=201.34 read_s=0.058 wait_s=0.001 matvec_s=0.623 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 1378 top 1378:19.0294 2326:17.0814 220:16.7544 3040:16.5176 279:15.2447
+decode pos=10 input=1 elapsed=0.928 input_tok_s=1.07709 read_mib=201.34 read_s=0.097 wait_s=0.002 matvec_s=0.625 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 5203 top 5203:18.2768 28035:17.5716 95406:17.4489 65859:17.3048 74112:17.2452
+decode pos=11 input=1 elapsed=0.973 input_tok_s=1.02751 read_mib=201.34 read_s=0.105 wait_s=0.006 matvec_s=0.643 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 25 top 25:21.6530 315:20.3985 11:20.3695 13:20.3194 481:19.0647
+decode pos=12 input=1 elapsed=0.983 input_tok_s=1.01775 read_mib=201.34 read_s=0.137 wait_s=0.009 matvec_s=0.648 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 279 top 279:16.5838 1846:14.3824 70530:13.7835 576:13.4644 362:13.3849
+decode pos=13 input=1 elapsed=1.019 input_tok_s=0.98153 read_mib=201.34 read_s=0.126 wait_s=0.013 matvec_s=0.658 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 70530 top 70530:13.9048 1661:13.4675 7684:13.4337 6174:13.3364 330:12.4248
+decode pos=14 input=1 elapsed=0.994 input_tok_s=1.00609 read_mib=201.34 read_s=0.085 wait_s=0.001 matvec_s=0.659 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 323 top 323:24.0213 11:21.0400 879:20.7109 315:20.3623 448:18.8389
+decode pos=15 input=1 elapsed=1.012 input_tok_s=0.98846 read_mib=201.34 read_s=0.094 wait_s=0.003 matvec_s=0.653 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 279 top 279:20.5448 75747:13.9942 22786:13.4566 898:13.3909 20336:12.3428
+decode pos=16 input=1 elapsed=1.011 input_tok_s=0.98939 read_mib=201.34 read_s=0.086 wait_s=0.001 matvec_s=0.666 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 898 top 898:15.0866 75747:13.1954 348:12.4152 274:12.2426 22786:12.1500
+done generated=16 total_s=15.687 first_token_s=1.508 decode_tok_s=1.05793 peak_rss_mib=80.77
+exit rc=0

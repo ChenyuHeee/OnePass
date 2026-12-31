@@ -1,0 +1,62 @@
+mkdir -p "../out/qwen/b0-b6/verify"
+cc -O3 -Wall -Wextra -Werror  -pthread -o "../out/qwen/b0-b6/verify/check-kernel" check-kernel.c stream.c compact.c -lm
+cc -O3 -Wall -Wextra -Werror  -pthread -o "../out/qwen/b0-b6/verify/check-stream" check-stream.c stream.c layout.c compact.c
+"../out/qwen/b0-b6/verify/check-kernel"
+checked 38912 exact int4/int8 dots, max normalized scale error 0.00000821
+float scales: 0.007175 s (checksum -1287.32617)
+fixed scales: 0.006801 s (checksum -1287.32043)
+cd "../out/qwen/b0-b6/verify" && ./check-stream
+layout_created bytes=979036 verified_tiles=125
+layout_created bytes=979016 verified_tiles=75
+layout_created bytes=979016 verified_tiles=50
+fault injection: expected checksum failures follow
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=mmap slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=mmap slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=mmap slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=mmap slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+layout_created bytes=979036 verified_tiles=125
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=972808 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=972808 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+B0-B6 streaming, packing, partial passes, KV eviction and recovery passed

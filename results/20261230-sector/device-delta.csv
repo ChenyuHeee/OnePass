@@ -1,0 +1,7 @@
+key,pos,bypasses,retries,fallback_rows,fixed_read_min_requests,device_requests,delta_requests,cover_sectors,device_sectors,delta_sectors,device_written
+d1,2,0,0,0,3258,3259,1,411738,411746,8,0
+d1,3,0,2,0,3258,3261,3,411786,411818,32,0
+d1,4,0,2,0,3258,3261,3,411834,411882,48,0
+d2,2,0,0,0,3258,3259,1,411738,411746,8,0
+d2,3,0,0,0,3258,3259,1,411786,411794,8,0
+d2,4,0,1,0,3258,3260,2,411834,411850,16,0

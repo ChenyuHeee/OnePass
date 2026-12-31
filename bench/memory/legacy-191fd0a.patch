@@ -1,0 +1,871 @@
+diff --git a/Makefile b/Makefile
+index 5a4f238..ac5fa50 100644
+--- a/Makefile
++++ b/Makefile
+@@ -17,22 +17,15 @@ $(OUT)/a7-pack: pack.c model.h | $(OUT)
+ $(OUT)/a7-repack: repack.c compact.c compact.h model.h | $(OUT)
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o "$@" repack.c compact.c
+ 
+-$(OUT)/a7-qwen: run.c stream.c layout.c profile.h compact.c compact.h model.h kernel.h stream.h weights-check.h | $(OUT)
+-	$(CC) $(CFLAGS) $(LDFLAGS) -pthread -o "$@" run.c stream.c layout.c compact.c -lm
++$(OUT)/a7-qwen: run.c stream.c compact.c compact.h model.h kernel.h stream.h weights-check.h | $(OUT)
++	$(CC) $(CFLAGS) $(LDFLAGS) -pthread -o "$@" run.c stream.c compact.c -lm
+ 
+ .PHONY: check
+-check: $(OUT)/check-kernel $(OUT)/check-stream
++check: $(OUT)/check-kernel
+ 	"$(OUT)/check-kernel"
+-	cd "$(OUT)" && ./check-stream
+-
+-$(OUT)/check-stream: check-stream.c stream.c layout.c compact.c compact.h model.h stream.h weights-check.h | $(OUT)
+-	$(CC) $(CFLAGS) $(LDFLAGS) -pthread -o "$@" check-stream.c stream.c layout.c compact.c
+ 
+ $(OUT)/check-kernel: check-kernel.c stream.c compact.c compact.h model.h kernel.h stream.h weights-check.h | $(OUT)
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -pthread -o "$@" check-kernel.c stream.c compact.c -lm
+ 
+ $(OUT)/a7-check-weights: check-weights.c stream.c compact.c compact.h stream.h weights-check.h model.h | $(OUT)
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -pthread -o "$@" check-weights.c stream.c compact.c
+-
+-$(OUT)/a7-geometry: bench/memory/geometry.c stream.c layout.c compact.c compact.h model.h stream.h weights-check.h | $(OUT)
+-	$(CC) $(CFLAGS) $(LDFLAGS) -I. -pthread -o "$@" bench/memory/geometry.c stream.c layout.c compact.c
+diff --git a/run.c b/run.c
+index 9e1bdc0..c7f0f6f 100644
+--- a/run.c
++++ b/run.c
+@@ -5,7 +5,6 @@
+ #endif
+ #include "kernel.h"
+ #include "stream.h"
+-#include "profile.h"
+ 
+ #include <errno.h>
+ #include <fcntl.h>
+@@ -19,7 +18,7 @@
+ #include <sys/stat.h>
+ #include <unistd.h>
+ 
+-enum { MAX_BATCH = 8, TOP = 5, MIB = 1024 * 1024 };
++enum { MAX_BATCH = 4, TOP = 5, MIB = 1024 * 1024 };
+ 
+ typedef struct {
+     float input_norm[A7_DIM], post_norm[A7_DIM];
+@@ -51,9 +50,7 @@ typedef struct {
+     Stream stream;
+     Batch batch;
+     unsigned context;
+-    int progress, float_dot, profile;
+-    uint64_t estimated;
+-    uint32_t logits_sum[2];
++    int progress, float_dot;
+     WeightSum *checks;
+     unsigned embedding_checks;
+     float *keys, *values, *scores;
+@@ -99,7 +96,7 @@ static void load_vector(int fd, int fallback_fd, Tensor t, float *dst, WeightSum
+     }
+ }
+ 
+-static WeightSum *open_checks(const char *path, uint64_t source_hash, int compact, WeightSum *sum)
++static WeightSum *open_checks(const char *path, uint64_t source_hash, int compact)
+ {
+     const unsigned bytes = A7_CHECKS * sizeof(WeightSum);
+     int fd = open(path, O_RDONLY);
+@@ -117,7 +114,6 @@ static WeightSum *open_checks(const char *path, uint64_t source_hash, int compac
+     WeightSum *checks = allocate(A7_CHECKS, sizeof(*checks));
+     if (a7_read_checked(fd, checks, bytes, sizeof(header), header.table_sum))
+         fail("cannot read a verified checksum index");
+-    *sum = header.table_sum;
+     close(fd);
+     return checks;
+ }
+@@ -137,8 +133,8 @@ static int read_model_header(int fd, ModelHeader *header, int require_complete)
+ }
+ 
+ static void initialize(Runner *r, int fd, int fallback_fd, const char *sum_path,
+-                       unsigned ctx, unsigned tile, unsigned budget, int async,
+-                       const Plan *plan, unsigned prompt)
++                       unsigned ctx, unsigned cache,
++                       unsigned tile, unsigned budget, int async)
+ {
+     ModelHeader header;
+     int compact = read_model_header(fd, &header, 1);
+@@ -155,44 +151,27 @@ static void initialize(Runner *r, int fd, int fallback_fd, const char *sum_path,
+     r->fallback_embedding = fallback.embedding;
+ 
+     size_t kv_elements = (size_t)ctx * A7_LAYERS * A7_KV;
+-    r->context = ctx;
+-    WeightSum table_sum;
+-    r->checks = open_checks(sum_path, header.source_header_hash, compact, &table_sum);
+-    a7_stream_init(&r->stream, fd, fallback_fd, compact, fallback_compact, tile, async, r->checks);
+-    for (int i = 0; i < A7_LAYERS; ++i)
+-        for (int field = Q_WEIGHT; field < FIELD_COUNT; ++field)
+-            r->ranges[i][field] = a7_stream_add(&r->stream, r->layout.layer[i][field],
+-                                                fallback.layer[i][field]);
+-    r->embedding_checks = r->stream.check_next;
+-    r->classifier = a7_stream_add(&r->stream, r->layout.embedding, fallback.embedding);
+-    if (r->stream.check_next != A7_CHECKS)
+-        fail("inconsistent matrix layout");
+-
+-    /* Budget is for explicit allocations, not the OS page cache. Allow one
+-       recovery tile even for mmap plus a 2 MiB stack and allocator margin. */
+-    uint64_t weights_kv = plan->pool_bytes ? plan->pool_bytes :
+-                          plan->cache_limit + 2ull * kv_elements * sizeof(float);
+-    unsigned buffers = plan->policy == A7_MAP ? 1 : (async ? 3 : 2);
+-    r->estimated = weights_kv + (uint64_t)ctx * sizeof(float) + (uint64_t)buffers * tile +
+-                   A7_CHECKS * sizeof(WeightSum) + sizeof(*r) + 2u * MIB +
+-                   prompt * sizeof(unsigned) + r->stream.count *
+-                   (sizeof(Tile) + (plan->pool_bytes ? sizeof(unsigned) : 0));
+-    if (r->estimated > (uint64_t)budget * MIB) {
+-        fprintf(stderr, "requested %.2f MiB with a %u MiB budget\n", (double)r->estimated / MIB, budget);
+-        fail("lower --ctx, --pool-kib or --cache-mib, or raise --budget-mib");
++    uint64_t bytes = 2ull * kv_elements * sizeof(float) + ctx * sizeof(float) +
++                     (uint64_t)cache * MIB + 3ull * tile +
++                     A7_CHECKS * sizeof(WeightSum) + sizeof(*r) + 2u * MIB;
++    if (bytes > (uint64_t)budget * MIB) {
++        fprintf(stderr, "requested %.1f MiB with a %u MiB budget\n", (double)bytes / MIB, budget);
++        fail("lower --ctx or --cache-mib, or raise --budget-mib");
+     }
++
++    r->context = ctx;
+     if (compact)
+         a7_init_compact_q24(r->compact_q24);
+-    if (!plan->pool_bytes) {
+-        r->keys = allocate(kv_elements, sizeof(*r->keys));
+-        r->values = allocate(kv_elements, sizeof(*r->values));
+-    }
++    r->checks = open_checks(sum_path, header.source_header_hash, compact);
++    r->keys = allocate(kv_elements, sizeof(*r->keys));
++    r->values = allocate(kv_elements, sizeof(*r->values));
+     r->scores = allocate(ctx, sizeof(*r->scores));
+     for (int i = 0; i < A7_HEAD / 2; ++i)
+         r->invfreq[i] = powf(1000000.0f, -2.0f * i / A7_HEAD);
+ 
+     unsigned check = 0;
+     load_vector(fd, fallback_fd, r->layout.final_norm, r->final_norm, r->checks[check++]);
++    a7_stream_init(&r->stream, fd, fallback_fd, compact, fallback_compact, tile, async, r->checks);
+     for (int i = 0; i < A7_LAYERS; ++i) {
+         Layer *l = &r->layers[i];
+         const Tensor *t = r->layout.layer[i];
+@@ -201,9 +180,12 @@ static void initialize(Runner *r, int fd, int fallback_fd, const char *sum_path,
+         load_vector(fd, fallback_fd, t[Q_BIAS], l->q_bias, r->checks[check++]);
+         load_vector(fd, fallback_fd, t[K_BIAS], l->k_bias, r->checks[check++]);
+         load_vector(fd, fallback_fd, t[V_BIAS], l->v_bias, r->checks[check++]);
++        for (int field = Q_WEIGHT; field < FIELD_COUNT; ++field)
++            r->ranges[i][field] = a7_stream_add(&r->stream, t[field], fallback.layer[i][field]);
+     }
+-    a7_stream_plan(&r->stream, plan, r->classifier.first, header.length,
+-                   header.source_header_hash, table_sum);
++    r->embedding_checks = r->stream.check_next;
++    r->classifier = a7_stream_add(&r->stream, r->layout.embedding, fallback.embedding);
++    a7_stream_cache(&r->stream, (uint64_t)cache * MIB);
+ }
+ 
+ static void rmsnorm(float *out, const float *in, const float *weight)
+@@ -267,19 +249,14 @@ static void rotary(float *head, const float *c, const float *s)
+     }
+ }
+ 
+-static inline float *kv_row(Runner *r, unsigned layer, unsigned pos, unsigned value)
+-{
+-    if (r->stream.pool_bytes)
+-        return a7_pool_row(&r->stream, layer, pos, value);
+-    return (value ? r->values : r->keys) + ((size_t)layer * r->context + pos) * A7_KV;
+-}
+-
+ static void attention(Runner *r, int layer, unsigned token, unsigned position)
+ {
+     const Layer *l = &r->layers[layer];
+     Batch *b = &r->batch;
+-    float *key = kv_row(r, layer, position, 0);
+-    float *value = kv_row(r, layer, position, 1);
++    float *keys = r->keys + (size_t)layer * r->context * A7_KV;
++    float *values = r->values + (size_t)layer * r->context * A7_KV;
++    float *key = keys + (size_t)position * A7_KV;
++    float *value = values + (size_t)position * A7_KV;
+     for (unsigned j = 0; j < A7_KV; ++j) {
+         key[j] = b->k[token][j] + l->k_bias[j];
+         value[j] = b->v[token][j] + l->v_bias[j];
+@@ -297,7 +274,7 @@ static void attention(Runner *r, int layer, unsigned token, unsigned position)
+ 
+         float maximum = -INFINITY;
+         for (unsigned p = 0; p <= position; ++p) {
+-            const float *k = kv_row(r, layer, p, 0) + kv_offset;
++            const float *k = keys + (size_t)p * A7_KV + kv_offset;
+             float dot = 0.0f;
+             for (unsigned j = 0; j < A7_HEAD; ++j)
+                 dot += q[j] * k[j];
+@@ -314,7 +291,7 @@ static void attention(Runner *r, int layer, unsigned token, unsigned position)
+         memset(out, 0, A7_HEAD * sizeof(float));
+         float inverse = 1.0f / total;
+         for (unsigned p = 0; p <= position; ++p) {
+-            const float *v = kv_row(r, layer, p, 1) + kv_offset;
++            const float *v = values + (size_t)p * A7_KV + kv_offset;
+             float fraction = r->scores[p] * inverse;
+             for (unsigned j = 0; j < A7_HEAD; ++j)
+                 out[j] += fraction * v[j];
+@@ -334,19 +311,12 @@ static void classify(Runner *r, unsigned last)
+ 
+     const unsigned groups = A7_DIM / A7_GROUP;
+     const unsigned stride = a7_stored_row_bytes(A7_DIM, r->stream.compact);
+-    r->logits_sum[0] = r->logits_sum[1] = 0;
+     for (unsigned i = r->classifier.first; i < r->classifier.end; ++i) {
+         const Tile *tile = &r->stream.tiles[i];
+         const uint8_t *blocks = a7_stream_take(&r->stream, i);
+         double start = a7_time();
+         for (unsigned row = 0; row < tile->rows; ++row) {
+             float value = dot(r, blocks + (size_t)row * stride, last, groups);
+-            if (r->profile) {
+-                uint32_t bits;
+-                memcpy(&bits, &value, sizeof(bits));
+-                r->logits_sum[0] += bits;
+-                r->logits_sum[1] += r->logits_sum[0];
+-            }
+             if (value > r->top[TOP - 1].logit) {
+                 int at = TOP - 1;
+                 while (at && value > r->top[at - 1].logit) {
+@@ -374,8 +344,6 @@ static unsigned forward(Runner *r, const unsigned *token, unsigned position,
+     } row;
+     double start = a7_time();
+     r->compute_seconds = 0.0;
+-    if (r->stream.pool_bytes)
+-        a7_stream_reserve_kv(&r->stream, position + count);
+     for (unsigned i = 0; i < count; ++i) {
+         WeightSum expected = r->checks[r->embedding_checks + token[i]];
+         if (a7_stream_read_row(&r->stream, &row, r->layout.embedding, r->fallback_embedding,
+@@ -402,8 +370,6 @@ static unsigned forward(Runner *r, const unsigned *token, unsigned position,
+     }
+ 
+     a7_stream_start(&r->stream, logits ? r->classifier.end : r->classifier.first);
+-    double last_layer = start;
+-    double at_layer[A7_LAYERS];
+     for (int layer = 0; layer < A7_LAYERS; ++layer) {
+         const Range *range = r->ranges[layer];
+         const Layer *l = &r->layers[layer];
+@@ -435,11 +401,6 @@ static unsigned forward(Runner *r, const unsigned *token, unsigned position,
+         for (unsigned i = 0; i < count; ++i)
+             for (unsigned j = 0; j < A7_DIM; ++j)
+                 b->x[i][j] += b->projected[i][j];
+-        if (r->profile) {
+-            double now = a7_time();
+-            at_layer[layer] = now - last_layer;
+-            last_layer = now;
+-        }
+         if (r->progress && (layer + 1) % 4 == 0)
+             fprintf(stderr, "progress phase=%s pos=%u layer=%d/%d elapsed=%.2f\n",
+                     phase, position, layer + 1, A7_LAYERS, a7_time() - start);
+@@ -454,32 +415,13 @@ static unsigned forward(Runner *r, const unsigned *token, unsigned position,
+             (double)r->stream.streamed_bytes / MIB, r->stream.read_seconds,
+             r->stream.wait_seconds, r->compute_seconds, r->stream.retries, r->stream.fallback_rows,
+             (double)r->stream.reread_bytes / MIB);
+-    if (r->profile) {
+-        Stream *s = &r->stream;
+-        fprintf(stderr, "traffic pos=%u read_bytes=%" PRIu64 " mapped_bytes=%" PRIu64
+-                " hit_bytes=%" PRIu64 " cached=%" PRIu64 " kv_used=%" PRIu64
+-                " kv_pool=%" PRIu64 " evicted=%u check_s=%.4f advice_errors=%u",
+-                position, s->streamed_bytes, s->mapped_bytes, s->cached_bytes, s->cache_payload,
+-                (uint64_t)(position + count) * A7_KV_BYTES, s->kv_bytes, s->evicted,
+-                s->check_seconds, s->advice_errors);
+-        if (logits)
+-            fprintf(stderr, " vocab_s=%.4f logits=%08" PRIx32 "%08" PRIx32,
+-                    start + elapsed - last_layer, r->logits_sum[0], r->logits_sum[1]);
+-        fprintf(stderr, "\nlayers_s pos=%u", position);
+-        for (unsigned i = 0; i < A7_LAYERS; ++i)
+-            fprintf(stderr, " %.4f", at_layer[i]);
+-        fputc('\n', stderr);
+-        a7_snapshot(phase, position);
+-    }
+     return logits ? (unsigned)r->top[0].id : 0;
+ }
+ 
+ static void usage(const char *program)
+ {
+-    fprintf(stderr, "usage: %s [--new N] [--ctx N] [--batch 1..8] [--tile-kib N]\n"
++    fprintf(stderr, "usage: %s [--new N] [--ctx N] [--batch 1..4] [--tile-kib N]\n"
+             "       [--cache-mib N] [--budget-mib N] [--sums FILE] [--fallback MODEL]\n"
+-            "       [--policy B0..B6] [--fill eager|chunk|first] [--pool-kib N]\n"
+-            "       [--layout FILE | --make-layout FILE] [--cold] [--profile]\n"
+             "       [--sync] [--float-dot]\n"
+             "       [--progress] MODEL TOKEN...\n",
+             program);
+@@ -487,12 +429,8 @@ static void usage(const char *program)
+ 
+ int main(int argc, char **argv)
+ {
+-    unsigned generate = 1, ctx = 128, batch = 4, cache = 32, tile = 256, budget = 80;
++    unsigned generate = 1, ctx = 128, batch = MAX_BATCH, cache = 32, tile = 256, budget = 80;
+     int async = 1, progress = 0, float_dot = 0;
+-    Plan plan = {.policy = A7_LEGACY};
+-    int profile = 0;
+-    const char *label = "legacy";
+-    const char *fill = "eager";
+     const char *sum_path = NULL;
+     const char *fallback_path = NULL;
+     static const struct option options[] = {
+@@ -503,10 +441,6 @@ int main(int argc, char **argv)
+         {"float-dot", no_argument, NULL, 'f'},
+         {"sums", required_argument, NULL, 'S'},
+         {"fallback", required_argument, NULL, 'F'},
+-        {"policy", required_argument, NULL, 'P'}, {"pool-kib", required_argument, NULL, 'K'},
+-        {"fill", required_argument, NULL, 'I'}, {"layout", required_argument, NULL, 'L'},
+-        {"make-layout", required_argument, NULL, 'W'}, {"profile", no_argument, NULL, 'R'},
+-        {"cold", no_argument, NULL, 'C'},
+         {"help", no_argument, NULL, 'h'}, {0, 0, NULL, 0},
+     };
+     int option;
+@@ -520,29 +454,6 @@ int main(int argc, char **argv)
+         case 'B': budget = argument(optarg, 8, 96); break;
+         case 'S': sum_path = optarg; break;
+         case 'F': fallback_path = optarg; break;
+-        case 'P':
+-            if (strlen(optarg) != 2 || optarg[0] != 'B' || optarg[1] < '0' || optarg[1] > '6')
+-                fail("expected --policy B0 through B6");
+-            label = optarg;
+-            plan.policy = (enum Policy)(optarg[1] - '0');
+-            break;
+-        case 'I':
+-            fill = optarg;
+-            if (!strcmp(fill, "eager")) plan.fill = FILL_EAGER;
+-            else if (!strcmp(fill, "chunk")) plan.fill = FILL_CHUNK;
+-            else if (!strcmp(fill, "first")) plan.fill = FILL_FIRST;
+-            else fail("expected --fill eager, chunk or first");
+-            break;
+-        case 'W':
+-        case 'L':
+-            if (plan.layout)
+-                fail("specify only one layout path");
+-            plan.layout = optarg;
+-            plan.create = option == 'W';
+-            break;
+-        case 'R': profile = 1; break;
+-        case 'C': plan.cold = 1; break;
+-        case 'K': plan.pool_bytes = (uint64_t)argument(optarg, 1, 96 * 1024) * 1024; break;
+         case 's': async = 0; break;
+         case 'f': float_dot = 1; break;
+         case 'p': progress = 1; break;
+@@ -550,23 +461,7 @@ int main(int argc, char **argv)
+         default: usage(argv[0]); return EXIT_FAILURE;
+         }
+     }
+-    if ((plan.policy == A7_PACKED) != (plan.layout != NULL))
+-        fail("B5 requires --layout FILE or --make-layout FILE, exclusively");
+-    if (plan.policy != A7_LEGACY) {
+-        if (!async)
+-            fail("--sync is a legacy switch, select B1 for synchronous reads");
+-        async = plan.policy >= A7_PREFETCH;
+-        if (plan.policy < A7_PREFIX)
+-            cache = 0;
+-    }
+-    if (plan.fill != FILL_EAGER && !cache)
+-        fail("--fill needs a positive cache");
+-    if (plan.fill == FILL_CHUNK && (plan.policy == A7_BALANCED || plan.policy == A7_SHARED))
+-        fail("--fill chunk is only for contiguous cache loads");
+-    if (plan.pool_bytes && plan.policy != A7_SHARED)
+-        fail("--pool-kib is only for B6");
+-    plan.cache_limit = (uint64_t)cache * MIB;
+-    if (argc - optind < (plan.create ? 1 : 2) || (plan.create && argc - optind != 1)) {
++    if (argc - optind < 2) {
+         usage(argv[0]);
+         return EXIT_FAILURE;
+     }
+@@ -574,16 +469,7 @@ int main(int argc, char **argv)
+     const unsigned prompt = (unsigned)(argc - optind - 1);
+     if (prompt + generate - 1 > ctx)
+         fail("prompt and generation would exceed --ctx");
+-    if (plan.policy == A7_SHARED) {
+-        if (!plan.pool_bytes)
+-            plan.pool_bytes = plan.cache_limit;
+-        if (a7_kv_capacity(prompt + generate - 1) > plan.pool_bytes)
+-            fail("KV would exceed B6 pool");
+-        uint64_t available = plan.pool_bytes - a7_kv_capacity(prompt < batch ? prompt : batch);
+-        if (plan.cache_limit > available)
+-            plan.cache_limit = available;
+-    }
+-    unsigned *tokens = allocate(prompt ? prompt : 1, sizeof(*tokens));
++    unsigned *tokens = allocate(prompt, sizeof(*tokens));
+     const char *model_path = argv[optind++];
+     char *default_sums = NULL;
+     if (!sum_path) {
+@@ -607,40 +493,18 @@ int main(int argc, char **argv)
+             return EXIT_FAILURE;
+         }
+     }
+-    if (plan.cold) {
+-        int sums = open(sum_path, O_RDONLY);
+-        if (sums < 0 || a7_discard(sums, 0, 0) || a7_discard(fd, 0, 0) ||
+-            (fallback_fd >= 0 && a7_discard(fallback_fd, 0, 0)))
+-            fail("cannot request a cold file cache");
+-        close(sums);
+-    }
+-    if (profile)
+-        a7_snapshot("start", 0);
+     Runner *r = allocate(1, sizeof(*r));
+-    r->profile = profile;
+     r->progress = progress;
+     r->float_dot = float_dot;
+     const double start = a7_time();
+-    initialize(r, fd, fallback_fd, sum_path, ctx, tile * 1024, budget, async, &plan, prompt);
++    initialize(r, fd, fallback_fd, sum_path, ctx, cache, tile * 1024, budget, async);
+     free(default_sums);
+-    if (plan.create)
+-        goto cleanup;
+     fprintf(stderr, "ready init_s=%.3f cache_mib=%.2f tile_kib=%u tile_count=%u "
+             "prefetch=%s dot=%s format=%s context=%u batch=%u budget_mib=%u\n",
+             a7_time() - start, (double)r->stream.cache_length / MIB, tile, r->stream.count,
+             async ? "double-buffer" : "synchronous", float_dot ? "float" : "fixed",
+             r->stream.compact ? "compact36" : "original40", ctx, batch, budget);
+ 
+-    if (profile) {
+-        Stream *s = &r->stream;
+-        fprintf(stderr, "plan policy=%s fill=%s cold=%d cache_tiles=%u cache_payload=%" PRIu64
+-                " pool_bytes=%" PRIu64 " estimate=%" PRIu64 " preload_bytes=%" PRIu64
+-                " preload_s=%.4f runner=%zu tile_index=%zu table_bytes=%zu\n",
+-                label, fill, plan.cold, s->cache_count, s->cache_payload, s->pool_bytes,
+-                r->estimated, s->preload_bytes, s->preload_seconds, sizeof(*r),
+-                s->count * sizeof(Tile), A7_CHECKS * sizeof(WeightSum));
+-        a7_snapshot("ready", 0);
+-    }
+     unsigned token = 0;
+     for (unsigned i = 0; i < prompt; i += batch) {
+         unsigned count = prompt - i < batch ? prompt - i : batch;
+@@ -671,7 +535,6 @@ int main(int argc, char **argv)
+                 produced, done - start, first_token - start,
+                 produced > 1 ? (produced - 1) / (done - first_token) : 0.0, rss_mib);
+     }
+-cleanup:
+     a7_stream_destroy(&r->stream);
+     close(fd);
+     if (fallback_fd >= 0)
+diff --git a/stream.c b/stream.c
+index f244462..3dce528 100644
+--- a/stream.c
++++ b/stream.c
+@@ -1,7 +1,3 @@
+-#define _DEFAULT_SOURCE
+-#ifdef __APPLE__
+-#define _DARWIN_C_SOURCE
+-#endif
+ #define _POSIX_C_SOURCE 200809L
+ #define _FILE_OFFSET_BITS 64
+ #include "compact.h"
+@@ -13,7 +9,6 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <time.h>
+-#include <sys/mman.h>
+ #include <unistd.h>
+ 
+ static void fail(const char *reason)
+@@ -51,10 +46,14 @@ void a7_stream_init(Stream *s, int fd, int fallback_fd, int compact, int fallbac
+                     const WeightSum *checks)
+ {
+     *s = (Stream){
+-        .fd = fd, .matrix_fd = fd, .fallback_fd = fallback_fd, .tile_bytes = bytes, .async = async,
++        .fd = fd, .fallback_fd = fallback_fd, .tile_bytes = bytes, .async = async,
+         .compact = compact, .fallback_compact = fallback_compact,
+         .check_next = A7_VECTORS, .checks = checks,
+     };
++    s->slots[0].data = malloc(bytes);
++    s->slots[1].data = async ? malloc(bytes) : NULL;
++    if (!s->slots[0].data || (async && !s->slots[1].data))
++        fail("cannot allocate read buffers");
+     if (pthread_mutex_init(&s->mutex, NULL) || pthread_cond_init(&s->changed, NULL))
+         fail("cannot initialize read synchronization");
+ }
+@@ -76,7 +75,6 @@ Range a7_stream_add(Stream *s, Tensor t, Tensor fallback)
+         unsigned rows = t.rows - row < rows_per_tile ? t.rows - row : rows_per_tile;
+         s->tiles[s->count++] = (Tile){
+             .offset = t.offset + (uint64_t)row * stride,
+-            .file_offset = t.offset + (uint64_t)row * stride, .cache_at = A7_DISK,
+             .fallback_offset = fallback.offset + (uint64_t)row * fallback_stride,
+             .bytes = rows * stride, .fallback_stride = fallback_stride,
+             .row = row, .rows = rows, .check_first = s->check_next + row,
+@@ -86,22 +84,21 @@ Range a7_stream_add(Stream *s, Tensor t, Tensor fallback)
+     return range;
+ }
+ 
+-int a7_discard(int fd, uint64_t offset, uint64_t bytes)
++static void discard(int fd, uint64_t offset, uint64_t bytes)
+ {
+ #ifdef POSIX_FADV_DONTNEED
+-    return posix_fadvise(fd, (off_t)offset, (off_t)bytes, POSIX_FADV_DONTNEED);
++    (void)posix_fadvise(fd, (off_t)offset, (off_t)bytes, POSIX_FADV_DONTNEED);
+ #else
+     (void)fd;
+     (void)offset;
+     (void)bytes;
+-    return ENOTSUP;
+ #endif
+ }
+ 
+ void a7_forget(int fd, uint64_t offset, uint64_t bytes)
+ {
+     const uint64_t page = offset & ~(uint64_t)(A7_PAGE - 1);
+-    (void)a7_discard(fd, page, a7_align(offset + bytes) - page);
++    discard(fd, page, a7_align(offset + bytes) - page);
+ }
+ 
+ int a7_read_checked(int fd, void *dst, unsigned bytes, uint64_t offset, WeightSum expected)
+@@ -115,26 +112,38 @@ int a7_read_checked(int fd, void *dst, unsigned bytes, uint64_t offset, WeightSu
+     return -1;
+ }
+ 
+-/* The producer and consumer independently walk the same immutable plan.
+-   Slot parity follows cache misses, not the tensor or tile number. */
+-static int needs_read(const Stream *s, const Tile *t)
+-{
+-    return s->first_fill || t->cache_at == A7_DISK;
+-}
+-
+-static void *destination(const Stream *s, const Tile *t, const Slot *slot)
++void a7_stream_cache(Stream *s, uint64_t byte_limit)
+ {
+-    return t->cache_at == A7_DISK ? slot->data : s->cache + t->cache_at;
++    s->cache_offset = s->tiles[0].offset;
++    for (unsigned i = 0; i < s->count; ++i) {
++        const Tile *t = &s->tiles[i];
++        uint64_t length = t->offset + t->bytes - s->cache_offset;
++        if (length > byte_limit)
++            break;
++        s->cache_length = length;
++        ++s->cache_count;
++    }
++    if (!s->cache_length)
++        return;
++    s->cache = malloc((size_t)s->cache_length);
++    if (!s->cache)
++        fail("cannot allocate weight cache");
++    for (uint64_t pos = 0; pos < s->cache_length; pos += s->tile_bytes) {
++        uint64_t remain = s->cache_length - pos;
++        unsigned bytes = remain < s->tile_bytes ? (unsigned)remain : s->tile_bytes;
++        if (a7_read(s->fd, s->cache + pos, bytes, s->cache_offset + pos))
++            fail("cannot load weight cache");
++    }
++    discard(s->fd, s->cache_offset, s->cache_length);
+ }
+ 
+ static int read_tile(Stream *s, unsigned index, void *data)
+ {
+     const Tile *tile = &s->tiles[index];
+     double start = a7_time();
+-    if (a7_read(s->matrix_fd, data, tile->bytes, tile->file_offset))
++    if (a7_read(s->fd, data, tile->bytes, tile->offset))
+         return -1;
+-    if (a7_discard(s->matrix_fd, tile->file_offset, tile->bytes))
+-        ++s->advice_errors;
++    discard(s->fd, tile->offset, tile->bytes);
+     s->read_seconds += a7_time() - start;
+     s->streamed_bytes += tile->bytes;
+     return 0;
+@@ -143,18 +152,14 @@ static int read_tile(Stream *s, unsigned index, void *data)
+ static void *prefetch(void *arg)
+ {
+     Stream *s = arg;
+-    unsigned misses = 0;
+-    for (unsigned i = 0; i < s->end; ++i) {
+-        const Tile *t = &s->tiles[i];
+-        if (!needs_read(s, t))
+-            continue;
+-        Slot *slot = &s->slots[misses++ & 1u];
++    for (unsigned i = s->cache_count; i < s->end; ++i) {
++        Slot *slot = &s->slots[(i - s->cache_count) & 1u];
+         pthread_mutex_lock(&s->mutex);
+         while (slot->ready)
+             pthread_cond_wait(&s->changed, &s->mutex);
+         pthread_mutex_unlock(&s->mutex);
+ 
+-        int result = read_tile(s, i, destination(s, t, slot));
++        int result = read_tile(s, i, slot->data);
+         pthread_mutex_lock(&s->mutex);
+         s->failed = result;
+         slot->ready = result == 0;
+@@ -169,17 +174,13 @@ static void *prefetch(void *arg)
+ void a7_stream_start(Stream *s, unsigned end)
+ {
+     s->end = end;
+-    s->next_slot = 0;
+-    s->check_seconds = 0.0;
+-    s->cached_bytes = 0;
+-    s->mapped_bytes = 0;
+     s->read_seconds = 0.0;
+     s->wait_seconds = 0.0;
+     s->streamed_bytes = 0;
+     s->reread_bytes = 0;
+     s->retries = 0;
+     s->fallback_rows = 0;
+-    if (s->async && (s->first_fill || end > s->cache_count)) {
++    if (s->async && end > s->cache_count) {
+         if (pthread_create(&s->thread, NULL, prefetch, s))
+             fail("cannot start the prefetch thread");
+         s->worker = 1;
+@@ -188,10 +189,10 @@ void a7_stream_start(Stream *s, unsigned end)
+ 
+ static int read_weight_row(Stream *s, void *row, unsigned stride, uint64_t offset,
+                            unsigned fallback_stride, uint64_t fallback_offset,
+-                           WeightSum expected, int fallback, int primary_fd)
++                           WeightSum expected, int fallback)
+ {
+     if (!fallback || s->compact == s->fallback_compact) {
+-        int fd = fallback ? s->fallback_fd : primary_fd;
++        int fd = fallback ? s->fallback_fd : s->fd;
+         uint64_t pos = fallback ? fallback_offset : offset;
+         return a7_read(fd, row, stride, pos) || !a7_same_sum(a7_weight_sum(row, stride), expected);
+     }
+@@ -226,7 +227,7 @@ int a7_stream_read_row(Stream *s, void *dst, Tensor t, Tensor fallback, unsigned
+     if (!a7_read_checked(s->fd, dst, stride, offset, expected))
+         return 0;
+     for (int attempt = 0; s->fallback_fd >= 0 && attempt < A7_READ_ATTEMPTS; ++attempt) {
+-        if (!read_weight_row(s, dst, stride, offset, fallback_stride, fallback_offset, expected, 1, s->fd))
++        if (!read_weight_row(s, dst, stride, offset, fallback_stride, fallback_offset, expected, 1))
+             return 0;
+         a7_forget(s->fallback_fd, fallback_offset, fallback_stride);
+     }
+@@ -238,22 +239,17 @@ static void recover_row(Stream *s, void *row, const Tile *tile, unsigned index,
+ {
+     unsigned stride = tile->bytes / tile->rows;
+     unsigned fallback_stride = tile->fallback_stride;
+-    uint64_t offset = tile->file_offset + (uint64_t)index * stride;
++    uint64_t offset = tile->offset + (uint64_t)index * stride;
+     uint64_t fallback_offset = tile->fallback_offset + (uint64_t)index * fallback_stride;
+-    fprintf(stderr, "retry_row canonical=%" PRIu64 " physical=%" PRIu64
+-            " row=%u from=%s slot=%d\n",
+-            tile->offset + (uint64_t)index * stride, offset, tile->row + index,
+-            tile->cache_at != A7_DISK ? "cache" : s->mapping ? "mmap" : "read",
+-            !s->async || !needs_read(s, tile) ? -1 : (int)(s->next_slot & 1u));
+     for (unsigned i = 0; i < A7_READ_ATTEMPTS; ++i) {
+         int fallback = s->fallback_fd >= 0 && (i & 1u);
+         if (fallback)
+             a7_forget(s->fallback_fd, fallback_offset, fallback_stride);
+         else
+-            a7_forget(s->matrix_fd, offset, stride);
++            a7_forget(s->fd, offset, stride);
+         ++s->retries;
+         s->reread_bytes += fallback ? fallback_stride : stride;
+-        if (!read_weight_row(s, row, stride, offset, fallback_stride, fallback_offset, expected, fallback, s->matrix_fd)) {
++        if (!read_weight_row(s, row, stride, offset, fallback_stride, fallback_offset, expected, fallback)) {
+             s->fallback_rows += fallback;
+             return;
+         }
+@@ -272,15 +268,6 @@ static const void *recover(Stream *s, const Tile *tile, const WeightSum *expecte
+         fail("cannot allocate an alternate read buffer");
+     uint8_t *row = (uint8_t *)s->recovered;
+     memcpy(row, data, tile->bytes);
+-    /* Drop the faulty mapping before asking the kernel to re-read a row. */
+-    if (s->mapping) {
+-        long ps = sysconf(_SC_PAGESIZE);
+-        if (ps > 0) {
+-            size_t base = tile->offset / ps * ps;
+-            (void)madvise((void *)(s->mapping + base),
+-                          tile->offset + tile->bytes - base, MADV_DONTNEED);
+-        }
+-    }
+     for (unsigned i = 0; i < tile->rows; ++i, row += stride)
+         if (!a7_same_sum(a7_weight_sum(row, stride), expected[i]))
+             recover_row(s, row, tile, i, expected[i]);
+@@ -292,33 +279,25 @@ const void *a7_stream_take(Stream *s, unsigned index)
+     const Tile *tile = &s->tiles[index];
+     double start = a7_time();
+     const void *data;
+-    if (s->mapping) {
+-        data = s->mapping + tile->offset;
+-        s->mapped_bytes += tile->bytes;
+-    } else if (!needs_read(s, tile)) {
+-        data = s->cache + tile->cache_at;
+-        s->cached_bytes += tile->bytes;
++    if (index < s->cache_count) {
++        data = s->cache + (tile->offset - s->cache_offset);
+     } else if (s->async) {
+-        Slot *slot = &s->slots[s->next_slot & 1u];
++        Slot *slot = &s->slots[(index - s->cache_count) & 1u];
+         pthread_mutex_lock(&s->mutex);
+         while (!slot->ready && !s->failed)
+             pthread_cond_wait(&s->changed, &s->mutex);
+         if (s->failed)
+             fail("prefetch could not read a full weight tile");
+-        data = destination(s, tile, slot);
++        data = slot->data;
+         pthread_mutex_unlock(&s->mutex);
+     } else {
+-        void *dst = destination(s, tile, &s->slots[0]);
+-        if (read_tile(s, index, dst))
+-            fail("cannot read a full weight tile");
+-        data = dst;
++        data = s->slots[0].data;
++        if (read_tile(s, index, s->slots[0].data))
++            fail("could not read a full weight tile");
+     }
+-    double checked = a7_time();
+-    s->wait_seconds += checked - start;
++    s->wait_seconds += a7_time() - start;
+     const WeightSum *expected = s->checks + tile->check_first;
+-    int ok = a7_check_rows(data, expected, tile->bytes / tile->rows, tile->rows);
+-    s->check_seconds += a7_time() - checked;
+-    if (!ok) {
++    if (!a7_check_rows(data, expected, tile->bytes / tile->rows, tile->rows)) {
+         start = a7_time();
+         data = recover(s, tile, expected, data);
+         s->wait_seconds += a7_time() - start;
+@@ -328,16 +307,17 @@ const void *a7_stream_take(Stream *s, unsigned index)
+ 
+ void a7_stream_release(Stream *s, unsigned index)
+ {
+-    const Tile *tile = &s->tiles[index];
+     if (s->recovered) {
+-        if (tile->cache_at != A7_DISK)
+-            memcpy(s->cache + tile->cache_at, s->recovered, tile->bytes);
++        if (index < s->cache_count) {
++            const Tile *tile = &s->tiles[index];
++            memcpy(s->cache + (tile->offset - s->cache_offset), s->recovered, tile->bytes);
++        }
+         free(s->recovered);
+         s->recovered = NULL;
+     }
+-    if (!s->async || !needs_read(s, tile))
++    if (!s->async || index < s->cache_count)
+         return;
+-    Slot *slot = &s->slots[s->next_slot++ & 1u];
++    Slot *slot = &s->slots[(index - s->cache_count) & 1u];
+     pthread_mutex_lock(&s->mutex);
+     slot->ready = 0;
+     pthread_cond_broadcast(&s->changed);
+@@ -351,18 +331,12 @@ void a7_stream_finish(Stream *s)
+             fail("cannot join the prefetch thread");
+         s->worker = 0;
+     }
+-    s->first_fill = 0;
+ }
+ 
+ void a7_stream_destroy(Stream *s)
+ {
+     pthread_cond_destroy(&s->changed);
+     pthread_mutex_destroy(&s->mutex);
+-    if (s->mapping)
+-        munmap((void *)s->mapping, s->map_length);
+-    if (s->matrix_fd != s->fd)
+-        close(s->matrix_fd);
+-    free(s->eviction_order);
+     free(s->cache);
+     free(s->tiles);
+     free(s->slots[0].data);
+diff --git a/stream.h b/stream.h
+index ad05949..41d18ee 100644
+--- a/stream.h
++++ b/stream.h
+@@ -6,24 +6,14 @@
+ 
+ #include <pthread.h>
+ 
+-enum Policy {
+-    A7_LEGACY = -1, A7_MAP, A7_SYNC, A7_PREFETCH, A7_PREFIX,
+-    A7_BALANCED, A7_PACKED, A7_SHARED
+-};
+-enum Fill { FILL_EAGER, FILL_CHUNK, FILL_FIRST };
+-enum { A7_KV_PAGE = 4, A7_KV_BYTES = 2 * A7_LAYERS * A7_KV * sizeof(float) };
+-#define A7_DISK UINT32_MAX
+-
+ typedef struct {
+-    uint64_t offset;            /* canonical model offset, never reordered */
++    uint64_t offset;
+     uint64_t fallback_offset;
+-    uint64_t file_offset;       /* physical offset in matrix_fd */
+     unsigned bytes;
+     unsigned fallback_stride;
+     unsigned row;
+     unsigned rows;
+     unsigned check_first;
+-    uint32_t cache_at;          /* offset in cache, or A7_DISK */
+ } Tile;
+ 
+ typedef struct {
+@@ -37,8 +27,7 @@ typedef struct {
+ } Slot;
+ 
+ typedef struct {
+-    int fd;                     /* vectors and input embeddings */
+-    int matrix_fd;
++    int fd;
+     int fallback_fd;
+     int compact;
+     int fallback_compact;
+@@ -51,16 +40,8 @@ typedef struct {
+     Slot slots[2];
+     unsigned cache_count;
+     uint8_t *cache;
+-    uint64_t cache_length;      /* high water mark including any padding */
+-    uint64_t cache_payload;
+-    uint64_t pool_bytes;
+-    uint64_t kv_bytes;
+-    unsigned *eviction_order;
+-    unsigned evicted;
+-    const uint8_t *mapping;
+-    size_t map_length;
+-    int first_fill;
+-    unsigned next_slot;
++    uint64_t cache_offset;
++    uint64_t cache_length;
+     unsigned end;
+     pthread_t thread;
+     pthread_mutex_t mutex;
+@@ -68,61 +49,29 @@ typedef struct {
+     int failed;
+     int worker;
+     uint64_t streamed_bytes;
+-    uint64_t mapped_bytes;
+-    uint64_t cached_bytes;
+     uint64_t reread_bytes;
+-    uint64_t preload_bytes;
+     unsigned retries;
+     unsigned fallback_rows;
+-    unsigned advice_errors;
+     void *recovered;
+     double read_seconds;
+     double wait_seconds;
+-    double check_seconds;
+-    double preload_seconds;
+ } Stream;
+ 
+-typedef struct {
+-    enum Policy policy;
+-    enum Fill fill;
+-    const char *layout;
+-    int create;
+-    int cold;
+-    uint64_t cache_limit;
+-    uint64_t pool_bytes;
+-} Plan;
+-
+ double a7_time(void);
+ int a7_read(int fd, void *dst, size_t bytes, uint64_t offset);
+-int a7_discard(int fd, uint64_t offset, uint64_t bytes);
+ void a7_forget(int fd, uint64_t offset, uint64_t bytes);
+ int a7_read_checked(int fd, void *dst, unsigned bytes, uint64_t offset, WeightSum expected);
+ void a7_stream_init(Stream *s, int fd, int fallback_fd, int compact, int fallback_compact,
+-                    unsigned bytes, int async, const WeightSum *checks);
++                    unsigned bytes, int async,
++                    const WeightSum *checks);
+ Range a7_stream_add(Stream *s, Tensor t, Tensor fallback);
+ int a7_stream_read_row(Stream *s, void *dst, Tensor t, Tensor fallback, unsigned row,
+                        WeightSum expected);
+-void a7_stream_plan(Stream *s, const Plan *plan, unsigned classifier, uint64_t model_size,
+-                    uint64_t source_hash, WeightSum table_sum);
+-void a7_stream_reserve_kv(Stream *s, unsigned positions);
++void a7_stream_cache(Stream *s, uint64_t byte_limit);
+ void a7_stream_start(Stream *s, unsigned end);
+ const void *a7_stream_take(Stream *s, unsigned index);
+ void a7_stream_release(Stream *s, unsigned index);
+ void a7_stream_finish(Stream *s);
+ void a7_stream_destroy(Stream *s);
+ 
+-static inline uint64_t a7_kv_capacity(unsigned positions)
+-{
+-    return (uint64_t)((positions + A7_KV_PAGE - 1) / A7_KV_PAGE) * A7_KV_PAGE * A7_KV_BYTES;
+-}
+-
+-/* Pool pages grow backwards. Each layer's four K and four V rows stay adjacent. */
+-static inline float *a7_pool_row(const Stream *s, unsigned layer, unsigned position,
+-                                 unsigned value)
+-{
+-    uint8_t *page = s->cache + (size_t)(s->pool_bytes - a7_kv_capacity(position + 1));
+-    unsigned row = (2 * layer + value) * A7_KV_PAGE + position % A7_KV_PAGE;
+-    return (float *)page + row * A7_KV;
+-}
+-
+ #endif

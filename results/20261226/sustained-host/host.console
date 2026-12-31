@@ -1,0 +1,19 @@
+begin host-d1 1798288020
+cc90c228d359d15775110930e51b5e3c33b18f0598abff56952fdb9b5300ae2e  runner
+start seq3 1798288020
+done generated=16 total_s=1.733 first_token_s=0.174 decode_tok_s=9.61626 peak_rss_mib=71.50
+exit rc=0 epoch=1798288022
+2e29eb523e8bd4687fddb12e03737243943094e3f35bc026fedab0687cb5636e  host-d1-seq3.txt
+start seq2 1798288022
+done generated=16 total_s=1.923 first_token_s=0.164 decode_tok_s=8.52797 peak_rss_mib=7.72
+exit rc=0 epoch=1798288024
+13df5e7cb5edfc7c86f0912dbb43f6925016fa6f77e789a16cdff2a465e022c4  host-d1-seq2.txt
+start seq6first 1798288024
+done generated=16 total_s=1.778 first_token_s=0.193 decode_tok_s=9.46187 peak_rss_mib=70.98
+exit rc=0 epoch=1798288026
+e378011b2862000fceaee5e75a1781d592b96bbeea55536ddcec7f544314b3cf  host-d1-seq6first.txt
+start seq4first 1798288026
+done generated=16 total_s=1.729 first_token_s=0.167 decode_tok_s=9.60200 peak_rss_mib=71.38
+exit rc=0 epoch=1798288028
+6496686d167551717ec2f9b130b30ff66802db148d90b021b840a683f410f15f  host-d1-seq4first.txt
+end host-d1 1798288028

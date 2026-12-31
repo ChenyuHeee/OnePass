@@ -1,0 +1,10 @@
+1798664420
+b6 complete initial
+rc=0
+exit rc=0 epoch=1798664367
+decode pos=64 input=1 elapsed=165.381 input_tok_s=0.00605 read_mib=0.00 read_s=0.000 wait_s=1.293 matvec_s=52.674 retries=6 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=4622.685 first_token_s=4457.231 decode_tok_s=0.00604 peak_rss_mib=104.32
+exit rc=0 epoch=1798664367
+MemAvailable:     105736 kB
+SwapFree:          65276 kB

@@ -1,0 +1,11 @@
+lanes: OK
+cut.ids: OK
+archive=a7bench.kaFeij.longer.onepass
+365e761f0001a6c516f895670269ffa334f92277a34711ed8877158630cb38ad  lanes
+b5bf5a52009df71dfd841294b9c58a1a884e960169add6e6255e5b493015f0a8  lanes.sh
+2bbef1ca571f7642a35d6a1ddb3361f2f4e034797a8135179c0a23c69a372805  cut.ids
+start lanes 1798693050
+done generated=3 total_s=15278.832 first_token_s=14986.464 decode_tok_s=0.00684 peak_rss_mib=76.50
+exit rc=0 epoch=1798708330
+584b159757c15274bd5eef1fb7bee108102ebace60e0e4ad0f0ce2979a14e179  longer-lanes.txt
+lanes complete longer

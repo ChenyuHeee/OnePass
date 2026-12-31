@@ -1,0 +1,6 @@
+ef85fbab3773795acdb26e96124f9c335164effced23da404420903c9243af58  model.gguf
+be3243681a6e154c9a53e09edcd4781159724e36b8562e90f1bd3ea89125a44f  /work/bin/llama-bench
+803963436a1131d3f3fef43bd37fe87eb543648eaeaa60cc916a710b9b011753  /work/bin/flexinfer-bench
+memory_max=201326592
+swap_max=0
+cpus=0-1

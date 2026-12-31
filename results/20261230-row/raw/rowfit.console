@@ -1,0 +1,11 @@
+prompt.txt: OK
+row: OK
+archive=a7bench.kaFeij.rowfit.onepass
+8c0896d8952fec8b68a682e7cb12e86e22f9cb5fb97f8d7cba300c6eb86bbfa8  row
+99b1b53b9ba64d09bd52ba5e7f8225307a5549f09831350563c18846a5d0d792  row.sh
+5baa7ff16e4cef4ca0c57c5aaa25f570e2590cc16e06958f9027e76663fc5cf6  prompt.txt
+start row 1798651103
+done generated=2 total_s=3158.771 first_token_s=3045.672 decode_tok_s=0.00884 peak_rss_mib=71.63
+exit rc=0 epoch=1798654263
+af880697f0c125042d6f7edbf3efbbc8f063e9fbfc5414145de82ddd273bf7dd  rowfit-row.txt
+row complete rowfit

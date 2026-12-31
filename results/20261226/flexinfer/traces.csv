@@ -1,0 +1,10 @@
+model,mode,direct,reader_tids,pread_calls,pread_bytes,mlock_calls,mlock_requested_bytes,largest_read_bytes,largest_read_repeats
+smol360,mmap,0,0,0,0,0,0,0,0
+smol360,sync,1,1,599,604164096,137,114689280,50135040,2
+smol360,prefetch,1,2,607,613511168,137,114689280,50135040,2
+smol,mmap,0,0,0,0,0,0,0,0
+smol,sync,1,1,543,704057344,138,136611072,56623104,2
+smol,prefetch,1,2,551,716001280,138,136611072,56623104,2
+qwen,mmap,0,0,0,0,0,0,0,0
+qwen,sync,1,1,531,727535616,171,373069312,144646144,2
+qwen,prefetch,1,2,541,737374208,171,373069312,144646144,2

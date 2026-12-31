@@ -1,0 +1,13 @@
+cc (Debian 15.2.0-4) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+-std=c11 -I. -Wall -Wextra -Werror -O1 -g -pthread -ffp-contract=off -fno-sanitize-recover=all -fsanitize=address,undefined -fno-omit-frame-pointer
+--policy B6 --profile --ctx 1024 --batch 8 --new 9 --cache-mib 64 --pool-kib 65536 --tile-kib 512 --budget-mib 80
+36f14a270ba8309cc756cdfcc663e26e51ae0826d181234128593ded9aae1a92  check_split.py
+bf109f2e4d21ada59f465f0aa78576823a384df3fd5e1a6625f5d8f40ff5035c  split.c
+8d8b25cb3c81b2b4a73a1e6daccbb427932c6c36661ac0dff92b29d095044f66  decoder
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  reference.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  reference.a7q4c.sums
+6740150249a7993bc1f226d8f65db68cc4f19e1dabc69b7876b7e26f904dbe9a  voyage.f32

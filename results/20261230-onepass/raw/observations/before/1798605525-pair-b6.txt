@@ -1,0 +1,10 @@
+1798605525
+pair complete pair ba
+rc=0
+exit rc=0 epoch=1798605482
+decode pos=64 input=1 elapsed=111.342 input_tok_s=0.00898 read_mib=202.87 read_s=70.142 wait_s=1.290 matvec_s=65.991 retries=1 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=3728.137 first_token_s=3616.720 decode_tok_s=0.00898 peak_rss_mib=70.01
+exit rc=0 epoch=1798605482
+MemAvailable:     107408 kB
+SwapFree:          65532 kB

@@ -1,0 +1,3 @@
+1024 bitwise dot comparisons passed, including zero and fallback scales
+1024 word row comparisons and 46080 centered group checks passed
+524800 layouts, 9216 complete matrix walks, max unused 11968 bytes

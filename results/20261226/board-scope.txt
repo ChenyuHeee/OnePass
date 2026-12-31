@@ -1,0 +1,1 @@
+main=70 slots=0 isolated_attention=0

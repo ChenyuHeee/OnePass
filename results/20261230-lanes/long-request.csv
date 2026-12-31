@@ -1,0 +1,2 @@
+prompt,outputs,first_s,total_s,peak_rss_mib,estimate_bytes,matrix_bytes,gap_bytes,mmc_sectors,mmc_mib,pswpin,pswpout,oom_kill,mmc_written
+241,3,14986.464,15278.832,76.50,82674456,711212544,512,1398582,682.9013671875,0,0,0,0

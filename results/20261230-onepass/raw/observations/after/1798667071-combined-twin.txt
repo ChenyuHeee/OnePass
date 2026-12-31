@@ -1,0 +1,10 @@
+1798667071
+twin complete combined
+rc=0
+exit rc=0 epoch=1798667023
+decode pos=64 input=1 elapsed=85.201 input_tok_s=0.01174 read_mib=202.49 read_s=42.174 wait_s=1.296 matvec_s=51.758 retries=0 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=2573.161 first_token_s=2487.880 decode_tok_s=0.01173 peak_rss_mib=71.13
+exit rc=0 epoch=1798667023
+MemAvailable:     105492 kB
+SwapFree:          65276 kB

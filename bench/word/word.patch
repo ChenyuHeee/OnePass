@@ -1,0 +1,111 @@
+--- a/kernel.h
++++ b/kernel.h
+@@ -15 +15,2 @@
+-static inline float a7_quantize_stride(Activation *dst, const float *src, unsigned cols, unsigned stride)
++static inline float a7_quantize_order(Activation *dst, const float *src, unsigned cols,
++                                      unsigned stride, int by_word)
+@@ -36,2 +37,5 @@
+-            int x = (int)(src[2 * i] * inverse + 127.5f);
+-            int y = (int)(src[2 * i + 1] * inverse + 127.5f);
++            /* Match the little-endian nibble pairs in an existing 32-bit
++               load. All eight source values are visited exactly once. */
++            unsigned j = by_word ? 8*(i/4) + i%4 : 2*i;
++            int x = (int)(src[j] * inverse + 127.5f);
++            int y = (int)(src[j + (by_word ? 4 : 1)] * inverse + 127.5f);
+@@ -48,0 +53,5 @@
++}
++
++static inline float a7_quantize_stride(Activation *dst, const float *src, unsigned cols, unsigned stride)
++{
++    return a7_quantize_order(dst,src,cols,stride,0);
+--- a/onepass/check.c
++++ b/onepass/check.c
+@@ -2,0 +3 @@
++#include "word.h"
+@@ -22 +23,2 @@
+-    PackedInput x[4];
++    PackedInput x[4], packed[4];
++    unsigned checked=0;
+@@ -25 +27 @@
+-    CompactBlock w[A7_FFN/A7_GROUP];
++    _Alignas(4) CompactBlock w[A7_FFN/A7_GROUP];
+@@ -32,0 +35,2 @@
++            float order=a7_quantize_order(packed[t],input,cols,1,1);
++            assert(!memcmp(&order,&factors[t],sizeof(float)));
+@@ -52,0 +57,11 @@
++        for (unsigned t=0; t<4; ++t) {
++            float value=word_fixed(w,packed[t],groups,factors[t],lut);
++            assert(!memcmp(ref+t,&value,sizeof(value)));
++            for (unsigned k=0; k<groups; ++k) {
++                assert(word_centered(w+k,packed[t]+k)==a7_dot64_weights(w[k].weights,w[k].sum,x[t]+k));
++                assert(packed[t][k].fixed_scale==x[t][k].fixed_scale &&
++                       packed[t][k].sum_bias==x[t][k].sum_bias &&
++                       !memcmp(&packed[t][k].scale,&x[t][k].scale,sizeof(float)));
++                ++checked;
++            }
++        }
+@@ -53,0 +69 @@
++    assert(checked==46080);
+@@ -54,0 +71 @@
++    puts("1024 word row comparisons and 46080 centered group checks passed");
+@@ -80,0 +98,2 @@
++                assert(!(stride%8) && !(part->delta%8) &&
++                       (part->cache_at==A7_DISK || !(part->cache_at%4)));
+--- a/onepass/main.c
++++ b/onepass/main.c
+@@ -9,0 +10 @@
++#include "word.h"
+@@ -47 +48 @@
+-    int progress, profile;
++    int progress, profile, by_word;
+@@ -193 +194 @@
+-static void prepare(Batch *b, unsigned cols, float in[][cols], unsigned count)
++static void prepare(Batch *b, unsigned cols, float in[][cols], unsigned count, int by_word)
+@@ -209 +210 @@
+-        b->scales[i] = a7_quantize(b->quant + i*(A7_FFN/A7_GROUP), in[i], cols);
++        b->scales[i] = a7_quantize_order(b->quant + i*(A7_FFN/A7_GROUP), in[i], cols, 1, by_word);
+@@ -218 +219,3 @@
+-    return a7_dot_compact_row_fixed(weight, b->quant + t*(A7_FFN/A7_GROUP), groups, b->scales[t], r->compact_q24);
++    const Activation *a=b->quant + t*(A7_FFN/A7_GROUP);
++    if (r->by_word) return word_fixed(weight,a,groups,b->scales[t],r->compact_q24);
++    return a7_dot_compact_row_fixed(weight,a,groups,b->scales[t],r->compact_q24);
+@@ -242,0 +246 @@
++        if ((uintptr_t)blocks%4) fail("unaligned checked matrix");
+@@ -342 +346 @@
+-    b->scales[last] = a7_quantize(b->quant + last*(A7_FFN/A7_GROUP), b->norm[last], A7_DIM);
++    b->scales[last] = a7_quantize_order(b->quant + last*(A7_FFN/A7_GROUP), b->norm[last], A7_DIM, 1, r->by_word);
+@@ -353,0 +358 @@
++        if ((uintptr_t)blocks%4) fail("unaligned checked vocabulary");
+@@ -431 +436 @@
+-        prepare(b, A7_DIM, b->norm, count);
++        prepare(b, A7_DIM, b->norm, count, r->by_word);
+@@ -437 +442 @@
+-        prepare(b, A7_DIM, b->att, count);
++        prepare(b, A7_DIM, b->att, count, r->by_word);
+@@ -444 +449 @@
+-        prepare(b, A7_DIM, b->norm, count);
++        prepare(b, A7_DIM, b->norm, count, r->by_word);
+@@ -447 +452 @@
+-        prepare(b, A7_FFN, b->gate, count);
++        prepare(b, A7_FFN, b->gate, count, r->by_word);
+@@ -506,0 +512 @@
++                   "       [--dot byte|word] (single-input projections)\n"
+@@ -537,0 +544 @@
++    int by_word=0;
+@@ -543 +550 @@
+-        {"reader",required_argument,NULL,'D'}, {"help",no_argument,NULL,'h'}, {NULL,0,NULL,0}
++        {"dot",required_argument,NULL,'W'}, {"reader",required_argument,NULL,'D'}, {"help",no_argument,NULL,'h'}, {NULL,0,NULL,0}
+@@ -553,0 +561,5 @@
++        case 'W':
++            if (!strcmp(optarg,"byte")) by_word=0;
++            else if (!strcmp(optarg,"word")) by_word=1;
++            else fail("unknown dot");
++            break;
+@@ -608,0 +621,2 @@
++    r->by_word=by_word;
++    if (profile) fprintf(stderr,"dot single=%s\n",by_word ? "word" : "byte");
+--- a/onepass/Makefile
++++ b/onepass/Makefile
+@@ -12 +12 @@
+-HEADERS = plan.h dot4.h ../profile.h ../model.h ../kernel.h ../compact.h ../stream.h ../weights-check.h
++HEADERS = word.h plan.h dot4.h ../profile.h ../model.h ../kernel.h ../compact.h ../stream.h ../weights-check.h

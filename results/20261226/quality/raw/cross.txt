@@ -1,0 +1,12 @@
+riscv32-buildroot-linux-musl-gcc.br_real (Buildroot 2025.02.9) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+make: Entering directory '/src'
+mkdir -p "/out"
+/build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -ffp-contract=off -Wall -Wextra -Werror -static -s -pthread -o "/out/a7-qwen" run.c stream.c layout.c compact.c -lm
+/build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -ffp-contract=off -Wall -Wextra -Werror -static -s -pthread -o "/out/check-kernel" check-kernel.c stream.c compact.c -lm
+make: Leaving directory '/src'
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  /out/a7-qwen
+b99609bb4b8bc6fd7368268532a0854c53246dfa761345858d3141a15103fbf2  /out/check-kernel

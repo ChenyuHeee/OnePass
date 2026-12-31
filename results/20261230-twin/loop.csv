@@ -1,0 +1,3 @@
+kernel,dots,instructions,bytes,loads,x_loads,weight_loads,stores,multiplies
+single,4,536,2144,160,128,32,4,128
+twin,8,806,3224,144,128,16,8,256

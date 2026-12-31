@@ -1,0 +1,7 @@
+make: Entering directory '/work/checked/onepass'
+mkdir -p "../out/safe"
+cc -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread -no-pie -o "../out/safe/a7-qwen-onepass" main.c plan.c ../stream.c ../compact.c -lm
+/usr/bin/ld: cannot find /usr/lib64/libasan.so.6.0.0
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:21: ../out/safe/a7-qwen-onepass] Error 1
+make: Leaving directory '/work/checked/onepass'

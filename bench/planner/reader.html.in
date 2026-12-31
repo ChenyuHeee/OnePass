@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按输入和输出长度选策略 · Qwen A7</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafaf7;--ink:#142932;--dim:#52656c;--line:#c9d3d3;--faint:#e5ebe9;--first:#526e9c;--second:#007266;--kv:#a35423;--hot:#e7f2ee;--error:#ab352c}
+@media(prefers-color-scheme:dark){:root{--bg:#111d22;--ink:#f1f5f4;--dim:#b4c5cb;--line:#37494e;--faint:#26363e;--first:#9bb8ec;--second:#65d9c0;--kv:#f0aa80;--hot:#163837;--error:#ffad99}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.64 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:930px;padding:28px clamp(14px,4.8vw,52px) 50px;margin:auto}
+a,summary{color:var(--second);text-underline-offset:3px}
+header,footer,.controls,.legend,.presets{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+header,footer,.small{color:var(--dim);font-size:13px}
+header{border-bottom:2px solid var(--ink);padding-bottom:11px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,4.2vw,40px);font-weight:680;line-height:1.25;letter-spacing:-.04em;margin:22px 0 8px}
+h2{font-size:clamp(18px,2.8vw,23px);font-weight:640;letter-spacing:-.02em;margin-bottom:5px}
+p{color:var(--dim);max-width:82ch}
+strong{color:var(--ink);font-weight:620}
+section,footer{border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+.controls,.presets,.legend{justify-content:flex-start}
+.controls{align-items:flex-end;margin:18px 0 7px}
+.presets{gap:6px}
+button,input{font:inherit;color:inherit;min-height:40px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:6px 10px}
+button,summary{cursor:pointer}
+button{font-size:14px}
+button[aria-pressed=true]{color:var(--bg);background:var(--ink);font-weight:550}
+input{font-size:17px;display:block;width:122px;max-width:100%;margin-top:4px}
+label{font-size:14px}
+#warning,noscript{color:var(--error);margin-top:10px}
+#decision{background:var(--hot);padding:14px 18px;margin:18px 0 12px}
+#decision h2,#saving{color:var(--second)}
+#decision p{color:var(--ink)}
+summary{font-size:14px}
+code{display:block;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace}
+table{border-collapse:collapse;font-size:14px;width:100%;margin:10px 0}
+th,td{padding:8px 0 8px 9px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:13px;font-weight:500;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr:last-child td{color:var(--second);font-weight:600}
+#allocation{display:flex;background:var(--faint);height:22px;margin:15px 0 7px}
+#weightsBar{background:var(--second)}
+#scratchBar{background:var(--first)}
+#reserveBar{background:var(--line)}
+#kvBar{background:var(--kv)}
+.legend{font-size:14px;margin-bottom:12px}
+.legend span:before{content:"";width:10px;height:10px;margin-right:6px;display:inline-block;background:var(--color)}
+#timing{color:var(--ink);margin-bottom:7px}
+#spread{margin-top:7px}
+footer{justify-content:flex-start}
+@media(max-width:530px){
+ main{padding-top:16px}table{font-size:13px}th{font-size:12px}
+ th,td{padding:8px 0 8px 4px}.bytes{display:none}.controls{gap:10px}
+ #decision{padding:12px}input{width:116px}
+}
+@media(pointer:coarse){button,input,summary{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Nexys A7　/　Qwen2.5-0.5B</span><a href="../report.html">主实验 ↗</a></header>
+<h1>给定长度，选哪种内存策略</h1>
+<p>固定紧凑 Q4、INT8 激活与完整 FP32 KV。在 80 MiB 显式分配预算内，先看每批最多 8 个输入的现有引擎，再看能按请求调整批量和缓存的原型。</p>
+<div class="controls">
+  <label>输入 token 数<input id="p" type="number" value="2" min="1" max="1024" step="1" required aria-describedby="constraint"></label>
+  <label>输出 token 数<input id="g" type="number" value="16" min="1" max="1024" step="1" required aria-describedby="constraint"></label>
+  <div class="presets" role="group" aria-label="输入与输出示例">
+    <button type="button" id="one">2 → 1</button><button type="button" id="short">2 → 16</button>
+    <button type="button" id="long">64 → 2</button><button type="button" id="full">1023 → 2</button>
+    <button type="button" id="before">512 → 16</button><button type="button" id="after">512 → 17</button>
+  </div>
+</div>
+<p class="small" id="constraint">输入 + 输出 − 1 ≤ 1,024。最后一个输出无需写入 KV。假设生成到指定长度。</p>
+<p id="warning" role="alert" hidden>请输入正整数，并将写入 KV 的位置数控制在 1,024 以内。</p>
+<noscript>请启用 JavaScript，或直接查看下方的请求表。</noscript>
+<div id="answer" hidden>
+  <div id="decision" aria-live="polite">
+    <h2 id="runner"></h2>
+    <p id="reason"></p>
+    <p id="choice"></p>
+    <p id="saving"></p>
+  </div>
+  <details>
+    <summary>查看当前 a7-qwen 可用参数</summary>
+    <code id="flags"></code>
+    <p class="small">沿用原有的备用权重、主模型和输入 ID。参数只选择现有路径。逐层拆分与调整首批大小使用独立原型。</p>
+    <code id="newflags"></code>
+    <p class="small">独立原型自动计算批量和共享池。两条调用均需在参数后加上模型路径和输入 ID。</p>
+  </details>
+  <section>
+    <h2>从空缓存开始，一共读多少矩阵</h2>
+    <table>
+      <thead><tr><th>方案</th><th class="bytes">字节</th><th>MiB</th><th>比 B2 少读</th></tr></thead>
+      <tbody>
+        <tr><td>B2 无常驻</td><td class="bytes" id="cold"></td><td id="coldMiB"></td><td>—</td></tr>
+        <tr><td>B6 首次填充</td><td class="bytes" id="stock"></td><td id="stockMiB"></td><td id="stockPct"></td></tr>
+        <tr><td>按页提前预留</td><td class="bytes" id="best"></td><td id="bestMiB"></td><td id="bestPct"></td></tr>
+        <tr><td>层末写 KV，批量 ≤ 8</td><td class="bytes" id="tight"></td><td id="tightMiB"></td><td id="tightPct"></td></tr>
+        <tr><td>联合选择批量和池大小</td><td class="bytes" id="joint"></td><td id="jointMiB"></td><td id="jointPct"></td></tr>
+      </tbody>
+    </table>
+    <p id="tradeoff"></p>
+    <details>
+      <summary>展开批量上限固定为 8 的分解</summary>
+      <p id="split"></p><p id="defer"></p><p id="order" class="small"></p>
+    </details>
+    <p class="small">只计模型矩阵的逻辑请求，含输出词表。输入嵌入查表、故障重读、操作系统预读和 SD 实际流量另计。</p>
+  </section>
+  <section>
+    <h2 id="memoryTitle"></h2>
+    <div id="allocation" aria-hidden="true"><span id="weightsBar"></span><span id="kvBar"></span><span id="scratchBar"></span><span id="reserveBar"></span></div>
+    <div class="legend"><span id="weights" style="--color:var(--second)"></span><span id="kv" style="--color:var(--kv)"></span><span id="scratch" style="--color:var(--first)"></span><span id="reserve" style="--color:var(--line)"></span></div>
+    <p id="distribution"></p>
+    <p id="spread"></p>
+    <p class="small">此处按单个位置写入。每层先消费本批权重，再提交新 KV。各层持久分区大小最多相差 4 字节。层峰值只比较 24 个 Transformer 层，词表投影独立读取。</p>
+  </section>
+  <section>
+    <h2>哪些耗时有原始记录</h2>
+    <p id="timing"></p>
+    <p class="small" id="scope"></p>
+    <p class="small">表中字节量由布局计算。新原型做了 Mac 与 RV32 模拟器数值核对，尚无 A7 耗时。<a href="switch.csv">配对耗时</a> · <a href="replay.csv">B6 计数核对</a></p>
+  </section>
+</div>
+<footer>
+  <a href="README.md">公式与证明</a><a href="joint.csv">完整请求表</a><a href="intervals.csv">所有切换区间</a>
+  <a href="worst.csv">批量 ≤ 8 的最大差距</a>
+  <a href="capacity.csv">256 档容量</a><a href="layers.csv">分区地址</a>
+  <a href="../kv-index/report.html">逐层权重与 KV</a><a href="../../../bench/planner/README.md">复算方法</a>
+</footer>
+</main>
+<script>
+const data=@@PLAN@@;
+const get=id=>document.getElementById(id);
+const put=(id,value)=>{get(id).textContent=value};
+const presets={one:[2,1],short:[2,16],long:[64,2],full:[1023,2],before:[512,16],after:[512,17]};
+const int=x=>x.toLocaleString('en-US');
+const mib=x=>(x/1048576).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+const pct=(x,y)=>(100*x/y).toFixed(3)+'%';
+const seconds=x=>(x<0?'−':'+')+Math.abs(x).toFixed(2);
+const cap=n=>data.cap[Math.floor((n-1)/4)];
+// Accumulate hits for ordinary prefill, small-first prefill, and single-token decode.
+const stockHits=[0],packedHits=[0],bestHits=[0],decodeStock=[0],decodeFull=[0];
+for(let n=1;n<=data.limit;n++){
+  const [stock,full]=cap(n);
+  const prev=Math.floor((n-1)/data.batch)*data.batch;
+  stockHits.push(prev?stockHits[prev]+stock:0);
+  packedHits.push(prev?packedHits[prev]+full:0);
+  bestHits.push(prev?bestHits[n-data.batch]+full:0);
+  decodeStock.push(decodeStock[n-1]+stock);
+  decodeFull.push(decodeFull[n-1]+full);
+}
+function plan(p,g){
+  const blocks=Math.ceil(p/data.batch), passes=blocks+g-1, last=p+g-1;
+  const first=p-(blocks-1)*data.batch;
+  const cold=passes*data.body+g*data.vocab;
+  const stock=cold-stockHits[p]-(decodeStock[last]-decodeStock[p]);
+  const reuse=decodeFull[last]-decodeFull[p];
+  const packed=cold-packedHits[p]-reuse,best=cold-bestHits[p]-reuse;
+  const prior=(passes-1)*p-data.batch*blocks*(blocks-1)/2+(g-1)*(g-2)/2;
+  const tight=cold-(passes-1)*data.pool+prior*data.layers*1024;
+  const late=best-cap(first)[1]+cap(last)[1];
+  const [end,width,pool]=data.widths[p-1].find(r=>r[0]>=g);
+  const chunks=Math.ceil(p/width), count=chunks+g-1;
+  const old=(count-1)*p-width*chunks*(chunks-1)/2+(g-1)*(g-2)/2;
+  const joint=count*data.body+g*data.vocab-(count-1)*pool+old*data.layers*1024;
+  return {blocks,passes,last,first,cold,stock,packed,best,late,tight,at:cap(last),
+          end,width,pool,chunks,count,joint};
+}
+function update(){
+  const p=get('p').valueAsNumber,g=get('g').valueAsNumber;
+  const valid=Number.isInteger(p)&&Number.isInteger(g)&&p>0&&g>0&&p+g-1<=data.limit;
+  get('warning').hidden=valid;
+  get('answer').hidden=!valid;
+  for(const [id,[x,y]] of Object.entries(presets))get(id).setAttribute('aria-pressed',String(p===x&&g===y));
+  if(!valid)return;
+  const {blocks,passes,last,first,cold,stock,packed,best,late,tight,at,
+         end,width,pool,chunks,count,joint}=plan(p,g);
+  const reuse=passes>1;
+  put('runner',reuse?'现有引擎选 B6，首次前向填充':'现有引擎选 B2，直接流式读取');
+  put('reason',blocks+' 次预填充，'+(g-1)+' 次解码。'+(reuse?
+    '从第二次前向开始复用权重，B6 合计比 B2 少读 '+mib(cold-stock)+' MiB。':
+    '只做一次前向，常驻权重没有复用机会。各方案读取量相等。'));
+  put('choice','联合原型选 '+chunks+' 批，首批 '+(p-(chunks-1)*width)+' 个输入'+
+      (chunks>1?'，其余每批 '+width+' 个':'')+'，权重和 KV 共用 '+mib(pool)+' MiB。');
+  put('saving',reuse?'联合原型比原 B6 再少读 '+mib(stock-joint)+' MiB，占 B6 的 '+pct(stock-joint,stock)+'。':'');
+  put('flags',(reuse?'--policy B6 --fill first --cache-mib 64 --pool-kib 65536':'--policy B2')+
+      ' --batch 8 --tile-kib 512 --budget-mib 80 --ctx '+last+' --new '+g);
+  put('newflags','a7-qwen-joint --ctx '+last+' --new '+g);
+  for(const [k,v] of Object.entries({cold,stock,best,tight,joint})){
+    put(k,int(v));put(k+'MiB',mib(v));
+    if(k!=='cold')put(k+'Pct',pct(cold-v,cold));
+  }
+  put('split','分页填满原先的空隙可省 '+int(stock-packed)+' 字节，调整预填充批次再省 '+int(packed-best)+' 字节。');
+  put('defer','推迟本层 KV 写入再省 '+int(best-late)+' 字节，按单个位置分配再省 '+int(late-tight)+' 字节。');
+  put('order','按上限 8 计算时，首批 '+first+' 个输入'+(blocks>1?'，随后 '+(blocks-1)+' 批各 8 个。':'。'));
+  put('tradeoff','固定批量上限 8，精确分配最多省 '+mib(stock-tight)+' MiB。放宽批量后，少做 '+(blocks-chunks)+
+      ' 次层权重遍历，进一步少读 '+mib(tight-joint)+' MiB。'+(end<data.limit-p+1?'输出达到 '+(end+1)+' 个时，最优批量会减小。':''));
+  const [current,,peak]=at;
+  const reserved=last*data.layers*1024,cache=pool-reserved,scratch=width*data.scratch;
+  const previous=count>1?(g>1?last-1:last-width):0;
+  const small=Math.floor(pool/(4*data.layers))*4,extra=(pool/4)%data.layers;
+  const minimum=data.body/data.layers-small+previous*1024;
+  put('memoryTitle','联合原型写到第 '+int(last)+' 个位置时的 80 MiB 预算');
+  for(const [id,n] of Object.entries({weightsBar:cache,kvBar:reserved,scratchBar:scratch,reserveBar:data.fixed}))
+    get(id).setAttribute('style','width:'+(100*n/data.budget)+'%');
+  put('weights','常驻权重 '+mib(cache)+' MiB');put('kv','FP32 KV '+mib(reserved)+' MiB');
+  put('scratch','批工作区 '+mib(scratch)+' MiB');put('reserve','固定预留 8 MiB，余量 '+mib(data.budget-pool-scratch-data.fixed)+' MiB');
+  put('distribution','每层 KV 占 '+int(last)+' KiB。'+(extra?'前 '+extra+' 层各留 '+int(small+4-last*1024)+' 字节权重，其余层':'每层')+
+      '各留 '+int(small-last*1024)+' 字节权重。');
+  put('spread',count>1?'末次前向以 '+int(previous)+' 个旧位置开始，最忙层读 '+mib(minimum)+' MiB。原 B6 在末次前向常驻 '+mib(current)+' MiB，最忙层读 '+mib(peak)+' MiB。':
+    '全部输入一次完成，首次前向完整读取每层的 '+mib(data.body/data.layers)+' MiB。只生成一次时，保留的权重无须复用。');
+  if(p===2&&g<=data.pairs.length){
+    const [wins,mid,lo,hi]=data.pairs[g-1];
+    put('timing','原两词提示生成到第 '+g+' 个输出时，B6 首次填充有 '+wins+'/4 轮比 B2 快。配对时间差中位数为 '+seconds(mid)+' 秒，范围 '+seconds(lo)+' 至 '+seconds(hi)+' 秒。');
+    put('scope','A7 四轮，批量上限 4，输入为 Once upon。取首个输出加后续解码的累计时间，差值按 B6 减 B2 计算。各截点来自同一组 16 输出运行。');
+  }else{
+    put('timing','没有这个长度下 B6 首次填充与 B2 的直接配对耗时。');
+    put('scope',p===64&&g===2?'主实验中的 64 → 2 比较 B4 和 B6，均提前加载权重。这里保留首次填充的字节解。':
+      '切换到 2 个输入、1–16 个输出，可查看固定短提示的实板对照。');
+  }
+}
+for(const id of ['p','g'])get(id).addEventListener('input',update);
+for(const [id,[p,g]] of Object.entries(presets))get(id).addEventListener('click',()=>{
+  get('p').value=String(p);get('g').value=String(g);update();
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+gcc (Debian 15.2.0-4) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+riscv32-buildroot-linux-musl-gcc.br_real (Buildroot 2025.02.9) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+qemu-riscv32 major=10 minor=1 patch=0
+7bdf7bc85002dcffc30d120a8617c295b35c19045b178527e323b4cc37e6f95a  compact.c
+0d41bca947fe43656aac46ad33acc60aea18c647cb91d2735af0ed0f528741aa  layout.c
+4034970eeeea9481ed143a56313bcc3f5e8745301a2ce0fbbae3913eb2e82f6d  pages.c
+ef9d1c624b91364382ac7a0c4b656e7de6fda8337b5e05d5c5d71b6afa134f96  run.c
+e05ccc683efc65f852aaf676d93ebb0b548eefd89dc13b080409edde38cee39b  stream.c
+e729fdf43059df9fdf093ea95088b1f6038c464b9ebff97bfed8274c83fc1f94  compact.h
+0f84082624890478b7048e20262d19120a4a0a632a5f73fa3257ee02693768c8  kernel.h
+76556cb236c2bc864192f604d6f1f0532e77aefa5c2d30f89e3543ac7204f38c  model.h
+80f4d55e51155b6ea7723783739d6be2682653473c75764e2415c04c53bfad89  profile.h
+d23ac79502895d0efbd14d4ea161ea99d8330b12e05b839ff4349187879aebe8  stream.h
+d1aa7f28cf4cac20d61b25383a08804d0b2b4df918725e249ce67448e9218656  weights-check.h
+6ac454a3cf056f729833d11e69e10e64d31e27679958ed7129fec1172bb6c187  repeat.S
+0f15508e631bc287c47b8421e76afa0d2ecc7c29891bb06f5f3f514bc21a552b  onepass/check.c
+a711fa5a2e3673a138155771e64caa644a880b74fa91c59e516071bf845533d5  onepass/count.c
+565962fc0ba90eb21b6984cca7f7a40445c1b530fa291e81a6fd479b90ff9c1c  onepass/dot4.h
+bee1696b143ada199e0ac86b1edc81c886eef47f2429da2a79e84e0f9a45271c  onepass/dot4.S
+4175b3f3d82c3ead26a6b97cf3e0e9106e4b929dbac5dc1b82982ec95e11746f  onepass/main.c
+54ea24fd2579dcc1d9695faaf9116f0bf1d824f02c3e433c401b8962eea99249  onepass/Makefile
+4609cb375050909c4351ce4a9456126362912a426d8bd311a50e2a66a6bf965e  onepass/plan.c
+c67463ffd081056d492e4442f96c8f8e04a4cfa0d22aca9a88c673c0d2509e38  onepass/plan.h
+c2461a42b87c213e2e2b53e5a1d1d72f02e7ebdc0489c0f2462407c6e9a94948  onepass/word.h
+2bbef1ca571f7642a35d6a1ddb3361f2f4e034797a8135179c0a23c69a372805  /in/cut.ids
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  /in/model.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  /in/model.a7q4c.sums
+349c672b2097a75aa01fd65ce22102e09ff413bb39ee43c4da45228d29a2a11a  /src-inject.py
+Debian clang version 19.1.7 (3+b2)
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-19/bin
+make: Entering directory '/src/onepass'
+/build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread -static -s -o "/out/bin/a7-qwen-onepass" main.c plan.c ../stream.c ../compact.c dot4.S -lm
+/build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -std=c11 -ffp-contract=off -Wall -Wextra -Werror -I.. -pthread -static -s -o "/out/bin/check" check.c plan.c ../stream.c ../compact.c dot4.S -lm
+make: Leaving directory '/src/onepass'
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0"
+e2a5119b8bf349b79f2e7df8ca872fdd2740b73ca14400248137d29bebda4038  /out/bin/a7-qwen-onepass
+efc0db3c24aab14a19f8f5957d9a80fe211145e48bd5228e366fbf60ed55a17d  /out/bin/check
+48315ad00378b9a60c104ae626771f71e2b99df25ce384b4b31e006937fa39b2  /out/bin/count

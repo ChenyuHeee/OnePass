@@ -1,0 +1,3 @@
+first_clusters,vocab_sectors,calls,min_requests,prefix_sectors,tested_capacity_sectors,suffix_call_cap,suffix_request_cap,suffix_max_sectors,suffix_need_sectors,short_sectors,min_slot_bytes
+252,149562,147,1169,0,1023,147,1169,149492,149562,70,524288
+810,149562,147,1170,20640,1023,127,1008,128905,128922,17,524288

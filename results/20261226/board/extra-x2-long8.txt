@@ -1,0 +1,26 @@
+case tag=long8 epoch=1798301627 swappiness=60 readahead_kib=128
+args --policy B3 --profile --cold --ctx 16 --new 2 --batch 8 --fill eager --cache-mib 64 --tile-kib 512 --budget-mib 80 --fallback /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c 12522 5193 264 882 11 1052 572 264
+snapshot phase=start pos=0 MemFree=109748 MemAvailable=108860 Cached=3080 SwapFree=65532 Dirty=0 AnonPages=580 VmHWM=132 VmRSS=132 RssAnon=0 RssFile=0 VmPTE=12 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=13409 pgsteal_direct=2778 pgscan_kswapd=13409 pgscan_direct=2778 oom_kill=0 mmc_reads=85300 mmc_sectors=9859373 mmc_written=1108 zram_orig=4096 zram_compr=52 zram_used=4096
+ready init_s=23.408 cache_mib=63.75 tile_kib=512 tile_count=603 prefetch=double-buffer dot=fixed format=compact36 context=16 batch=8 budget_mib=80
+plan policy=B3 fill=eager cold=1 cache_tiles=151 cache_payload=66731328 pool_bytes=0 estimate=75702584 preload_bytes=66843968 preload_s=21.8866 runner=851968 tile_index=28944 table_bytes=3649480
+snapshot phase=ready pos=0 MemFree=37080 MemAvailable=36284 Cached=3300 SwapFree=65532 Dirty=0 AnonPages=69804 VmHWM=69252 VmRSS=69252 RssAnon=69120 RssFile=0 VmPTE=80 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=20102 pgsteal_direct=4059 pgscan_kswapd=20102 pgscan_direct=4059 oom_kill=0 mmc_reads=86393 mmc_sectors=9997709 mmc_written=1108 zram_orig=4096 zram_compr=52 zram_used=4096
+retrying weight tile at offset 62447616
+retry_row canonical=62772192 physical=62772192 row=644 from=cache slot=-1
+retry_row canonical=62772696 physical=62772696 row=645 from=cache slot=-1
+prefill pos=0 input=8 elapsed=437.203 input_tok_s=0.01830 read_mib=201.34 read_s=66.165 wait_s=0.139 matvec_s=331.656 retries=2 fallback_rows=0 reread_mib=0.00
+traffic pos=0 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=196608 kv_pool=0 evicted=0 check_s=16.5610 advice_errors=0 vocab_s=27.9065 logits=797650630b66c88e
+layers_s pos=0 16.5580 17.1394 16.5927 16.1487 16.2793 16.3302 16.1207 16.4081 17.2813 17.4150 17.2921 17.4348 17.4360 17.2808 17.4351 17.2978 17.4203 17.2771 17.3851 17.4347 17.2754 17.3881 17.2746 17.3915
+snapshot phase=prefill pos=0 MemFree=36756 MemAvailable=36808 Cached=4940 SwapFree=65532 Dirty=0 AnonPages=71736 VmHWM=71300 VmRSS=71208 RssAnon=71076 RssFile=0 VmPTE=80 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=20102 pgsteal_direct=4059 pgscan_kswapd=20102 pgscan_direct=4059 oom_kill=0 mmc_reads=89630 mmc_sectors=10410215 mmc_written=1108 zram_orig=4096 zram_compr=52 zram_used=4096
+TOKEN 1874 top 1874:15.2444 1697:14.7502 2409:14.5531 1602:14.5299 3908:14.3635
+retrying weight tile at offset 116351648
+retry_row canonical=116354384 physical=116354384 row=383 from=read slot=0
+retry_row canonical=116359856 physical=116359856 row=385 from=read slot=0
+retrying weight tile at offset 166757024
+retry_row canonical=166767968 physical=166767968 row=386 from=read slot=0
+decode pos=8 input=1 elapsed=102.886 input_tok_s=0.00972 read_mib=201.34 read_s=70.575 wait_s=2.051 matvec_s=67.611 retries=3 fallback_rows=0 reread_mib=0.01
+traffic pos=8 read_bytes=211121856 mapped_bytes=0 hit_bytes=66731328 cached=66731328 kv_used=221184 kv_pool=0 evicted=0 check_s=17.4698 advice_errors=0 vocab_s=28.2459 logits=8b60fcbf58b09256
+layers_s pos=8 2.4490 2.2983 2.2800 2.2666 2.2769 2.2749 2.3986 2.2686 3.4792 3.4964 3.5113 3.4832 3.4978 3.5742 3.4359 3.6389 3.4907 3.5040 3.4958 3.5552 3.4876 3.5365 3.4507 3.4895
+snapshot phase=decode pos=8 MemFree=36056 MemAvailable=36124 Cached=4968 SwapFree=65532 Dirty=0 AnonPages=71736 VmHWM=71816 VmRSS=71304 RssAnon=71172 RssFile=0 VmPTE=80 VmSwap=0 workingset_refault_file=0 pswpin=0 pswpout=0 pgmajfault=0 pgsteal_kswapd=20102 pgsteal_direct=4059 pgscan_kswapd=20102 pgscan_direct=4059 oom_kill=0 mmc_reads=93256 mmc_sectors=10819497 mmc_written=1108 zram_orig=4096 zram_compr=52 zram_used=4096
+TOKEN 315 top 315:24.9337 2598:19.0688 879:17.7991 429:16.6830 6941:16.6742
+done generated=2 total_s=563.710 first_token_s=460.746 decode_tok_s=0.00971 peak_rss_mib=70.13
+exit rc=0 epoch=1798302192

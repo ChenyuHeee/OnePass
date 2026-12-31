@@ -1,0 +1,16 @@
+cc (Debian 15.2.0-4) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+-std=c11 -I. -Wall -Wextra -Werror -O1 -g -pthread -ffp-contract=off -fno-sanitize-recover=all -fsanitize=address,undefined -fno-omit-frame-pointer
+--policy B6 --profile --ctx 1024 --batch 8 --new 9 --cache-mib 64 --pool-kib 65536 --tile-kib 512 --budget-mib 80
+5389213699e00802a0347285f78383d3ca0fdff69d206935be1e46b8916dfad2  decoder.c
+499c5eceacc4a2a6b3742acffc7a7159fb40747a05ccfe6f9bc5eee0f10a7f55  decoder
+69c9f4d788274b7386acf23d7876d0ce150189cd50b141438837fdf0f4522478  tier.c
+05d34e148aa0684bf239eb37f3d56161e4c5d345102ad6d9deeb62b047e836b7  tier
+33d52127fefe93d54dce183d740050df1ca16bf0e649b2db249c400230a77e5d  check_host.py
+f9ea53a3fb86493affef1ae0b038e3f3da3cbe1175d85ca0b4422741f628d6b0  byte-layout.c
+6740150249a7993bc1f226d8f65db68cc4f19e1dabc69b7876b7e26f904dbe9a  voyage.f32
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  reference.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  reference.a7q4c.sums

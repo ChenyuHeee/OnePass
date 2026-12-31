@@ -1,0 +1,19 @@
+riscv32-buildroot-linux-musl-gcc.br_real (Buildroot 2025.02.9) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+glibc 2.41
+cc (Debian 15.2.0-4) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+qemu-riscv32 major=10 minor=1 patch=0 package=Debian epoch=1 revision=+ds-5
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+8cffe5d9a9a44bbf2c9230647bcd88130736291147c0fe0cb805a815b1f77c8d  calls.bin
+28f5bde8581eef56a5d858dbcc3cfae6430381a38bcc4a460650c07fd23fbc9f  probe.c
+900e85f3343da6b8b8bdc8c114268680fc106cc1968d74fb5d0f8b064cea3ed0  linux
+28ef8ba893e03d6278f5d0b61da7293c9d9cca2231817d9cfc86675e859361a2  rv32
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  /in/model.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  /in/model.a7q4c.sums

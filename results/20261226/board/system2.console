@@ -1,0 +1,21 @@
+session=system2 epoch=1798293805
+Linux 6.12.0 riscv32
+processor	: 0
+isa		: rv32ima_zicsr_zifencei
+mmu		: sv32
+MemTotal:         120328 kB
+SwapTotal:         65532 kB
+swappiness=60
+read_ahead_kib=128
+sector_bytes=512
+zram_bytes=67108864
+/mnt/sd exfat
+278344704 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c
+3649504 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c.sums
+309069824 /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+79176f38b59ccd345bb95f4d10d47a4fbd5f3403755063d24579f9d085d050a4  board.sh
+ff9a8ce0274837e70e7833ed9b435ff1f84f155cfb87c098f9e7ef4bc349c78c  suite.sh
+a0f1322d766e33846430cfdc1143eea82654e72064e8bb5a900f2b8c114c7384  matched.sh
+52b23175110d97369038106a46f5718b242952fa671124b4cb382edab4943dd2  system2.sh
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  /mnt/sd/workspace/qwen-a7/qwen2.5.reference.a7q4c.sums

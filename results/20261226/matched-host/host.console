@@ -1,0 +1,15 @@
+begin host-w1 1798286653
+cc90c228d359d15775110930e51b5e3c33b18f0598abff56952fdb9b5300ae2e  runner
+start wide4 1798286653
+done generated=2 total_s=2.160 first_token_s=1.964 decode_tok_s=5.10788 peak_rss_mib=47.67
+exit rc=0 epoch=1798286655
+5ffb63384529a1c851934761e678361ea98a527e61b5c6a89bd3ad2e2d7fd415  host-w1-wide4.txt
+start wide6c 1798286655
+done generated=2 total_s=2.147 first_token_s=1.951 decode_tok_s=5.11849 peak_rss_mib=47.38
+exit rc=0 epoch=1798286657
+174e9a337efc1625d8f55db8f5b1f213ffe782f409609a259326bca5ea94c913  host-w1-wide6c.txt
+start wide6 1798286657
+done generated=2 total_s=2.144 first_token_s=1.949 decode_tok_s=5.10537 peak_rss_mib=71.23
+exit rc=0 epoch=1798286660
+16eaea3798cfbc91ec43b7772ca91f0a29ddcc8bffcd49c87cf2394d4f160f1b  host-w1-wide6.txt
+end host-w1 1798286660

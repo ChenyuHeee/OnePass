@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen2.5 · Nexys A7 内存实验</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f8f6;--ink:#192b36;--sub:#50626e;--rule:#d3dcdd;--track:#e2e8e8;--active:#e3f2ef;--main:#006f65;--alt:#4c68aa;--mark:#738d96;--kv:#bc683b}
+@media(prefers-color-scheme:dark){:root{--paper:#121c21;--ink:#eef2f5;--sub:#aabcbe;--rule:#37474c;--track:#304147;--active:#173938;--main:#64d5bb;--alt:#98b9ff;--mark:#87a2ad;--kv:#f3ad78}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1096px;padding:32px clamp(16px,4.6vw,52px) 52px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.2vw,42px);font-weight:680;line-height:1.17;letter-spacing:-.04em;margin:19px 0 8px}
+h2{font-size:clamp(20px,3vw,26px);font-weight:620;line-height:1.36;letter-spacing:-.03em;margin-bottom:7px}
+h3{font-size:17px;font-weight:620}
+p,.note{color:var(--sub)}
+.tiny,.note{font-size:13px}
+.note{margin-top:10px}
+section{border-top:1px solid var(--rule);margin-top:32px;padding-top:23px}
+.shelf,.tools,.key,.foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.shelf,.eyebrow{color:var(--main);font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.05em}
+.eyebrow{margin-bottom:9px}
+.shelf{padding-bottom:10px;border-bottom:2px solid var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:6px 19px;font-size:14px;margin-top:13px}
+section{scroll-margin-top:18px}
+strong,output{font-weight:620}
+button,input{font:inherit;color:inherit;accent-color:var(--main)}
+button,.link,summary{cursor:pointer}
+a{color:var(--main);text-underline-offset:3px}
+.picker{display:grid;width:100%;text-align:left;background:none;grid-template-columns:1.4fr 1fr 1.12fr .91fr .98fr;align-items:center;gap:clamp(10px,2.6vw,35px);padding:13px 12px;border:0;border-bottom:1px solid var(--rule);font-size:16px;font-weight:550}
+.labels{margin-top:10px;font-weight:400;color:var(--sub);font-size:13px;padding-bottom:7px}
+.picker button{background:none}
+.picker:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+button.picker:hover,.picker[aria-pressed=true]{background:var(--active)}
+.picker[aria-pressed=true] .track i,.picker[aria-pressed=true] .identity b{background:var(--main)}
+.picker[aria-pressed=true] .identity b:after{content:" ✓"}
+.identity{display:flex;align-items:center;gap:11px;font-size:15px}
+.identity b{font:600 14px/1.4 ui-monospace,monospace;color:var(--paper);background:var(--ink);border-radius:4px;padding:4px 6px;white-space:nowrap}
+.track{display:block;background:var(--track);height:6px;position:relative;margin:6px 0 3px}
+.track i{display:block;height:100%;background:var(--mark)}
+.track em{position:absolute;width:2px;top:-2px;bottom:-2px;background:var(--ink);transform:translateX(-1px)}
+.mobile{display:none}
+#focus{margin-top:24px}
+#focus h3{margin-bottom:6px;color:var(--main)}
+#profile{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--rule);padding-top:10px;margin-top:17px}
+#profile strong{font-size:19px;display:block}
+.key{justify-content:flex-start;gap:8px 20px;font-size:13px;color:var(--sub);margin:20px 0 10px}
+.key span:before{display:inline-block;content:"";height:9px;width:12px;margin-right:6px;background:var(--color)}
+#layerChart{display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(2px,.56vw,8px)}
+.col{min-width:0;text-align:center;font-size:12px;color:var(--sub)}
+.bar{display:flex;align-items:flex-end;height:104px;background:var(--track);gap:1px}
+.bar i{width:50%;transition:height .15s}
+.perf{color:var(--main)}
+input[type=range]{display:block;width:100%;min-height:32px;margin:1px 0 0}
+.foot{font-size:12px;color:var(--sub)}
+.slider{margin:18px 0 0;font-size:16px}
+.slider output{color:var(--main);font-size:20px}
+.pool{display:grid;grid-template-columns:minmax(155px,1fr) 3.8fr;gap:12px;align-items:center;margin:14px 0}
+.pool small,.property{color:var(--sub);font-size:13px;display:block}
+.strip{display:flex;width:100%;height:22px;background:var(--track);justify-content:space-between}
+.numbers{display:flex;justify-content:space-between;gap:6px;margin:3px 0;font-size:13px;font-variant-numeric:tabular-nums}
+#savings{padding:10px 0 0;border-top:1px solid var(--rule);margin-top:17px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--rule);padding:8px 5px;text-align:right}
+th{font-size:13px;color:var(--sub);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+details{margin-top:12px}
+summary{color:var(--main);font-size:14px;font-weight:540;min-height:34px}
+#more>div,#long-prompt{margin-top:23px}
+#more h3{margin-bottom:4px}
+#latency,#flexTable{margin-top:14px}
+#lead{font-size:15px;margin-top:12px;color:var(--ink)}
+#sequence p,#external p{max-width:82ch}
+.trials{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px;padding:4px 0}
+.trials span{min-width:86px}
+.trials a{display:inline-block;min-width:34px;text-align:center}
+footer{border-top:2px solid var(--ink);margin-top:33px;padding-top:11px}
+@media(max-width:720px){
+ main{padding-top:18px} .shelf{font-size:11px}
+ .picker{grid-template-columns:1.32fr repeat(4,1fr);gap:10px;padding:13px 5px;font-size:14px}
+ .labels{font-size:12px}.identity{font-size:13px;gap:5px;flex-wrap:wrap}.identity b{font-size:12px}
+ #profile{grid-template-columns:repeat(2,1fr)}.pool{grid-template-columns:1fr;gap:4px}
+ .col:nth-child(even):not(:last-child) span{visibility:hidden}
+ td,th{font-size:12px;padding:7px 3px}
+}
+@media(max-width:540px){
+ .picker{grid-template-columns:repeat(4,1fr);padding:10px 6px;gap:6px 10px}
+ .identity{grid-column:1/-1;gap:8px;font-size:14px}.mobile{display:block;font-size:11px;color:var(--sub);font-weight:400}
+ .track{height:4px;margin-top:3px}.labels{display:none}#matrix{margin-top:14px;border-top:1px solid var(--rule)}
+ .key{font-size:12px;gap:5px 12px}.bar{height:84px}.col{font-size:10px}
+ .col span{visibility:hidden}.col:nth-child(4n) span,.col:first-child span{visibility:visible!important}
+ .numbers{font-size:12px}.note{font-size:12px}td:first-child,th:first-child{width:24%}
+ #more td,#more th,#trials td,#trials th{padding-inline:2px}
+ .trials{gap:3px 6px}
+}
+@media(pointer:coarse){summary,input[type=range],nav a,.trials a{min-height:44px}.trials a{min-width:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="shelf"><span>NEXYS A7 / RV32IMA</span><span>QWEN2.5 · 0.5B · Q4</span></div>
+<h1>128 MiB 上的推理内存管理</h1>
+<p>单核 VexRiscv · 75 MHz · 512 KiB 分片 · 24 层 · 每个 KV 位置 24 KiB</p>
+@@CHECKPOINT@@
+<nav aria-label="实验分组"><a href="#strategies">七种策略</a><a href="#sequence" id="toSequence" hidden>连续解码</a><a href="#allocation">KV 容量</a><a href="#extras" id="toExtras" hidden>补充对照</a><a href="#external" id="toExternal" hidden>FlexInfer</a></nav>
+</header>
+<section id="strategies" aria-labelledby="mainTitle">
+<div class="eyebrow">01 &nbsp; 开发板实测</div>
+<h2 id="mainTitle">相同输入下的七种策略</h2>
+<p id="design"></p>
+<div class="picker labels"><span>选择策略查看分层数据</span><span>首 token · 秒</span><span>解码 · 秒/token</span><span>峰值 RSS · MiB</span><span>读卡 · MiB</span></div>
+<div id="matrix"></div>
+<p class="note">每列从零起，色条为中位数，细线为各次实测。解码取每次启动后两步的平均值，读卡量包含初始化。</p>
+<div id="focus" aria-live="polite"></div>
+<div class="key"><span style="--color:var(--main)">非常驻权重 · 每层 0–8 MiB</span><span id="durationKey" style="--color:var(--alt)"></span></div>
+<div id="layerChart" role="img" aria-label="第 1 至 24 层的非常驻字节与解码用时"></div>
+<p class="note">横轴为层号。第一层含当步准备工作，词表投影另计。B0 的非常驻字节来自文件映射，实际读卡量由 MMC 计数器测得。</p>
+<details><summary>查看每层数值</summary><div id="layerValues"></div></details>
+<details><summary>每次实测和原始记录</summary><div id="trials"></div></details>
+</section>
+<section id="sequence" aria-labelledby="seqTitle" hidden>
+<div class="eyebrow">02 &nbsp; 开发板实测 · 4 轮</div>
+<h2 id="seqTitle">生成到第几个 token 能追回启动成本</h2>
+<p>输入 Once upon，每次连续生成 16 个 token。B3 预装前缀，B4 和 B6 在首次前向填充，B2 不常驻权重。</p>
+<div class="slider"><label for="generated">累计到第 <output id="count" for="generated"></output> 个输出</label></div>
+<input type="range" id="generated" min="1" max="16" step="1" value="3">
+<div class="foot"><span>1 · 首个输出</span><span>16 · 完整序列</span></div>
+<div id="latency"></div>
+<p id="lead" aria-live="polite"></p>
+<p class="note">每条记录的累计时间为首 token 耗时加上后续解码阶段耗时。相对 B2 的差值先按轮相减再取中位数，负数表示更快。各长度来自同一批运行，解码步之间的日志时间另计。</p>
+<details><summary>完整请求、峰值内存和全部 16 份日志</summary><div id="longTimes"></div><div id="longFiles"></div></details>
+<p class="note"><a href="sustained/runs.csv">完整请求</a> · <a href="sustained/phases.csv">逐步记录</a> · <a href="analysis/generation-pairs.csv">各长度同轮对照</a></p>
+</section>
+<section id="allocation" aria-labelledby="poolTitle">
+<div class="eyebrow">03 &nbsp; Mac 主机 · 完整模型</div>
+<h2 id="poolTitle">同一块 64 MiB 内存怎样分给权重和 KV</h2>
+<p>实际写入 1,023 个输入位置和 1 个解码位置。每 4 个位置分配一页，B6 从高地址逐片让出权重空间。</p>
+<div class="slider"><label for="position">已写入 <output id="number" for="position"></output> / 1,024 个位置</label></div>
+<input type="range" id="position" min="0" max="128" step="1" value="63">
+<div class="foot"><span>首批 8 个位置</span><span>最后 1 次解码</span></div>
+<div class="key"><span style="--color:var(--main)">常驻权重</span><span style="--color:var(--track)">未用容量</span><span style="--color:var(--kv)">KV 预留</span></div>
+<div id="poolRows"></div>
+<div id="savings" aria-live="polite"></div>
+<p class="note">累计量是矩阵逻辑读取加上初始预装。静态 KV 和限制权重上限的分页 KV 使用相同的权重集合。主机结果用于核验容量与读取量。</p>
+</section>
+<section id="extras" aria-labelledby="extraTitle" hidden>
+<div class="eyebrow">04 &nbsp; 开发板实测</div>
+<h2 id="extraTitle">预装、批大小与相同内存预算</h2>
+<div id="more"></div>
+@@LONG_PROMPT@@
+</section>
+<section id="external" aria-labelledby="flexTitle" hidden>
+<div class="eyebrow">05 &nbsp; 独立复现 · ARM64 Linux 容器</div>
+<h2 id="flexTitle">FlexInfer 在不同内存上限下的解码速度</h2>
+<p>每格为 6 次独立启动的中位数，每次生成 16 个 token。以毫秒/token 计，数字越小越快。加粗为同一行中最快的路径。</p>
+<div id="flexTable"></div>
+<p class="note">SmolLM2 两个模型使用原版。Qwen2.5 采用修改了图节点门槛的兼容版，单独列出。各行使用 Linux cgroup 上限并禁用交换。A7 板测按秒计时，平台、量化格式和存储均不同，两组时间不能直接相除。</p>
+<p class="note"><a href="flexinfer/README.md">复现及失败边界</a> · <a href="flexinfer/runs.csv">90 次计时</a> · <a href="flexinfer/traces.csv">读取路径</a> · <a href="paired/README.md">同机 Qwen 对照</a></p>
+</section>
+<footer class="foot"><span>Qwen A7 · 离线实验记录</span><span><a href="runs.csv">逐次结果</a> · <a href="phases.csv">阶段计数</a> · <a href="layers.csv">分层耗时</a> · <a href="context/growth.csv">KV 轨迹</a></span></footer>
+</main>
+<script>
+(()=>{
+"use strict";
+const {runs,kv,steps,flex}=@@DATA@@;
+const byId=id=>document.getElementById(id);
+const fixed=(x,d=2)=>Number(x).toFixed(d);
+const main=["B0","B1","B2","B3","B4","B5","B6"];
+const titles=["文件映射","同步单缓冲","异步双缓冲","常驻前缀","按层均分","连续重排","权重共享池"];
+const props=["first_s","decode_s","peak_rss_mib","mmc_mib"];
+const compact=["首出 s","解码 s/t","RSS MiB","读卡 MiB"];
+const maximum=props.map(prop=>1.035*Math.max(...main.flatMap(k=>runs[k].values[prop])));
+const maxLayer=Math.ceil(Math.max(...main.flatMap(k=>runs[k].layer.map(l=>l[1]))));
+const table=(head,rows)=>"<table><thead><tr>"+head.map(h=>"<th>"+h+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+byId("design").textContent=`输入 Once upon，生成 3 个 token。每种策略独立启动 ${runs.B0.files.length} 次，启用逐行校验。`;
+byId("durationKey").textContent=`解码中位耗时 · 每层 0–${maxLayer} 秒`;
+function track(group,k,j){
+ const score=f=>100*f/maximum[j];
+ return `<span><span class="mobile">${compact[j]}</span>${fixed(group.m[k])}<span class="track" aria-hidden="true"><i style="width:${score(group.m[k])}%"></i>${group.values[k].map(v=>`<em style="left:${score(v)}%"></em>`).join("")}</span></span>`;
+}
+function choose(key){
+ const item=runs[key], m=item.m, idx=main.indexOf(key);
+ main.forEach(k=>byId(k).setAttribute("aria-pressed",String(key===k)));
+ const cells=[["逻辑非常驻矩阵",fixed(item.matrix)+" MiB"],["连续文件区间",item.segments+" 段"],["解码等待",fixed(m.avg_wait_s)+" s"],["词表投影",fixed(m.avg_vocab_s)+" s"]];
+ byId("focus").innerHTML=`<h3>${key} · ${titles[idx]}</h3><p>每次解码有 ${fixed(item.vocab)} MiB 词表权重。其余非常驻数据分布在以下 24 层。</p><div id="profile">${cells.map(p=>`<div><span class="property">${p[0]}</span><strong>${p[1]}</strong></div>`).join("")}</div>`;
+ byId("layerChart").innerHTML=item.layer.map(([bytes,seconds],i)=>`<div class="col" title="第 ${i+1} 层 · ${fixed(bytes)} MiB · ${fixed(seconds)} 秒"><div class="bar"><i style="height:${bytes/8*100}%;background:var(--main)"></i><i style="height:${seconds/maxLayer*100}%;background:var(--alt)"></i></div><span>${i+1}</span></div>`).join("");
+ byId("layerValues").innerHTML=table(["层号","非常驻 MiB","解码中位数 s"],item.layer.map(([v,t],i)=>[i+1,fixed(v,3),fixed(t,4)]));
+ byId("trials").innerHTML=table(["记录","首出 s","解码 s/t","RSS MiB","读卡 MiB","重读次数"],item.files.map((name,i)=>[`<a href="board/${name}">${key} · ${i+1}</a>`,...props.map(k=>fixed(item.values[k][i])),item.values.retries[i]]));
+}
+for(const [i,k] of main.entries()){
+ const btn=document.createElement("button");
+ btn.className="picker";btn.id=k;btn.type="button";
+ btn.setAttribute("aria-label",`${k} ${titles[i]}，首 token ${fixed(runs[k].m.first_s)} 秒，解码 ${fixed(runs[k].m.decode_s)} 秒，峰值 RSS ${fixed(runs[k].m.peak_rss_mib)} MiB，读卡 ${fixed(runs[k].m.mmc_mib)} MiB`);
+ btn.innerHTML=`<span class="identity"><b>${k}</b>${titles[i]}</span>`+props.map((prop,j)=>track(runs[k],prop,j)).join("");
+ btn.addEventListener("click",()=>choose(k));byId("matrix").append(btn);
+}
+choose("B3");
+const seqKeys=["seq2","seq3","seq4first","seq6first"];
+const seqNames=["B2 双缓冲","B3 前缀","B4 分层","B6 共享"];
+const rawLinks=(key,name)=>'<div class="trials"><span>'+name+'</span>'+runs[key].files.map((file,i)=>'<a href="board/'+file+'">第 '+(i+1)+' 轮</a>').join("")+'</div>';
+function showSequence(){
+ const input=byId("generated"), n=input.valueAsNumber, rows=steps[n-1];
+ byId("count").value=String(n);
+ input.setAttribute("aria-valuetext","第 "+n+" 个输出");
+ byId("latency").innerHTML=table(["策略","累计秒","相对 B2 秒","更快轮数"],rows.map(([s,delta,wins],i)=>[
+   seqNames[i],fixed(s),i===0?"基准":(delta>0?"+":"")+fixed(delta),i===0?"—":wins+" / 4"
+ ]));
+ const faster=rows.slice(1).filter(row=>row[2]===4).length;
+ const lower=rows.slice(1).filter(row=>row[2]===0).length;
+ const conclusion=faster===3?"三种常驻策略在四轮都比 B2 快。":lower===3?"B2 在四轮中都最早给出结果。":"不同轮次的快慢顺序仍有变化。";
+ byId("lead").textContent="生成到第 "+n+" 个输出时，"+conclusion;
+}
+if(steps.length){
+ byId("sequence").hidden=byId("toSequence").hidden=false;
+ byId("generated").addEventListener("input",showSequence);
+ showSequence();
+ byId("longTimes").innerHTML=table(["策略","整次 s","解码 s/t","RSS MiB","读卡 MiB"],seqKeys.map((k,i)=>[seqNames[i],...["total_s","decode_s","peak_rss_mib","mmc_mib"].map(p=>fixed(runs[k].m[p]))]));
+ byId("longFiles").innerHTML=seqKeys.map((k,i)=>rawLinks(k,seqNames[i])).join("");
+}
+function showPool(){
+ const input=byId("position"), [used,...state]=kv[input.valueAsNumber];
+ const labels=["B4 · 静态预留","B6 · 权重限 40 MiB","B6 · 弹性共享"];
+ byId("number").value=String(used);input.setAttribute("aria-valuetext",used+" 个位置");
+ byId("poolRows").innerHTML=state.map(([w,k,n],i)=>`<div class="pool"><div>${labels[i]}<small>驱逐 ${n} 片</small></div><div><div class="strip"><i style="width:${w/64*100}%;background:var(--main)"></i><i style="width:${k/64*100}%;background:var(--kv)"></i></div><div class="numbers"><span>权重 ${fixed(w)} MiB</span><span>KV ${fixed(k)} MiB</span></div></div></div>`).join("");
+ const diff=(state[0][3]-state[2][3])/1048576;
+ byId("savings").innerHTML=`写入 ${used} 个位置后，<strong class="perf">${diff===0?"两种方案的累计读取量相同":"弹性共享比静态方案累计"+(diff>0?"少读 ":"多读 ")+fixed(Math.abs(diff))+" MiB"}</strong>。`;
+}
+byId("position").addEventListener("input",showPool);showPool();
+const groups=[
+ ["常驻区的首次填充","2 个输入，3 个输出，B3 采用三种填充方式。",[["B3","预装"],["chunk","分块释放页"],["first","首次前向填充"]]],
+ ["预填充批大小","8 个输入，2 个输出，同一 B3 常驻集合。",[["long4","每批 4 个"],["long8","每批 8 个"]]],
+ ["B6 驱逐与填充","8 个输入，2 个输出，内存池 65,400 KiB。",[["long6","预装"],["long6first","首次前向填充"]]],
+ ["同预算共享池","上下文上限 1,024，实际写入 17 个位置，权重加 KV 共 64 MiB。",[["wide4","B4 静态"],["wide6c","B6 限 40 MiB"],["wide6","B6 弹性"]]],
+ ["延长至 64 个输入","8 批预填充，2 个输出。相同的 64 MiB 总预算，实际写入 65 个 KV 位置。",[["deep4","B4 静态"],["deep6","B6 弹性"]]]
+];
+for(const [title,note,rows] of groups){
+ if(!rows.every(([k])=>runs[k]))continue;
+ byId("extras").hidden=byId("toExtras").hidden=false;
+ const div=document.createElement("div");
+ div.innerHTML=`<h3>${title}</h3><p class="note">${note}</p>`+table(["策略","首出 s","解码 s/t","RSS MiB","读卡 MiB","驱逐片数"],rows.map(([k,name])=>[name,...props.map(p=>fixed(runs[k].m[p])),runs[k].m.evicted]))+
+   '<details><summary>本组原始记录</summary>'+rows.map(([k,name])=>rawLinks(k,name)).join("")+'</details>';
+ byId("more").append(div);
+}
+if(flex.length){
+ const names=["360M Q4_0","360M Q4_0","135M F16","135M F16","Qwen 兼容版"];
+ byId("external").hidden=byId("toExternal").hidden=false;
+ byId("flexTable").innerHTML=table(["模型","上限 MiB","mmap","同步","预取"],flex.map(([limit,...times],i)=>{
+   const best=Math.min(...times);
+   return [names[i],limit,...times.map(v=>v===best?'<strong class="perf">'+fixed(v)+'</strong>':fixed(v))];
+ }));
+}
+})();
+</script>
+</body>
+</html>

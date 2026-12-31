@@ -1,0 +1,4 @@
+case,policy,cache_cap_mib,init_cached_bytes,final_cached_bytes,evicted,matrix_read_bytes,preload_bytes,peak_rss_mib,first_s,total_s
+static,B4,40,41571648,41571648,0,20755198656,41571648,70.97,138.925,139.199
+paged,B6,40,41571648,41571648,0,20755198656,41571648,70.92,150.654,150.865
+elastic,B6,64,66731328,41678640,50,19140299280,66731328,71.27,132.897,133.109

@@ -1,0 +1,13 @@
+archive=a7bench.kaFeij.reverse.onepass
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  b6
+f93b896e6298e48f0bb131e6b431ed9b901eef39485a0785adea1a5e1ad52194  new
+5653099a613a551d7ddd9e70005265d3e92a985e0f2b0d3a3936e7ac44f28828  board.sh
+start b6 1798635142
+done generated=2 total_s=3748.911 first_token_s=3636.507 decode_tok_s=0.00890 peak_rss_mib=70.01
+exit rc=0 epoch=1798638892
+f0dbff6c132988f71ef6edce7b9c73990aa4e3be4881bce3d0a7fad82a1fca01  reverse-b6.txt
+start new 1798638892
+done generated=2 total_s=5836.344 first_token_s=5722.975 decode_tok_s=0.00882 peak_rss_mib=71.00
+exit rc=0 epoch=1798644730
+7fefc788ad73c2b2b5c02e95ee3675093d4a83f1dd59ba32d6ad5b156c51d75a  reverse-new.txt
+pair complete reverse ab

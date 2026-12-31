@@ -1,0 +1,76 @@
+begin sustain-d1 1798315551
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start seq3 1798315552
+done generated=16 total_s=1699.497 first_token_s=166.889 decode_tok_s=0.00979 peak_rss_mib=69.97
+exit rc=0 epoch=1798317252
+b48f0ac4daf4912f008962c0fa3320df94bd85118d82ef72a9573626d44fb63f  sustain-d1-seq3.txt
+start seq2 1798317253
+done generated=16 total_s=1839.587 first_token_s=154.069 decode_tok_s=0.00890 peak_rss_mib=6.11
+exit rc=0 epoch=1798319093
+284253a853f5d36abeddcb96e118127184332a384a2fdb62c29328c5f55af802  sustain-d1-seq2.txt
+start seq6first 1798319094
+done generated=16 total_s=1689.043 first_token_s=154.798 decode_tok_s=0.00978 peak_rss_mib=69.66
+exit rc=0 epoch=1798320784
+bd62aada1da2a22dd553071c54476d0689fe22f6207a17c588fda9dd8cf0a943  sustain-d1-seq6first.txt
+start seq4first 1798320785
+done generated=16 total_s=1692.472 first_token_s=154.638 decode_tok_s=0.00975 peak_rss_mib=69.83
+exit rc=0 epoch=1798322478
+f88c88014f3ce8c6f10ffad543c9d44e459e5ff2afc5c1c92793553abff1ed9a  sustain-d1-seq4first.txt
+end sustain-d1 1798322479
+begin sustain-d2 1798322479
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start seq2 1798322480
+done generated=16 total_s=1858.603 first_token_s=152.901 decode_tok_s=0.00879 peak_rss_mib=6.22
+exit rc=0 epoch=1798324339
+2d17514eae27719e388ff86488a79cabae3c6403900bbae654aa3a022ab3c534  sustain-d2-seq2.txt
+start seq4first 1798324340
+done generated=16 total_s=1693.725 first_token_s=156.175 decode_tok_s=0.00976 peak_rss_mib=69.80
+exit rc=0 epoch=1798326034
+cf2ad0793a0215e925ed83a851e7d87679edd0c8ddf6d29658360fc5f453e5f1  sustain-d2-seq4first.txt
+start seq3 1798326035
+done generated=16 total_s=1706.830 first_token_s=168.222 decode_tok_s=0.00975 peak_rss_mib=69.91
+exit rc=0 epoch=1798327743
+763d6f5dc39b27c0cebe77261e58a8f1138f19a3b345a93acf92fa4928692e86  sustain-d2-seq3.txt
+start seq6first 1798327744
+done generated=16 total_s=1687.446 first_token_s=154.894 decode_tok_s=0.00979 peak_rss_mib=69.66
+exit rc=0 epoch=1798329432
+98d0b1c64445af05eeda7777b92f4df7ce43145d70f5ede919c5f0cd8f4b199d  sustain-d2-seq6first.txt
+end sustain-d2 1798329433
+begin sustain-d3 1798329433
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start seq4first 1798329433
+done generated=16 total_s=1700.081 first_token_s=157.704 decode_tok_s=0.00973 peak_rss_mib=69.86
+exit rc=0 epoch=1798331135
+762e5b39f0ac806c7b02ddd5df3f08ceb151b4a22b7bee1f432be6d94ba2425a  sustain-d3-seq4first.txt
+start seq6first 1798331135
+done generated=16 total_s=1687.239 first_token_s=154.573 decode_tok_s=0.00979 peak_rss_mib=69.66
+exit rc=0 epoch=1798332824
+a2a7e80055056957b24ca336d02bcc30a221705541717bdc070112ac1a7c29f8  sustain-d3-seq6first.txt
+start seq2 1798332824
+done generated=16 total_s=1831.488 first_token_s=152.789 decode_tok_s=0.00894 peak_rss_mib=6.10
+exit rc=0 epoch=1798334656
+c419e122c7ca1d176ee70128149aa057138ec13f0df41fc13069e73a7fefe61c  sustain-d3-seq2.txt
+start seq3 1798334657
+done generated=16 total_s=1697.349 first_token_s=166.451 decode_tok_s=0.00980 peak_rss_mib=69.94
+exit rc=0 epoch=1798336355
+c328da49298a9532a93ddd331a0836428adc597a3d2a6137d25ce6e8556339b9  sustain-d3-seq3.txt
+end sustain-d3 1798336356
+begin sustain-d4 1798336356
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  runner
+start seq6first 1798336357
+done generated=16 total_s=1716.505 first_token_s=158.448 decode_tok_s=0.00963 peak_rss_mib=69.66
+exit rc=0 epoch=1798338074
+46997d7666a3bd4e463a3668c1186779aaba8066dce245a1d4cff9faa1b60abd  sustain-d4-seq6first.txt
+start seq3 1798338075
+done generated=16 total_s=1716.582 first_token_s=169.284 decode_tok_s=0.00969 peak_rss_mib=69.97
+exit rc=0 epoch=1798339793
+9619a6dcc9c7d1b5eb8c6827fb89aebda7baa713ff2f5debbeab1cadace1aee2  sustain-d4-seq3.txt
+start seq4first 1798339793
+done generated=16 total_s=1710.475 first_token_s=158.296 decode_tok_s=0.00966 peak_rss_mib=69.68
+exit rc=0 epoch=1798341505
+9e0f12b645276666c4c961d292312daf0e755d964d594ee7863a874a95dc8386  sustain-d4-seq4first.txt
+start seq2 1798341505
+done generated=16 total_s=1837.849 first_token_s=153.852 decode_tok_s=0.00891 peak_rss_mib=6.22
+exit rc=0 epoch=1798343344
+db085e4a428435be880dc4aa2018620b532ed1e14bfd937fd7fca1c1a62076b1  sustain-d4-seq2.txt
+end sustain-d4 1798343345

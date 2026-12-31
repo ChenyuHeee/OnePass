@@ -1,0 +1,8 @@
+shape page_bytes=4096 groups=65536 loads_per_group=160
+pages pass=1 count=3 elapsed=0.006880 sums=51455,56039,56543,68267
+pages pass=1 count=4 elapsed=0.006572 sums=51455,56039,56543,68267
+pages pass=1 count=5 elapsed=0.006383 sums=51455,56039,56543,68267
+pages pass=2 count=5 elapsed=0.006438 sums=51455,56039,56543,68267
+pages pass=2 count=4 elapsed=0.006382 sums=51455,56039,56543,68267
+pages pass=2 count=3 elapsed=0.006363 sums=51455,56039,56543,68267
+same arithmetic, page offsets and output sums

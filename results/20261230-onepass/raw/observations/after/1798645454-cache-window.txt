@@ -1,0 +1,10 @@
+1798645454
+start window 1798645329
+snapshot phase=ready pos=0 MemFree=98928 MemAvailable=103844 Cached=8092 SwapFree=65532 Dirty=0 AnonPages=4396 VmHWM=3972 VmRSS=39
+Name:	window
+State:	R (running)
+VmRSS:	    9604 kB
+VmSwap:	       0 kB
+   38584       70  3813885   970980       93     1484     1609     8455        0   497910   979436        0        0        0        0        0        0
+MemAvailable:      97620 kB
+SwapFree:          65532 kB

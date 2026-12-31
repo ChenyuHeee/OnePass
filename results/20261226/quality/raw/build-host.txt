@@ -1,0 +1,24 @@
+captured=2026-12-26T13:27:44Z
+Darwin 27.2.0 arm64
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Apple clang version 17.0.0 (clang-1700.4.4.1)
+Target: arm64-apple-darwin27.2.0
+Python 3.13.7
+serial_python=3.13.7
+pyserial=3.5
+client=29.2.1 engine=29.2.1
+image=sha256:390ace694ec68c4af9b3b81d1e36a640db08234b72dcf773b8225c497060ecb7 os=linux arch=arm64
+runner_source_commit=ddda36b87a6650e7c4107e2655332968f33bf687
+3741d0817e5e4f54f8ea0e6cd3887e79ce4107a33c0dbe85dd310f76818117a2  Makefile
+ef9d1c624b91364382ac7a0c4b656e7de6fda8337b5e05d5c5d71b6afa134f96  run.c
+f996bb71d6590e18c5823430ffe0095aa301c25ed61e64f15cef3d325d5515c9  stream.c
+0d41bca947fe43656aac46ad33acc60aea18c647cb91d2735af0ed0f528741aa  layout.c
+bca5bb86cd7b64220502abb9fd14c28974ff5cf20aab37b586217b6b1a46959e  stream.h
+80f4d55e51155b6ea7723783739d6be2682653473c75764e2415c04c53bfad89  profile.h
+7bdf7bc85002dcffc30d120a8617c295b35c19045b178527e323b4cc37e6f95a  compact.c
+e729fdf43059df9fdf093ea95088b1f6038c464b9ebff97bfed8274c83fc1f94  compact.h
+76556cb236c2bc864192f604d6f1f0532e77aefa5c2d30f89e3543ac7204f38c  model.h
+6b455f36cdd5fd6d22f6625310317261f679fef9ddedabb41251dd7ffb25f977  kernel.h
+d1aa7f28cf4cac20d61b25383a08804d0b2b4df918725e249ce67448e9218656  weights-check.h

@@ -1,0 +1,12 @@
+DDR CPU memcpy 32 MiB, 0.791 s, 40.47 MiB/s, compare=equal
+SD cold pread 32 MiB, 8.009 s, 4.00 MiB/s
+width=896 verified rows before compute=256 0.29915 s
+width=896 verified rows before compute=1 0.29339 s
+width=896 verified rows before compute=2 0.28982 s
+width=896 verified rows before compute=4 0.29275 s
+width=896 verified rows before compute=8 0.29892 s
+width=4864 verified rows before compute=256 1.79502 s
+width=4864 verified rows before compute=1 1.79364 s
+width=4864 verified rows before compute=2 1.81229 s
+width=4864 verified rows before compute=4 1.80900 s
+width=4864 verified rows before compute=8 1.79910 s

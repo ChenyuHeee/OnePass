@@ -1,0 +1,9 @@
+1798638979
+start new 1798638892
+exit rc=0 epoch=1798638892
+decode pos=64 input=1 elapsed=112.324 input_tok_s=0.00890 read_mib=202.87 read_s=70.963 wait_s=1.508 matvec_s=66.544 retries=2 fallback_rows=0 reread_mib=0.00
+TOKEN 1634 top 1634:16.3090 3197:15.5448 4636:15.5375 2932:15.3048 4354:14.9145
+done generated=2 total_s=3748.911 first_token_s=3636.507 decode_tok_s=0.00890 peak_rss_mib=70.01
+exit rc=0 epoch=1798638892
+MemAvailable:      98524 kB
+SwapFree:          65532 kB

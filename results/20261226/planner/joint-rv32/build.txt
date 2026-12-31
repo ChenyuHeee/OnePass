@@ -1,0 +1,29 @@
+riscv32-buildroot-linux-musl-gcc.br_real (Buildroot 2025.02.9) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+7bdf7bc85002dcffc30d120a8617c295b35c19045b178527e323b4cc37e6f95a  compact.c
+4c4c568e01b2b4400ff55ccece43600b6fa5a7278b47f14d41f30df5b202f452  layout.c
+b0753f59c8b4a5ae68c4a79486011b16c13925bf6f4e87eeb6ad69671d735b35  run.c
+cb8c302460d1d752cc3075e52304fbe92177339db9a45bd1e9084419384fe0f2  stream.c
+e729fdf43059df9fdf093ea95088b1f6038c464b9ebff97bfed8274c83fc1f94  compact.h
+6d3255c805387341ddde463048cb70e2455c1af958792608d34c664dab71cae4  joint.h
+6b455f36cdd5fd6d22f6625310317261f679fef9ddedabb41251dd7ffb25f977  kernel.h
+76556cb236c2bc864192f604d6f1f0532e77aefa5c2d30f89e3543ac7204f38c  model.h
+80f4d55e51155b6ea7723783739d6be2682653473c75764e2415c04c53bfad89  profile.h
+d64656313e88036ec22b9daf30d5204fda937dfff010fd3950ba991c0ae7309a  resize.h
+0b15810fb201e0cc153e173e0289eddd1297b7f66d79233d667ee17cd4ac7115  scratch.h
+027dd9a2e3a221aa93d77d05a0f2ca1b41b31503074e6701f71ceb934a2fe7ee  stream.h
+e5bd6cf9327a077893172de6f8072cc3967bc1e5d5c5315c1e1e652f61f50ffe  token-kv.h
+d1aa7f28cf4cac20d61b25383a08804d0b2b4df918725e249ce67448e9218656  weights-check.h
+31565199074809eb696f6ad5e4be1a26a68a288529473407357f5ebe202bb50b  /in/cross.sh
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  /in/model.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  /in/model.a7q4c.sums
+35a215ebfa5be30d5049f8872dbe9f63c5902fd3d9477aae10dd1984ac461a78  /in/policies.c
+5baa7ff16e4cef4ca0c57c5aaa25f570e2590cc16e06958f9027e76663fc5cf6  /in/prompt.txt
++ /build/output/host/bin/riscv32-buildroot-linux-musl-gcc -O3 -ffp-contract=off -Wall -Wextra -Werror -static -s -pthread stream.c layout.c compact.c run.c -lm -o /out/bin/a7-qwen-joint
++ cc -O3 -std=c11 -Wall -Wextra -Werror -I/src /in/policies.c -o /tmp/choices
++ set +x
+854d6cdb3d90196f2805d0170ea2d225f1b3a719ed900e1012bd1684c12e79ff  /out/bin/a7-qwen-joint
+527b2cb153f2c6d3b3fae947717fe9ad9ec2a8b2b8f0a7585440a8939f9eb65f  -

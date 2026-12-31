@@ -1,0 +1,3 @@
+turn,usable_cpu_pair,predicted_cpu_saving_s,observed_cpu_saving_s,cpu_observed_minus_predicted_s,observed_elapsed_saving_s,observed_wait_saving_s,extra_elapsed_saving_vs_cpu_s
+1,1,33.480144,34.128989,0.648845,44.719,2.730,10.590011
+2,1,33.976682,34.586197,0.609515,41.706,3.160,7.119803

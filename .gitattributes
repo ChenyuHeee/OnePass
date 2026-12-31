@@ -1,0 +1,10 @@
+# Upstream progress streams contain carriage returns and trailing spaces.
+# Preserve the captured bytes including profiles read back over UART.
+results/**/raw/** -text -whitespace
+results/**/board/** -text
+
+# Valgrind emits a space after the PID on otherwise empty lines.
+results/onepass/linux/memory.txt -text -whitespace
+
+# Context lines in the historical patch include significant blanks.
+bench/memory/legacy-191fd0a.patch -text -whitespace

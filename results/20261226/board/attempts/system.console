@@ -1,0 +1,13 @@
+session=system epoch=1798293770
+Linux 6.12.0 riscv32
+processor	: 0
+isa		: rv32ima_zicsr_zifencei
+mmu		: sv32
+MemTotal:         120328 kB
+SwapTotal:         65532 kB
+swappiness=60
+read_ahead_kib=128
+sector_bytes=512
+zram_bytes=67108864
+/mnt/sd exfat
+./system.sh: line 16: stat: not found

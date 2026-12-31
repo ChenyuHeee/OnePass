@@ -1,0 +1,14 @@
+Linux 6.12.0 riscv32
+isa		: rv32ima_zicsr_zifencei
+mmu		: sv32
+MemTotal:         120328 kB
+MemAvailable:     110632 kB
+SwapTotal:         65532 kB
+SwapFree:          65532 kB
+swappiness=60 read_ahead_kib=128 sector_bytes=512 zram_bytes=67108864
+/mnt/sd exfat
+309069824 qwen2.5.reference.a7q4
+278344704 qwen2.5.reference.a7q4c
+3649504 qwen2.5.reference.a7q4c.sums
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  qwen2.5.reference.a7q4c.sums
+101.34 77.91

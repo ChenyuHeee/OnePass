@@ -1,0 +1,75 @@
+mkdir -p "/tmp/asan"
+cc -O1 -g -ffp-contract=off -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer  -pthread -o "/tmp/asan/check-kernel" check-kernel.c stream.c compact.c -lm
+cc -O1 -g -ffp-contract=off -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer  -pthread -o "/tmp/asan/check-stream" check-stream.c stream.c layout.c compact.c
+cc -O1 -g -ffp-contract=off -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer  -pthread -o "/tmp/asan/a7-qwen" run.c stream.c layout.c compact.c -lm
+"/tmp/asan/check-kernel"
+checked 38912 exact int4/int8 dots, max normalized scale error 0.00000819
+float scales: 0.084281 s (checksum -1287.32520)
+fixed scales: 0.088729 s (checksum -1287.32043)
+cd "/tmp/asan" && ./check-stream
+layout_created bytes=979036 verified_tiles=125
+layout_created bytes=979016 verified_tiles=75
+layout_created bytes=979016 verified_tiles=50
+fault injection: expected checksum failures follow
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=mmap slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=mmap slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=mmap slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=mmap slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=-1
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+layout_created bytes=979036 verified_tiles=125
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=972808 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=972808 row=908 from=read slot=0
+retrying weight tile at offset 4096
+retry_row canonical=4096 physical=4096 row=0 from=cache slot=-1
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+retrying weight tile at offset 1019824
+retry_row canonical=1019824 physical=1019824 row=908 from=read slot=0
+B0-B6 streaming, packing, partial passes, KV eviction and recovery passed
+24680a6afdd6ff7c5e7bbe4329a7b4c0c19859ad8d845a2ed8e343bd32ce3b51  a7-qwen
+b9309c09354e5dae4c83c65c02deda5e639bc29d818865e183682491e3344d2d  reference.a7q4c
+9934fcf7bb69b2ccb9a3667f4d0b6e3ea3d21132e372f735df6d800a25c07a95  reference.a7q4c.sums
+63507a8d08b0963a156fee8fb5c3729563ae01c1e0d5921ad0b2ceada7557984  fallback.a7q4
+B0 3/3 tokens, top five and full-logit checksums agree
+B1 3/3 tokens, top five and full-logit checksums agree
+B2 3/3 tokens, top five and full-logit checksums agree
+B3 3/3 tokens, top five and full-logit checksums agree
+B4 3/3 tokens, top five and full-logit checksums agree
+B5 3/3 tokens, top five and full-logit checksums agree
+B6 3/3 tokens, top five and full-logit checksums agree
+batch, growth, budgets, sidecar binding, recovery and truncation checks passed

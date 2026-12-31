@@ -1,0 +1,13 @@
+archive=a7bench.IpKoHC.pair.onepass
+5d368c36bc5ffae081c6fcc8ca835e5f828ac025b8484df8a0d67a4d7432ae4a  b6
+f93b896e6298e48f0bb131e6b431ed9b901eef39485a0785adea1a5e1ad52194  new
+5653099a613a551d7ddd9e70005265d3e92a985e0f2b0d3a3936e7ac44f28828  board.sh
+start new 1798595886
+done generated=2 total_s=5864.908 first_token_s=5750.234 decode_tok_s=0.00872 peak_rss_mib=71.00
+exit rc=0 epoch=1798601752
+518700f795153f1299fbc7c1808f53e433a6b7a4ac0854f019f14c214f49c37e  pair-new.txt
+start b6 1798601752
+done generated=2 total_s=3728.137 first_token_s=3616.720 decode_tok_s=0.00898 peak_rss_mib=70.01
+exit rc=0 epoch=1798605482
+3e967fc6c77d3e382af8420c228edd0839b7879e0858fadd854c6cfe998f9b4f  pair-b6.txt
+pair complete pair ba
