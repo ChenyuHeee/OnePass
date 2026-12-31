@@ -1,0 +1,26 @@
+/* English line lengths and tabular labels. */
+h1 { text-wrap:balance }
+.lede,main>p { text-align:left; line-break:auto; text-wrap:pretty }
+.lede strong { letter-spacing:0; margin-right:.3em }
+main>h3 { line-height:1.35 }
+figcaption,.note { line-height:1.55 }
+.table-2 { white-space:normal }
+.table-2 td { vertical-align:top }
+.table-2 :is(th,td):last-child { width:24% }
+nav a { white-space:normal }
+@media screen {
+  html { line-height:1.68 }
+  .lede { line-height:1.65 }
+  main>p { max-width:80ch }
+  main>h2 { line-height:1.25 }
+}
+@media(max-width:680px) {
+  nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .table-2 { min-width:650px }
+}
+@media print {
+  .table-2 { font-size:8.5pt }
+  .table-2 :is(td,th) { padding:3pt }
+  th { white-space:normal; vertical-align:bottom; line-height:1.25 }
+  #table-1+p,#policies,#results,#flexinfer,#fig-integrated { break-before:auto }
+}

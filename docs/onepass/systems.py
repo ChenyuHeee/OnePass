@@ -120,7 +120,7 @@ def system():
     return d.svg()
 
 
-def hardware():
+def hardware(*, large=False):
     design=json.loads((CARD/"raw/design.txt").read_text())["design"]
     assert (design["bank_bits"],design["ddr_row_bytes"],design["ddr_banks"],
             design["cache_bytes"],design["dtlb"],design["period"])==([13,11],2048,8,8192,4,4)
@@ -134,8 +134,9 @@ def hardware():
     d.text(247,33,"Artix-7  ·  75 MHz",21,650,INK,"start")
     d.box(243,56,313,92,ICE)
     d.text(256,82,"VexRiscv  ·  RV32IMA",19,600,INK,"start")
-    d.block(255,96,115,39,"4-entry DTLB",PAPER,size=16.5)
-    d.block(382,96,162,39,"L1D  ·  8 KiB",PAPER,size=18)
+    boundary=397 if large else 370
+    d.block(255,96,boundary-255,39,"4-entry DTLB",PAPER,size=16.5)
+    d.block(boundary+12,96,532-boundary,39,"L1D  ·  8 KiB",PAPER,size=18)
     d.block(634,56,111,196,["LiteDRAM","memory","controller"],SAND,size=19,bold=True)
     d.arrow(557,107,633,107,INK,2.2,both=True)
     d.text(595,94,"64-bit",16,500)
@@ -367,7 +368,7 @@ def kv():
     return d.svg()
 
 
-def handoff():
+def handoff(*, large=False):
     from vector import rows
     data=next(r for r in rows("onepass/examples.csv") if (r["prompt"],r["outputs"])==("512","17"))
     work,head=512*34964/2**20,int(data["head_bytes"])/2**20
@@ -403,7 +404,7 @@ def handoff():
     d.text(addr((body+64)/2),172,f"{head:.2f} MiB",17.5,550,RUST)
     d.arrow(addr((body+64)/2),185,addr((body+64)/2),218,RUST)
     d.text(addr(68),262,"Slack",17,450,SECOND)
-    d.text(addr(68),182,"34.1 KiB",16.5,500,SECOND)
+    d.text(addr(68),177 if large else 182,"34.1 KiB",16.5,500,SECOND)
     d.text(addr(68),202,"scratch",16,400,SECOND)
     d.arrow(addr(67),208,addr(64)+1,228,SECOND,1.5)
     d.end()

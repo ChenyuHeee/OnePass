@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-labelledby="kv-title kv-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="kv-title">KV placement in the row-aligned attention variant</title>
+<desc id="kv-desc">Historical records grow downward in address. A pair fits in one aligned 2048-byte region. The two KV heads each serve seven query heads. The Linux page remains four KiB.</desc>
+<defs>
+<marker id="kv-tip-455467" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#455467"/></marker>
+<marker id="kv-tip-ac4519" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#ac4519"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="410" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="kv-history">
+<text x="13" y="27" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(a)  Committed history · layer 24</text>
+<text x="982" y="27" text-anchor="end" font-size="18.5" font-weight="400" fill="#455467">Increasing address</text>
+<path d="M650 20 L818 20" fill="none" stroke="#455467" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#kv-tip-455467)"/>
+<rect x="15" y="70" width="343" height="47" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="186.5" y="99.96" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">Resident weight rows</text>
+<rect x="358" y="70" width="96" height="47" fill="#f1f3f5" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="406" y="99.96" text-anchor="middle" font-size="20" font-weight="400" fill="#16212d">···</text>
+<rect x="454" y="70" width="132" height="47" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="520" y="99.62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">KV [3]</text>
+<rect x="586" y="70" width="132" height="47" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="652" y="99.62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">KV [2]</text>
+<rect x="718" y="70" width="132" height="47" fill="#a6d9bf" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="784" y="99.62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">KV [1]</text>
+<rect x="850" y="70" width="132" height="47" fill="#a6d9bf" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="916" y="99.62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">KV [0]</text>
+<path d="M455 62 v-6 H713.0 l5 -5 5 5 H981 v6" fill="none" stroke="#096d58" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="718" y="45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#096d58">One 4 KiB page</text>
+<text x="518" y="144" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">2 KiB</text>
+<text x="849" y="146" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">2 KiB</text>
+<path d="M365 138 L180 138" fill="none" stroke="#ac4519" stroke-width="2" stroke-linejoin="round" marker-end="url(#kv-tip-ac4519)"/>
+<text x="377" y="144" text-anchor="start" font-size="18.5" font-weight="400" fill="#ac4519">append</text>
+<path d="M718 118 L483 184" fill="none" stroke="#096d58" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M982 118 V184" fill="none" stroke="#096d58" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="6 4"/>
+</g>
+<g id="kv-record">
+<text x="13" y="208" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(b)  Two records per DDR2 row</text>
+<rect x="484" y="185" width="249" height="35" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="608.5" y="208.45" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Token 1 · 1 KiB</text>
+<rect x="484" y="220" width="62.25" height="36" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="515.125" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">K0</text>
+<rect x="546.25" y="220" width="62.25" height="36" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="577.375" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">K1</text>
+<rect x="608.5" y="220" width="62.25" height="36" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="639.625" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">V0</text>
+<rect x="670.75" y="220" width="62.25" height="36" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="701.875" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">V1</text>
+<rect x="733" y="185" width="249" height="35" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="857.5" y="208.45" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Token 0 · 1 KiB</text>
+<rect x="733" y="220" width="62.25" height="36" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="764.125" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">K0</text>
+<rect x="795.25" y="220" width="62.25" height="36" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="826.375" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">K1</text>
+<rect x="857.5" y="220" width="62.25" height="36" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="888.625" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">V0</text>
+<rect x="919.75" y="220" width="62.25" height="36" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="950.875" y="244.12" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">V1</text>
+<text x="14" y="248" text-anchor="start" font-size="19" font-weight="400" fill="#455467">FP32 · 64 values per head · 256 B</text>
+<text x="608.5" y="285" text-anchor="middle" font-size="18.5" font-weight="400" fill="#235598">K0, V0</text>
+<rect x="484" y="299" width="249" height="40" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="608.5" y="325.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">KV head 0</text>
+<rect x="484" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="501.786" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">0</text>
+<rect x="519.571" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="537.357" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">1</text>
+<rect x="555.143" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="572.929" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">2</text>
+<rect x="590.714" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="608.5" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">3</text>
+<rect x="626.286" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="644.071" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">4</text>
+<rect x="661.857" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="679.643" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">5</text>
+<rect x="697.429" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="715.214" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">6</text>
+<text x="857.5" y="285" text-anchor="middle" font-size="18.5" font-weight="400" fill="#ac4519">K1, V1</text>
+<rect x="733" y="299" width="249" height="40" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="857.5" y="325.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">KV head 1</text>
+<rect x="733" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="750.786" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">7</text>
+<rect x="768.571" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="786.357" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">8</text>
+<rect x="804.143" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="821.929" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">9</text>
+<rect x="839.714" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="857.5" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">10</text>
+<rect x="875.286" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="893.071" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">11</text>
+<rect x="910.857" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="928.643" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">12</text>
+<rect x="946.429" y="339" width="35.571" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.1" rx="0"/>
+<text x="964.214" y="363.11" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">13</text>
+<text x="13" y="318" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(c)  Grouped-query attention</text>
+<text x="13" y="364" text-anchor="start" font-size="19" font-weight="400" fill="#455467">14 query heads · 7 per KV head</text>
+</g>
+</svg>

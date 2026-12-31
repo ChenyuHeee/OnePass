@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 346" role="img" aria-labelledby="media-title media-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="media-title">SD throughput and CPU cost</title>
+<desc id="media-desc">The raw SD ceiling and simulated data phases have different denominators from file reads. The second original read failed four row checks and is excluded.</desc>
+<defs>
+<pattern id="media-p-stripe-183341-ffffff-10" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#183341"/><path d="M0,10 L10,0 M-1,1 L1,-1 M9,11 L11,9" stroke="#ffffff" stroke-width="2"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="346" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="media-measured">
+<text x="11" y="25" text-anchor="start" font-size="21.5" font-weight="700" fill="#183341">(a)  Read bandwidth</text>
+<path d="M69 278 L478 278" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M63 278 L69 278" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="57" y="284.12" text-anchor="end" font-size="19" font-weight="400" fill="#183341">0</text>
+<path d="M69 234.2 L478 234.2" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M63 234.2 L69 234.2" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="57" y="240.32" text-anchor="end" font-size="19" font-weight="400" fill="#183341">2</text>
+<path d="M69 190.4 L478 190.4" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M63 190.4 L69 190.4" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="57" y="196.52" text-anchor="end" font-size="19" font-weight="400" fill="#183341">4</text>
+<path d="M69 146.6 L478 146.6" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M63 146.6 L69 146.6" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="57" y="152.72" text-anchor="end" font-size="19" font-weight="400" fill="#183341">6</text>
+<path d="M69 102.8 L478 102.8" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M63 102.8 L69 102.8" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="57" y="108.92" text-anchor="end" font-size="19" font-weight="400" fill="#183341">8</text>
+<path d="M69 59 L478 59" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M63 59 L69 59" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="57" y="65.12" text-anchor="end" font-size="19" font-weight="400" fill="#183341">10</text>
+<path d="M69 59 v219 h409" fill="none" stroke="#536d79" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="20" y="168.5" text-anchor="middle" font-size="20" font-weight="700" fill="#183341" transform="rotate(-90 20 168.5)">Payload (MiB/s)</text>
+<path d="M69 82.199 L478 82.199" fill="none" stroke="#bd4b16" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="477" y="72.199" text-anchor="end" font-size="19.5" font-weight="700" fill="#bd4b16">Raw link (8.94)</text>
+<path d="M69 87.048 L280 87.048" fill="none" stroke="#455467" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="81" y="122.048" text-anchor="start" font-size="18.5" font-weight="400" fill="#455467">RTL read (8.72)</text>
+</g>
+<g id="media-cost">
+<text x="523" y="25" text-anchor="start" font-size="21.5" font-weight="700" fill="#183341">(b)  CPU time in read calls</text>
+<path d="M592 278 L983 278" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M586 278 L592 278" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="580" y="284.12" text-anchor="end" font-size="19" font-weight="400" fill="#183341">0</text>
+<path d="M592 223.25 L983 223.25" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M586 223.25 L592 223.25" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="580" y="229.37" text-anchor="end" font-size="19" font-weight="400" fill="#183341">1</text>
+<path d="M592 168.5 L983 168.5" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M586 168.5 L592 168.5" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="580" y="174.62" text-anchor="end" font-size="19" font-weight="400" fill="#183341">2</text>
+<path d="M592 113.75 L983 113.75" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M586 113.75 L592 113.75" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="580" y="119.87" text-anchor="end" font-size="19" font-weight="400" fill="#183341">3</text>
+<path d="M592 59 L983 59" fill="none" stroke="#dbe5e6" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M586 59 L592 59" fill="none" stroke="#536d79" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="580" y="65.12" text-anchor="end" font-size="19" font-weight="400" fill="#183341">4</text>
+<path d="M592 59 v219 h391" fill="none" stroke="#536d79" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="546" y="168.5" text-anchor="middle" font-size="20" font-weight="700" fill="#183341" transform="rotate(-90 546 168.5)">CPU time (s)</text>
+<rect x="104" y="198.316" width="40" height="79.684" fill="#006e66" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="120" y="189.316" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">3.64</text>
+<text x="165" y="262" text-anchor="middle" font-size="26.5" font-weight="700" fill="#bd4b16">×</text>
+<path d="M144 278 L144 284" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="144" y="305.5" text-anchor="middle" font-size="19.5" font-weight="700" fill="#183341">Whole rows</text>
+<rect x="232" y="197.231" width="40" height="80.769" fill="#006e66" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="248" y="188.231" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">3.69</text>
+<rect x="272" y="196.538" width="40" height="81.462" fill="url(#media-p-stripe-183341-ffffff-10)" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="296" y="187.538" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">3.72</text>
+<path d="M272 278 L272 284" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="272" y="305.5" text-anchor="middle" font-size="19.5" font-weight="700" fill="#183341">Aligned</text>
+<rect x="360" y="168.084" width="40" height="109.916" fill="#006e66" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="376" y="159.084" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">5.02</text>
+<rect x="400" y="169.622" width="40" height="108.378" fill="url(#media-p-stripe-183341-ffffff-10)" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="424" y="160.622" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">4.95</text>
+<path d="M400 278 L400 284" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="400" y="305.5" text-anchor="middle" font-size="19.5" font-weight="700" fill="#183341">Direct</text>
+<rect x="626" y="98.408" width="40" height="179.592" fill="#006e66" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="642" y="89.408" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">3.28</text>
+<text x="687" y="262" text-anchor="middle" font-size="26.5" font-weight="700" fill="#bd4b16">×</text>
+<path d="M666 278 L666 284" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="666" y="305.5" text-anchor="middle" font-size="19.5" font-weight="700" fill="#183341">Whole rows</text>
+<rect x="754" y="105.225" width="40" height="172.775" fill="#006e66" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="770" y="96.225" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">3.16</text>
+<rect x="794" y="103.99" width="40" height="174.01" fill="url(#media-p-stripe-183341-ffffff-10)" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="818" y="94.99" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">3.18</text>
+<path d="M794 278 L794 284" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="794" y="305.5" text-anchor="middle" font-size="19.5" font-weight="700" fill="#183341">Aligned</text>
+<rect x="882" y="202.444" width="40" height="75.556" fill="#006e66" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="898" y="193.444" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">1.38</text>
+<rect x="922" y="202.651" width="40" height="75.349" fill="url(#media-p-stripe-183341-ffffff-10)" stroke="#ffffff" stroke-width="1.2" rx="0"/>
+<text x="946" y="193.651" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">1.38</text>
+<path d="M922 278 L922 284" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="922" y="305.5" text-anchor="middle" font-size="19.5" font-weight="700" fill="#183341">Direct</text>
+<rect x="137" y="323" width="24" height="14" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="170" y="337" text-anchor="start" font-size="19.5" font-weight="700" fill="#183341">Forward order</text>
+<rect x="366" y="323" width="24" height="14" fill="url(#media-p-stripe-183341-ffffff-10)" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="399" y="337" text-anchor="start" font-size="19.5" font-weight="700" fill="#183341">Reverse order</text>
+<text x="596" y="337" text-anchor="middle" font-size="23.5" font-weight="700" fill="#bd4b16">×</text>
+<text x="612" y="337" text-anchor="start" font-size="18.5" font-weight="400" fill="#183341">4 invalid rows, run excluded</text>
+</g>
+</svg>

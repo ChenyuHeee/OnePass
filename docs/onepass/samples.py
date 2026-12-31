@@ -6,6 +6,8 @@ from pathlib import Path
 import csv
 import re
 
+import english
+
 from vector import RES
 from evidence import traces, lanes, captured
 
@@ -318,9 +320,12 @@ def all_tables():
             9:decode(),"9a":locations(),11:historic(),14:final_table()}
 
 
-def sync(text):
+def sync(text, *, en=False):
     for number,table_text in all_tables().items():
-        pattern=r"^(?:\|[^\n]*\n)+(?=\n\*表 "+str(number)+"　)"
+        if en:
+            table_text=english.table(table_text)
+        marker=f"Table {number}. " if en else f"表 {number}　"
+        pattern=r"^(?:\|[^\n]*\n)+(?=\n\*"+re.escape(marker)+")"
         text,count=re.subn(pattern,table_text+"\n",text,flags=re.M)
         assert count==1, number
     return text
@@ -330,11 +335,12 @@ if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("--sync",action="store_true")
     args=parser.parse_args()
-    file=HERE/"article.md"
-    old=file.read_text()
-    result=sync(old)
-    if args.sync and result!=old:
-        file.write_text(result)
-    if file.read_text()!=result:
-        raise ValueError("refresh article tables with samples.py --sync")
-    print(f"Verified measurements in {len(NAMES)} experimental tables.")
+    for name in ("article.md","article.en.md"):
+        file=HERE/name
+        old=file.read_text()
+        result=sync(old,en=name=="article.en.md")
+        if args.sync and result!=old:
+            file.write_text(result)
+        if file.read_text()!=result:
+            raise ValueError("refresh article tables with samples.py --sync")
+        print(f"{name}: verified measurements in {len(NAMES)} experimental tables.")

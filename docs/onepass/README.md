@@ -1,5 +1,7 @@
 # 128 MiB RV32 平台上的 Qwen2.5 推理优化
 
+[English manuscript](article.en.md) · [Interactive edition](index.en.html) · [Two-column PDF and LaTeX instructions](acm/)
+
 [离线阅读](index.html) · [正文](article.md) · [板测与复核方法](../../bench/onboard/README.md) · [实验前的基线约定](../../bench/final/PROTOCOL.md)
 
 `index.html` 可离线打开。标题下方的目录关联 12 节正文。图中的 Zoom 放大到可滚动视图，Fit 还原，SVG 保存可编辑的矢量图，Data 保存这张图用到的计数、日志或配置。表 2 是实验索引，点图号或表号可跳到对应位置。未取得完整测量的单元格显示 `-`。各表的 Data 提供对应的汇总数据或核验记录。表 2a 下载跨平台逐步数值与数学函数回放差异，图 9 下载实板进程日志。SVG 的文字和图形按部件分组。外部链接只供查阅，打开页面无需联网。图中的英文和中文图注分别用于描述图形与说明实验条件。
@@ -21,7 +23,7 @@
 
 ## 重建
 
-从推理仓库根目录执行。需要 Python 3.10 或更新版本、Python-Markdown 3.6 和 Node.js。无需模型、容器或串口。
+从推理仓库根目录执行。需要 Python 3.10 或更新版本、Python-Markdown 3.6 和 Node.js。以下命令同时处理两个语言版本，无需模型、容器或串口。
 
 ~~~sh
 python3 -B docs/onepass/samples.py --sync
@@ -34,10 +36,18 @@ python3 -B docs/onepass/validate.py
 
 ## 印刷与界面检查
 
-本地额外安装 Playwright、Chrome 或 Chromium、Poppler 后，可从同一页生成 A4 报告以及宽 174 mm 的英文 SVG/PDF 图集。默认保存到 `out/output/pdf/`。正文与图注采用系统中文字体。图中文字最小约 7.9 pt，按论文通栏尺寸设计，单栏排版可拆开并列的子图。
+本地额外安装 Playwright、Chrome 或 Chromium 及 Poppler 后，以下命令生成中文 A4 报告和原版 SVG/PDF 图集。默认保存到 `out/output/pdf/`。中文正文与图注采用系统中文字体，原版图集宽 174 mm。
 
 ~~~sh
 python3 -B docs/onepass/publish.py --test --figures
 ~~~
+
+英文 PDF 使用 LaTeX 的 `acmart` 模板，按 `sigconf,nonacm` 双栏排版。安装完整版 TeX Live 和本地 Arial 或 Liberation Sans 后，单独生成英文 PDF、可直接编译的 LaTeX 源码包和新版矢量图集。15 张图均通栏排版，最小标注约 9.3 pt。英文输出使用独立文件名，保留已有中文文件。
+
+~~~sh
+python3 -B docs/onepass/publish.py --lang en --test
+~~~
+
+[英文构建说明](acm/README.md)列出了从源码包直接编译和从实验归档重建两种方法。两版网页的表内数值、百分比、目录链接和内嵌数据包由 [validate.py](validate.py) 一并核验。
 
 版式参考 [Systems Figures 架构练习](https://chenyuheee.github.io/systems-figures/#/lessons)和[性能图练习](https://chenyuheee.github.io/systems-figures/#/plots)。结构取自本工程，图形与图例均为本地绘制。

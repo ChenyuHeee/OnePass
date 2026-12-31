@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="hardware-title hardware-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="hardware-title">Nexys A7-100T compute and memory paths</title>
+<desc id="hardware-desc">The SD controller and CPU both access LiteDRAM. Physical address bits 13 through 11 select one of eight banks in the external DDR2 chip.</desc>
+<defs>
+<marker id="hardware-tip-16212d" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#16212d"/></marker>
+<marker id="hardware-tip-096d58" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#096d58"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="470" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="hardware-soc">
+<rect x="222" y="27" width="545" height="249" fill="#f1f3f5" stroke="#26374a" stroke-width="1.6" stroke-dasharray="7 4" rx="0"/>
+<rect x="239" y="13" width="181" height="26" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="247" y="33" text-anchor="start" font-size="22.5" font-weight="700" fill="#16212d">Artix-7  ·  75 MHz</text>
+<rect x="243" y="56" width="313" height="92" fill="#e2edff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="256" y="82" text-anchor="start" font-size="20" font-weight="700" fill="#16212d">VexRiscv  ·  RV32IMA</text>
+<rect x="255" y="96" width="142" height="39" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="326" y="121.11" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">4-entry DTLB</text>
+<rect x="409" y="96" width="135" height="39" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="476.5" y="121.62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">L1D  ·  8 KiB</text>
+<rect x="634" y="56" width="111" height="196" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="689.5" y="136.33" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">LiteDRAM</text>
+<text x="689.5" y="160.46" text-anchor="middle" font-size="20" font-weight="400" fill="#16212d">memory</text>
+<text x="689.5" y="184.59" text-anchor="middle" font-size="20" font-weight="400" fill="#16212d">controller</text>
+<path d="M557 107 L633 107" fill="none" stroke="#16212d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#hardware-tip-16212d)" marker-start="url(#hardware-tip-16212d)"/>
+<text x="595" y="94" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">64-bit</text>
+<rect x="243" y="173" width="313" height="79" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="255" y="202" text-anchor="start" font-size="20" font-weight="700" fill="#16212d">LiteSDCard</text>
+<text x="255" y="231" text-anchor="start" font-size="19.5" font-weight="700" fill="#16212d">4-bit PHY</text>
+<path d="M373 212 L435 212" fill="none" stroke="#096d58" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#hardware-tip-096d58)" marker-start="url(#hardware-tip-096d58)"/>
+<rect x="436" y="187" width="107" height="51" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="489.5" y="218.96" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">DMA</text>
+<path d="M557 212 L633 212" fill="none" stroke="#096d58" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#hardware-tip-096d58)" marker-start="url(#hardware-tip-096d58)"/>
+<text x="595" y="199" text-anchor="middle" font-size="18.5" font-weight="400" fill="#096d58">32-bit</text>
+<text x="595" y="237" text-anchor="middle" font-size="18.5" font-weight="400" fill="#096d58">WB</text>
+</g>
+<g id="hardware-card-pins">
+<path d="M13 135 H104 L126 157 V255 H13Z" fill="#f1f3f5" stroke="#16212d" stroke-width="1.9" stroke-linejoin="round"/>
+<rect x="22" y="142" width="8.875" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="32.25" y="142" width="8.875" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="42.5" y="142" width="8.875" height="20" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="52.75" y="142" width="8.875" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="63" y="142" width="8.875" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="73.25" y="142" width="8.875" height="20" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="83.5" y="142" width="8.875" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="93.75" y="142" width="8.875" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<text x="69.5" y="205.8" text-anchor="middle" font-size="21.5" font-weight="700" fill="#16212d">microSD</text>
+<text x="69.5" y="235.8" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">exFAT</text>
+<text x="10" y="52" text-anchor="start" font-size="20" font-weight="700" fill="#16212d">SD pins</text>
+<text x="10" y="83" text-anchor="start" font-size="18.5" font-weight="400" fill="#16212d">CLK</text>
+<text x="64" y="83" text-anchor="start" font-size="19.5" font-weight="700" fill="#096d58">B1</text>
+<text x="113" y="83" text-anchor="start" font-size="18.5" font-weight="400" fill="#16212d">CMD</text>
+<text x="167" y="83" text-anchor="start" font-size="19.5" font-weight="700" fill="#096d58">C1</text>
+<text x="10" y="109" text-anchor="start" font-size="18.5" font-weight="400" fill="#16212d">CD</text>
+<text x="64" y="109" text-anchor="start" font-size="19.5" font-weight="700" fill="#096d58">A1</text>
+<text x="113" y="109" text-anchor="start" font-size="18.5" font-weight="400" fill="#16212d">RST</text>
+<text x="167" y="109" text-anchor="start" font-size="19.5" font-weight="700" fill="#096d58">E2</text>
+<path d="M127 179 L242 179" fill="none" stroke="#096d58" stroke-width="2" stroke-linejoin="round"/>
+<rect x="147" y="169" width="67" height="21" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="164" y="185" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">D0</text>
+<text x="199" y="185" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">C2</text>
+<path d="M127 202 L242 202" fill="none" stroke="#096d58" stroke-width="2" stroke-linejoin="round"/>
+<rect x="147" y="192" width="67" height="21" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="164" y="208" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">D1</text>
+<text x="199" y="208" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">E1</text>
+<path d="M127 225 L242 225" fill="none" stroke="#096d58" stroke-width="2" stroke-linejoin="round"/>
+<rect x="147" y="215" width="67" height="21" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="164" y="231" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">D2</text>
+<text x="199" y="231" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">F1</text>
+<path d="M127 248 L242 248" fill="none" stroke="#096d58" stroke-width="2" stroke-linejoin="round"/>
+<rect x="147" y="238" width="67" height="21" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="164" y="254" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">D3</text>
+<text x="199" y="254" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">D2</text>
+</g>
+<g id="hardware-ddr-chip">
+<path d="M746 155 L821 155" fill="none" stroke="#16212d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#hardware-tip-16212d)" marker-start="url(#hardware-tip-16212d)"/>
+<text x="793" y="141" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">×16</text>
+<rect x="822" y="26" width="165" height="250" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="904" y="56" text-anchor="middle" font-size="22.5" font-weight="700" fill="#16212d">DDR2</text>
+<text x="904" y="81" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">128 MiB</text>
+<rect x="836" y="96" width="66" height="31" fill="#ffffff" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="869" y="117.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B0</text>
+<rect x="906" y="96" width="66" height="31" fill="#ffffff" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="939" y="117.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B1</text>
+<rect x="836" y="131" width="66" height="31" fill="#a6d9bf" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="869" y="152.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B2</text>
+<rect x="906" y="131" width="66" height="31" fill="#a6d9bf" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="939" y="152.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B3</text>
+<rect x="836" y="166" width="66" height="31" fill="#ffffff" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="869" y="187.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B4</text>
+<rect x="906" y="166" width="66" height="31" fill="#ffffff" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="939" y="187.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B5</text>
+<rect x="836" y="201" width="66" height="31" fill="#ffffff" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="869" y="222.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B6</text>
+<rect x="906" y="201" width="66" height="31" fill="#ffffff" stroke="#26374a" stroke-width="1.2" rx="0"/>
+<text x="939" y="222.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">B7</text>
+<text x="904" y="260" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">8 banks</text>
+</g>
+<g id="hardware-address">
+<path d="M10 301 L988 301" fill="none" stroke="#c5ccd3" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="13" y="333" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">DDR2 byte address</text>
+<text x="986" y="333" text-anchor="end" font-size="19" font-weight="400" fill="#455467">8,192 rows per bank    ·    1,024 × 16 bits per row</text>
+<text x="226" y="365" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">26–14</text>
+<rect x="14" y="375" width="424" height="44" fill="#f1f3f5" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="226" y="403.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">Row</text>
+<text x="490" y="365" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">13–12</text>
+<rect x="438" y="375" width="104" height="44" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="490" y="403.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">Bank</text>
+<text x="567" y="365" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">11</text>
+<rect x="542" y="375" width="50" height="44" fill="#a6d9bf" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="567" y="403.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">b₀</text>
+<text x="763" y="365" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">10–1</text>
+<rect x="592" y="375" width="342" height="44" fill="#f1f3f5" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="763" y="403.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">Column</text>
+<text x="960" y="365" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">0</text>
+<rect x="934" y="375" width="52" height="44" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="960" y="403.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">B</text>
+<path d="M544 427 v6 H759.5 l5 5 5 -5 H985 v-6" fill="none" stroke="#096d58" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="764.5" y="460" text-anchor="middle" font-size="19" font-weight="400" fill="#096d58">Page offset (4 KiB)</text>
+<text x="14" y="456" text-anchor="start" font-size="18.5" font-weight="400" fill="#455467">Bank 01x → B2 or B3, selected by bit 11</text>
+</g>
+</svg>

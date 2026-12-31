@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Offline print and geometry checks for the local A7 article.
+"""Check the interactive reports and typeset one edition offline.
 
-Optional dependencies: Playwright with Chrome or Chromium, and Poppler.
-No HTTP server, external font, CDN, model weights or board is required.
+Requires Playwright with Chrome or Chromium, Poppler and a local sans serif
+font. The English report also needs latexmk, pdfLaTeX and the acmart class.
 """
 from argparse import ArgumentParser
+from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
@@ -31,7 +32,8 @@ CHECK="""() => {
             if (box.left<frame.left-.2 || box.right>frame.right+.2 ||
                 box.top<frame.top-.2 || box.bottom>frame.bottom+.2)
                 collisions.push([name,word,'outside',box.left-frame.left,frame.right-box.right,box.top-frame.top,frame.bottom-box.bottom]);
-            if (parseFloat(labels[i].getAttribute('font-size'))*174/25.4*72/1000<7.75)
+            const minSize=document.documentElement.lang==='en'?9:7.75;
+            if (parseFloat(getComputedStyle(labels[i]).fontSize)*174/25.4*72/1000<minSize)
                 small.push([name,word]);
             for (let j=0;j<i;++j) {
                 const b=boxes[j];
@@ -115,17 +117,20 @@ def report(page,dest):
     page.emulate_media(media="screen")
 
 
-def vectors(page,dest):
-    # Two-column width 174 mm. An SVG label of 16 units on a 1000-unit canvas gives 7.89 pt.
+def vectors(page,dest, *, en=False):
+    # Export at 174 mm. The acmart figure* environment scales to the full text width.
     raw=page.locator("figure").evaluate_all(
         """elements=>elements.map(e=>[e.id.slice(4),e.querySelector("svg").getAttribute("viewBox")])""")
-    with ZipFile(dest/"a7-figures.zip","w",ZIP_DEFLATED) as out, TemporaryDirectory() as tmp:
+    assets=HERE/"en" if en else HERE
+    bundle="a7-figures.en.zip" if en else "a7-figures.zip"
+    with ZipFile(dest/bundle,"w",ZIP_DEFLATED) as out, TemporaryDirectory() as tmp:
         for i,(key,vb) in enumerate(raw,1):
             _,_,w,h=map(float,vb.split())
             name=f"fig-{i:02d}-{key}"
-            art=(HERE/(key+".svg")).read_text()
+            art=(assets/(key+".svg")).read_text()
             out.writestr(name+".svg",art)
-            page.set_content(f"""<!DOCTYPE html><style>
+            title=escape(ET.fromstring(art).findtext("{*}title") or key)
+            page.set_content(f"""<!DOCTYPE html><title>OnePass · Figure {i} · {title}</title><style>
               @page {{margin:0;size:174mm {174*h/w:.6f}mm}}
               body {{margin:0}} svg {{width:174mm;display:block}}
               </style>{art}""")
@@ -134,24 +139,27 @@ def vectors(page,dest):
             meta=subprocess.check_output(["pdfinfo",pdf],text=True)
             assert re.search(r"^Pages:\s+1$",meta,re.M),name
             out.write(pdf,pdf.name)
+    return dest/bundle
 
 
 def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("--output",default=ROOT/"out/output/pdf",type=Path)
     parser.add_argument("--channel",default="chrome",choices=["chrome","chromium"])
+    parser.add_argument("--lang",default="zh",choices=["zh","en"],help="which edition to print and test")
     parser.add_argument("--test",action="store_true")
     parser.add_argument("--figures",action="store_true")
     args=parser.parse_args()
     dest=args.output
     dest.mkdir(exist_ok=True,parents=True)
-    src=(HERE/"index.html").read_text()
+    en=args.lang=="en"
+    src=(HERE/("index.en.html" if en else "index.html")).read_text()
     with sync_playwright() as tool:
         browser=tool.chromium.launch(channel=args.channel,headless=True,chromium_sandbox=True,
             args=["--disable-background-networking","--disable-component-update","--disable-sync"])
         ctx=browser.new_context(offline=True)
         errors=[]
-        for width in ([320,390,1210] if args.test else [390,1210]):
+        for width in ([320,390,768,1210] if args.test else [390,1210]):
             page=ctx.new_page()
             page.on("pageerror",lambda e: errors.append(str(e)))
             page.set_viewport_size({"width":width,"height":900})
@@ -161,11 +169,15 @@ def main():
             else:
                 proof(page)
             print("Checked labels and viewport width",width,flush=True)
-        report(page,dest)
-        if args.figures:
-            vectors(page,dest)
+        if not en:
+            report(page,dest)
+        if args.figures or en:
+            bundle=vectors(page,dest,en=en)
         assert not errors,errors
         browser.close()
+    if en:
+        from acm.prepare import typeset
+        typeset(dest,bundle)
 
 
 if __name__=="__main__":

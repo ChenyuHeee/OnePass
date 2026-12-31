@@ -1,0 +1,38 @@
+% A standalone technical report using the ACM proceedings layout.
+\documentclass[sigconf,nonacm]{acmart}
+\setcopyright{none}
+\acmDOI{}
+\acmISBN{}
+\acmVolume{}
+\acmNumber{}
+\settopmatter{printacmref=false,printfolios=true,printccs=false}
+\usepackage{amsmath}
+\usepackage{stfloats}
+\usepackage{placeins}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\newcommand{\thead}[1]{\shortstack[r]{#1}}
+\newcommand{\markstep}[1]{{\normalfont\fontfamily{cmr}\selectfont\textcircled{\scriptsize #1}}}
+\newcommand{\colhead}[1]{\textbf{#1}}
+\hypersetup{keeppdfinfo,pdfpublisher={Chenyu He},pdfpubtype={report},
+  pdfpublication={OnePass Technical Report}}
+\begin{document}
+\title[OnePass on a 128 MiB RV32 System]{Streaming Qwen2.5 Inference on a 128 MiB RV32 System}
+\subtitle{OnePass Technical Report}
+\author{Chenyu He}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}}
+\email{hechenyu@zju.edu.cn}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\maketitle
+\hypersetup{pdfsubject={OnePass technical report on streaming inference on the Nexys A7-100T},
+  pdfkeywords={OnePass, Qwen2.5, RV32, memory management, inference},
+  pdfcreator={LaTeX with acmart (sigconf, nonacm)}}
+\raggedbottom
+\input{body}
+\clearpage
+\end{document}

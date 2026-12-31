@@ -1,5 +1,7 @@
 # OnePass
 
+[English](README.en.md) · [English technical report](docs/onepass/article.en.md) · [ACM-style LaTeX source and build instructions](docs/onepass/acm/)
+
 OnePass 在 Nexys A7-100T 的单核 75 MHz RV32IMA 处理器上运行 Qwen2.5-0.5B。板上只有 128 MiB DDR2，量化矩阵占 264.98 MiB。引擎从 microSD 逐层读取权重，每个分片一次完成所有输入位置的投影，解码时复用留在内存中的权重和历史 KV。
 
 [技术报告《128 MiB RV32 平台上的 Qwen2.5 推理优化》](docs/onepass/article.md) · [离线交互版](docs/onepass/index.html) · [实验索引](results/20261230/README.md)

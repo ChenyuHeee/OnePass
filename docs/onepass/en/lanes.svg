@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 389" role="img" aria-labelledby="lanes-title lanes-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="lanes-title">Token-major and interleaved activation layouts</title>
+<desc id="lanes-desc">Four lanes access the same group. A token-major stride of 10640 bytes becomes 140 bytes when the four lanes are stored together. The arithmetic stays the same.</desc>
+<defs>
+<marker id="lanes-tip-ac4519" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#ac4519"/></marker>
+<marker id="lanes-tip-096d58" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#096d58"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="389" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="lanes-token-major">
+<text x="13" y="25" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(a)  Token-major</text>
+<text x="985" y="25" text-anchor="end" font-size="19" font-weight="400" fill="#455467">76 groups × 140 B per input</text>
+<text x="125" y="62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Token 0</text>
+<rect x="14" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="36.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g0</text>
+<rect x="59" y="74" width="45" height="37" fill="#ffe1ce" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="81.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g1</text>
+<rect x="104" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="126.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g2</text>
+<rect x="149" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="171.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">···</text>
+<rect x="194" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="216.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g75</text>
+<path d="M81.5 112 L81.5 149" fill="none" stroke="#ac4519" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M82.5 135 L324.5 135" fill="none" stroke="#ac4519" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#lanes-tip-ac4519)" marker-start="url(#lanes-tip-ac4519)"/>
+<text x="203.5" y="165" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ac4519">10,640 B</text>
+<text x="369" y="62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Token 1</text>
+<rect x="258" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="280.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g0</text>
+<rect x="303" y="74" width="45" height="37" fill="#ffe1ce" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="325.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g1</text>
+<rect x="348" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="370.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g2</text>
+<rect x="393" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="415.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">···</text>
+<rect x="438" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="460.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g75</text>
+<path d="M325.5 112 L325.5 149" fill="none" stroke="#ac4519" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M326.5 135 L568.5 135" fill="none" stroke="#ac4519" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#lanes-tip-ac4519)" marker-start="url(#lanes-tip-ac4519)"/>
+<text x="447.5" y="165" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ac4519">10,640 B</text>
+<text x="613" y="62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Token 2</text>
+<rect x="502" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="524.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g0</text>
+<rect x="547" y="74" width="45" height="37" fill="#ffe1ce" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="569.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g1</text>
+<rect x="592" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="614.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g2</text>
+<rect x="637" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="659.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">···</text>
+<rect x="682" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="704.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g75</text>
+<path d="M569.5 112 L569.5 149" fill="none" stroke="#ac4519" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M570.5 135 L812.5 135" fill="none" stroke="#ac4519" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#lanes-tip-ac4519)" marker-start="url(#lanes-tip-ac4519)"/>
+<text x="691.5" y="165" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ac4519">10,640 B</text>
+<text x="857" y="62" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Token 3</text>
+<rect x="746" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="768.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g0</text>
+<rect x="791" y="74" width="45" height="37" fill="#ffe1ce" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="813.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g1</text>
+<rect x="836" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="858.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g2</text>
+<rect x="881" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="903.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">···</text>
+<rect x="926" y="74" width="45" height="37" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="948.5" y="98.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">g75</text>
+<path d="M813.5 112 L813.5 149" fill="none" stroke="#ac4519" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<path d="M13 189 L987 189" fill="none" stroke="#c5ccd3" stroke-width="1.5" stroke-linejoin="round"/>
+<g id="lanes-group-major">
+<text x="13" y="221" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(b)  Group-major</text>
+<text x="985" y="221" text-anchor="end" font-size="19" font-weight="400" fill="#455467">4 lanes × 140 B per group</text>
+<text x="125" y="258" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Group 0</text>
+<rect x="14" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="42" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t0</text>
+<rect x="70" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="98" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t1</text>
+<rect x="126" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="154" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t2</text>
+<rect x="182" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="210" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t3</text>
+<text x="369" y="258" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">Group 1</text>
+<rect x="258" y="270" width="56" height="38" fill="#a6d9bf" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="286" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t0</text>
+<rect x="314" y="270" width="56" height="38" fill="#a6d9bf" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="342" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t1</text>
+<rect x="370" y="270" width="56" height="38" fill="#a6d9bf" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="398" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t2</text>
+<rect x="426" y="270" width="56" height="38" fill="#a6d9bf" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="454" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t3</text>
+<text x="613" y="258" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Group 2</text>
+<rect x="502" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="530" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t0</text>
+<rect x="558" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="586" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t1</text>
+<rect x="614" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="642" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t2</text>
+<rect x="670" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="698" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t3</text>
+<text x="744" y="296" text-anchor="middle" font-size="21.5" font-weight="700" fill="#16212d">···</text>
+<text x="873" y="258" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Group 75</text>
+<rect x="762" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="790" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t0</text>
+<rect x="818" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="846" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t1</text>
+<rect x="874" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="902" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t2</text>
+<rect x="930" y="270" width="56" height="38" fill="#f1f3f5" stroke="#26374a" stroke-width="1.25" rx="0"/>
+<text x="958" y="294.95" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">t3</text>
+<path d="M370 309 L370 337" fill="none" stroke="#096d58" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M426 309 L426 337" fill="none" stroke="#096d58" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M371 326 L425 326" fill="none" stroke="#096d58" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#lanes-tip-096d58)" marker-start="url(#lanes-tip-096d58)"/>
+<text x="398" y="357" text-anchor="middle" font-size="19.5" font-weight="700" fill="#096d58">140 B</text>
+<text x="14" y="358" text-anchor="start" font-size="19" font-weight="400" fill="#096d58">4 inputs</text>
+<path d="M106 352 H222 L280 310" fill="none" stroke="#096d58" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#lanes-tip-096d58)"/>
+<text x="984" y="357" text-anchor="end" font-size="19.5" font-weight="700" fill="#455467">560 B total · at most two 4 KiB pages</text>
+</g>
+</svg>

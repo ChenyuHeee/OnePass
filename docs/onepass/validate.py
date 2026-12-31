@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check all displayed comparators and all 513 decoder-length choices."""
+"""Check the measurements, data downloads, and calculators in both editions."""
+from collections import Counter
 from html.parser import HTMLParser
 from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
@@ -18,6 +19,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/"onepass"))
 import bounds
+import english
 import figures
 from replay import account, check
 
@@ -87,14 +89,15 @@ def verify_coverage(tables):
     entries(tables["slot-locations"][-1][2:],endpoints)
 
 
-def verify_tables(tables):
+def verify_tables(tables, *, en=False):
     """Compare the numbers visible in HTML to exact values before rounding."""
     from evidence import endpoints, traces
     from vector import rows
+    sep=", " if en else "、"
     check(tables["table-1"] == [
-        ["Q、O", "896 × 896", "2", "903,168"],
-        ["K、V", "128 × 896", "2", "129,024"],
-        ["Gate、Up", "4,864 × 896", "2", "4,902,912"],
+        ["Q"+sep+"O", "896 × 896", "2", "903,168"],
+        ["K"+sep+"V", "128 × 896", "2", "129,024"],
+        ["Gate"+sep+"Up", "4,864 × 896", "2", "4,902,912"],
         ["Down", "896 × 4,864", "1", "2,451,456"]], "matrix shapes")
     expected = []
     for s in rows("20261226/medians.csv"):
@@ -116,6 +119,8 @@ def verify_tables(tables):
     check(len(tables)==21 and len(tables["table-2"])==12,"experimental coverage")
     verify_coverage(tables)
     for number,md in samples.all_tables().items():
+        if en:
+            md=english.table(md)
         values=[[x.strip() for x in line.split("|")[1:-1]] for line in md.splitlines()[2:]]
         check(tables[samples.NAMES[number]]==values, "incorrect or pending cells "+str(number))
     a,b,_,_=endpoints()
@@ -130,15 +135,21 @@ def verify_tables(tables):
                         sign+fixed(abs(step))+"%"], "comparison "+key)
 
 
-def main():
-    for name in figures.build():
-        ElementTree.parse(HERE/name)
-    content=(HERE/"index.html").read_text()
+def verify_edition(*, en):
+    assets=figures.build(large=en)
+    folder=HERE/"en" if en else HERE
+    for name in assets:
+        ElementTree.parse(folder/name)
+    filename="index.en.html" if en else "index.html"
+    content=(HERE/filename).read_text()
+    if en:
+        check(not re.search(r"[\u3400-\u9fff]",content),"untranslated text")
     check(len(content.encode("utf-8"))<=512*1024, "offline HTML exceeds 512 KiB")
     outline=Outline()
     outline.feed(content)
     abstract=re.search(r'<div class="lede"[^>]*>(.*?)</div>',content,re.S)
-    check(abstract and abstract[1].count("<p>")==3 and "<strong>摘要</strong>" in abstract[1],
+    label="Abstract" if en else "摘要"
+    check(abstract and abstract[1].count("<p>")==3 and f"<strong>{label}</strong>" in abstract[1],
           "three-paragraph abstract")
     check(content.count('data-section="')==12, "report section count")
     check(len(outline.targets)==content.count('data-section="')+1 and
@@ -148,7 +159,7 @@ def main():
     check(content.count('class="pending"')==sum(row.count("-") for block in outline.tables.values()
           for row in block),"missing data markers")
     check({"comparison","page-model","carry"}.issubset(outline.ids),"interactive controls")
-    check(content.count("<figure ")==len(figures.build()),"missing figure")
+    check(content.count("<figure ")==len(assets)==15,"missing figure")
     sets=inputs()
     check(sets.keys()==outline.bundles.keys(),"data completeness")
     for key,blob in outline.bundles.items():
@@ -164,7 +175,7 @@ def main():
            ("b6_first","static_reads","onepass","lower_bound")] for r in rows]
     tables={k:v[1:] for k,v in outline.tables.items()}
     check(want==tables["volume"],"published bytes")
-    verify_tables(tables)
+    verify_tables(tables,en=en)
     js=content.split("<script>",1)[1].split("</script>",1)[0]
     js+="\nfor(let g=1;g<=513;g++){console.log(JSON.stringify(explainLength(g)));}"
     cases=subprocess.check_output(["node","-"],input=js,text=True).splitlines()
@@ -200,7 +211,26 @@ for (let k of [64,128,256,512]) for (let w of [504,2736]) {
         check(item["calls"]==[3257,1641,845,435][j//8] and item["requests"]==3258,"slot counts")
         check(item["row"]*stride+item["head"]==item["offset"]==off and
               item["head"]+item["tail"]==stride and 0<item["head"]<stride,"read boundary")
-    print("Published tables, figures, anchors, 513 lengths, 15 page visits and 32 row boundaries verified.")
+    print(filename+": verified measurements, 513 lengths, 15 page visits and 32 row boundaries.")
+    return outline
+
+
+def main():
+    zh=verify_edition(en=False)
+    en=verify_edition(en=True)
+    check(zh.ids==en.ids and zh.targets==en.targets and zh.references==en.references,
+          "edition links differ")
+    check(zh.bundles==en.bundles, "editions embed different evidence")
+    check(zh.tables.keys()==en.tables.keys(), "table IDs differ")
+    for key, rows in zh.tables.items():
+        for left,right in zip(rows,en.tables[key],strict=True):
+            for a,b in zip(left,right,strict=True):
+                if re.fullmatch(r"[\d−,.%+ /×-]+",a):
+                    check(a==b,"numeric cell mismatch in "+key)
+    def percentages(name):
+        return Counter(re.findall(r"\d+(?:\.\d+)?%",(HERE/name).read_text()))
+    check(percentages("article.md")==percentages("article.en.md"),"reported percentages differ")
+    print("Both editions agree on numeric cells, percentages, links and data archives.")
 
 
 if __name__=="__main__":

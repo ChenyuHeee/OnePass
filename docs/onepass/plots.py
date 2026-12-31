@@ -51,7 +51,7 @@ def polyline(d,points,color=TEAL,sw=3,dash=None):
     d.path("M"+" L".join(f"{num(x)} {num(y)}" for x,y in points),color,sw,dash=dash)
 
 
-def locality():
+def locality(*, large=False):
     raw=(RES/"20261230-sd/raw/legacy/board-micro.txt").read_text()
     cache=[(int(x),float(y)) for x,y in re.findall(r"^cache (\d+) KiB: ([\d.]+) ns/load",raw,re.M)]
     assert [x for x,y in cache]==[2,3,4,5,6,8,10,12,16,32,64]
@@ -80,8 +80,8 @@ def locality():
     d.begin("page-count")
     panel(d,519,27,"(b)  Four-way dot")
     fills=[TEAL,d.hatch(WARM)]
-    key(d,752,26,fills[0],"3 → 4 → 5",17)
-    key(d,874,26,fills[1],"5 → 4 → 3",17)
+    key(d,720 if large else 752,26,fills[0],"3 → 4 → 5",17)
+    key(d,858 if large else 874,26,fills[1],"5 → 4 → 3",17)
     y=axes(d,583,64,402,230,3.05,[0,1,2,3],"Loop time (s)",45)
     for i,name in enumerate(["three_s","four_s","five_s"]):
         x=651+i*133
@@ -96,7 +96,7 @@ def locality():
     return d.svg()
 
 
-def pressure():
+def pressure(*, large=False):
     points=[tuple(map(int,r.values())) for r in rows("20261230-sd/raw/pressure.csv")]
     start=next(t[0] for t in points if t[4])
     holds=[t[0] for t in points if t[3]]
@@ -132,7 +132,8 @@ def pressure():
         d.line(x,276,x,451,WARM,1.7,"6 4")
         d.text(x,267,l,17,600,WARM)
     d.arrow(left+4,290,right-4,290,WARM,1.9,both=True)
-    d.box((left+right)/2-66,279,132,25,PEACH,"none")
+    half=74 if large else 66
+    d.box((left+right)/2-half,279,2*half,25,PEACH,"none")
     d.text((left+right)/2,297,"SD clock held",17,600,WARM)
     for i,(column,upper,name) in enumerate(((2,512,"DMA"),(1,64,"RX"))):
         base=361+84*i
@@ -167,7 +168,7 @@ def pressure():
     return d.svg()
 
 
-def datapath():
+def datapath(*, large=False):
     d=Fig("datapath",1000,386,"Partial rows and request counts",
           "An aligned UP matrix splits a row 128 bytes into a 504-byte record. "
           "A larger slot reduces system calls without changing the device-request floor.")
@@ -203,7 +204,7 @@ def datapath():
         z=int(r["calls"]),int(r["fixed_read_min_requests"])
         assert grouped.setdefault(k,z)==z
     assert list(grouped)==[64,128,256,512,1024] and {v[1] for v in grouped.values()}=={3258}
-    y=axes(d,601,67,382,216,3740,[0,1000,2000,3000],"Count",66,tick_format=lambda v:f"{v:,}")
+    y=axes(d,601,67,382,216,3740,[0,1000,2000,3000],"Count",74 if large else 66,tick_format=lambda v:f"{v:,}")
     d.line(601,y(3258),983,y(3258),WARM,2.6,"8 4")
     d.text(980,y(3258)-11,"3,258 device requests (min.)",17.5,550,WARM,"end")
     pts=[]
@@ -211,7 +212,8 @@ def datapath():
         x=620+84*i
         tick(d,x,283,f"{k:,}",17.5)
         pts.append((x,y(calls)))
-        d.text(x+(6,30,12,3,3)[i],y(calls)+(49,-26,-14,-14,-14)[i],f"{calls:,}",17,550,TEAL)
+        d.text(x+(11 if large else 6,30,12,3,3)[i],
+               y(calls)+(66 if large else 49,-26,-14,-14,-14)[i],f"{calls:,}",17,550,TEAL)
     polyline(d,pts)
     for x,v in pts:
         d.circle(x,v,5.4,TEAL,PAPER,1)
@@ -223,7 +225,7 @@ def datapath():
     return d.svg()
 
 
-def media():
+def media(*, large=False):
     d=Fig("media",1000,346,"SD throughput and CPU cost",
           "The raw SD ceiling and simulated data phases have different denominators from file reads. "
           "The second original read failed four row checks and is excluded.")
@@ -238,7 +240,7 @@ def media():
     d.line(69,y(9375000/2**20),478,y(9375000/2**20),WARM,2.1,"7 4")
     d.text(477,y(9375000/2**20)-10,"Raw link (8.94)",17,550,WARM,"end")
     d.line(69,y(lo),280,y(lo),SECOND,1.9,"3 4")
-    d.text(71,y(lo)+22,f"RTL read ({lo:.2f})",17,500,SECOND,"start")
+    d.text(81 if large else 71,y(lo)+(35 if large else 22),f"RTL read ({lo:.2f})",17,500,SECOND,"start")
     d.end()
     d.begin("cost")
     panel(d,523,25,"(b)  CPU time in read calls")
@@ -299,7 +301,7 @@ def kernel():
     return d.svg()
 
 
-def board():
+def board(*, large=False):
     from evidence import traces
     samples=traces()
     d=Fig("board",1000,392,"Prefill latency by implementation on the A7",
@@ -308,7 +310,9 @@ def board():
     groups=[("A","B6",DARK),("B","Token-major",WARM),("C","Scalar","#5d6692"),("E","Interleaved",TEAL)]
     d.begin("first-token")
     panel(d,8,24,"(a)  Time to first token")
-    y=axes(d,91,66,386,232,6400,[0,1500,3000,4500,6000],"TTFT (s)",63,tick_format=lambda v:f"{v:,}")
+    left=99 if large else 91
+    y=axes(d,left,66,477-left,232,6400,[0,1500,3000,4500,6000],"TTFT (s)",
+           74 if large else 63,tick_format=lambda v:f"{v:,}")
     d.end()
     d.begin("layer-times")
     panel(d,522,24,"(b)  Per-layer cost · first runs")
@@ -327,7 +331,7 @@ def board():
     for i,(letter,label,col) in enumerate(groups):
         d.begin("variant-"+letter.lower())
         runs=[s for s in samples if s["run"].endswith("-"+letter)]
-        x=138+i*96
+        x=146+i*94 if large else 138+i*96
         assert len(runs) in (1,2)
         for j,run in enumerate(runs):
             v=float(run["first_s"])
@@ -388,7 +392,7 @@ def endpoint():
     return d.svg()
 
 
-def phase_comparison(base, final, phases, baseline="B0", optimized="OnePass"):
+def phase_comparison(base, final, phases, baseline="B0", optimized="OnePass", *, large=False):
     """Separate the two output steps; keep real batch widths on both axes."""
     from decimal import Decimal as D
     d=Fig("integrated",1000,260,"Request latency and device reads on the same 64-token prompt",
@@ -413,8 +417,8 @@ def phase_comparison(base, final, phases, baseline="B0", optimized="OnePass"):
         interval=next(u*magnitude for u in (1,1.25,1.5,2,2.5,3,4,5,6,8,10) if u*magnitude>=peak/5)
         count=math.ceil(peak/interval)
         limit=count*interval
-        left=offset+93
-        at=lambda x:left+325*float(x)/limit
+        left=offset+(106 if large else 93)
+        at=lambda x:left+(312 if large else 325)*float(x)/limit
         for i in range(count+1):
             x=at(i*interval)
             d.line(x,82,x,210,TICK if i==0 else GUIDE,1.3)
@@ -444,8 +448,8 @@ def phase_comparison(base, final, phases, baseline="B0", optimized="OnePass"):
     return d.svg()
 
 
-def integrated():
+def integrated(*, large=False):
     from samples import endpoints,data
     base,final=endpoints()
     assert base and final
-    return phase_comparison(base,final,data("final","phases.csv"))
+    return phase_comparison(base,final,data("final","phases.csv"),large=large)

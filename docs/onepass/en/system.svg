@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" role="img" aria-labelledby="system-title system-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="system-title">Layer-wise streaming inference on a single RV32 core</title>
+<desc id="system-desc">Two read buffers and a resident prefix feed a checked row stream. The CPU executes 24 decoder layers, commits each layer’s KV and feeds the next token back to the model.</desc>
+<defs>
+<marker id="system-tip-235598" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#235598"/></marker>
+<marker id="system-tip-16212d" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#16212d"/></marker>
+<marker id="system-tip-096d58" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#096d58"/></marker>
+<marker id="system-tip-ac4519" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#ac4519"/></marker>
+<marker id="system-tip-455467" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#455467"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="570" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="system-legend">
+<path d="M13 19 L58 19" fill="none" stroke="#235598" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<text x="68" y="25" text-anchor="start" font-size="19.5" font-weight="700" fill="#16212d">Weights</text>
+<path d="M198 19 L243 19" fill="none" stroke="#16212d" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<text x="253" y="25" text-anchor="start" font-size="19.5" font-weight="700" fill="#16212d">Activations</text>
+<path d="M411 19 L456 19" fill="none" stroke="#096d58" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#system-tip-096d58)"/>
+<text x="466" y="25" text-anchor="start" font-size="19.5" font-weight="700" fill="#16212d">KV cache</text>
+<path d="M591 19 L636 19" fill="none" stroke="#ac4519" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#system-tip-ac4519)"/>
+<text x="646" y="25" text-anchor="start" font-size="19.5" font-weight="700" fill="#16212d">Recovery</text>
+<text x="984" y="25" text-anchor="end" font-size="19" font-weight="400" fill="#455467">Single-core RV32</text>
+</g>
+<g id="system-io">
+<rect x="199" y="53" width="419" height="155" fill="#fff0cd" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<circle cx="222" cy="75" r="13" fill="#16212d" stroke="none" stroke-width="1.5"/>
+<text x="222" y="81.11" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">1</text>
+<text x="245" y="82" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">I/O thread</text>
+<text x="603" y="82" text-anchor="end" font-size="18.5" font-weight="400" fill="#455467">2 × 512 KiB</text>
+<path d="M14 78 H117 L139 100 V187 H14Z" fill="#f1f3f5" stroke="#16212d" stroke-width="1.9" stroke-linejoin="round"/>
+<rect x="23" y="85" width="10.375" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="34.75" y="85" width="10.375" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="46.5" y="85" width="10.375" height="20" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="58.25" y="85" width="10.375" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="70" y="85" width="10.375" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="81.75" y="85" width="10.375" height="20" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="93.5" y="85" width="10.375" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="105.25" y="85" width="10.375" height="16" fill="#f7ce79" stroke="#26374a" stroke-width="1" rx="0"/>
+<text x="76.5" y="142.31" text-anchor="middle" font-size="21.5" font-weight="700" fill="#16212d">microSD</text>
+<text x="76.5" y="169.56" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">Q4 model</text>
+<path d="M140 136 L218 136" fill="none" stroke="#235598" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<text x="170" y="123" text-anchor="middle" font-size="18.5" font-weight="400" fill="#235598">read</text>
+<rect x="219" y="101" width="115" height="76" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="276.5" y="133.69" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Weight</text>
+<text x="276.5" y="156.55" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">prefetch</text>
+<path d="M335 139 H367 V117 H405" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<path d="M367 139 V174 H405" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<circle cx="367" cy="139" r="3.6" fill="#235598" stroke="none" stroke-width="1.5"/>
+<rect x="406" y="98" width="190" height="39" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<rect x="406" y="98" width="86" height="39" fill="#e2edff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="427" y="124" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">0</text>
+<rect x="443" y="107" width="10" height="21" fill="#ffffff" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="453" y="107" width="10" height="21" fill="#b9d4fa" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="463" y="107" width="10" height="21" fill="#b9d4fa" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="473" y="107" width="10" height="21" fill="#ffffff" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="510" y="98" width="86" height="39" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="531" y="124" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">1</text>
+<rect x="547" y="107" width="10" height="21" fill="#ffffff" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="557" y="107" width="10" height="21" fill="#f1f3f5" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="567" y="107" width="10" height="21" fill="#f1f3f5" stroke="#26374a" stroke-width="1" rx="0"/>
+<rect x="577" y="107" width="10" height="21" fill="#ffffff" stroke="#26374a" stroke-width="1" rx="0"/>
+<text x="501" y="123" text-anchor="middle" font-size="19" font-weight="400" fill="#455467">/</text>
+<rect x="406" y="155" width="190" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="501" y="180.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Resident prefix</text>
+<path d="M597 117 H645 V138 H680" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<path d="M597 174 H645 V138" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="645" cy="138" r="3.6" fill="#235598" stroke="none" stroke-width="1.5"/>
+</g>
+<g id="system-verification">
+<rect x="681" y="99" width="124" height="78" fill="#e2edff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="743" y="132.69" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Verify</text>
+<text x="743" y="155.55" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">row sums</text>
+<circle cx="681" cy="99" r="13" fill="#16212d" stroke="none" stroke-width="1.5"/>
+<text x="681" y="105.11" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">2</text>
+<rect x="865" y="99" width="120" height="78" fill="#ffe1ce" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="925" y="132.69" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Retry /</text>
+<text x="925" y="155.55" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">fallback</text>
+<path d="M806 123 L864 123" fill="none" stroke="#ac4519" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#system-tip-ac4519)"/>
+<path d="M864 153 L806 153" fill="none" stroke="#ac4519" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#system-tip-ac4519)"/>
+<text x="835" y="110" text-anchor="middle" font-size="18.5" font-weight="400" fill="#ac4519">error</text>
+</g>
+<g id="system-executor">
+<rect x="14" y="257" width="972" height="177" fill="#e2edff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<circle cx="37" cy="281" r="13" fill="#16212d" stroke="none" stroke-width="1.5"/>
+<text x="37" y="287.11" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">3</text>
+<text x="60" y="288" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">Compute</text>
+<path d="M743 178 V229" fill="none" stroke="#235598" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M278 229 L844 229" fill="none" stroke="#235598" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="262" y="235" text-anchor="end" font-size="19.5" font-weight="700" fill="#235598">Verified weights</text>
+<circle cx="278" cy="229" r="3.8" fill="#235598" stroke="none" stroke-width="1.5"/>
+<circle cx="559" cy="229" r="3.8" fill="#235598" stroke="none" stroke-width="1.5"/>
+<circle cx="689" cy="229" r="3.8" fill="#235598" stroke="none" stroke-width="1.5"/>
+<circle cx="844" cy="229" r="3.8" fill="#235598" stroke="none" stroke-width="1.5"/>
+<circle cx="743" cy="229" r="3.8" fill="#235598" stroke="none" stroke-width="1.5"/>
+<rect x="219" y="287" width="542" height="94" fill="#f1f3f5" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<rect x="212" y="294" width="542" height="94" fill="#f1f3f5" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<rect x="205" y="301" width="542" height="94" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<path d="M278 229 L278 321" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<path d="M559 229 L559 321" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<path d="M689 229 L689 321" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<path d="M844 229 L844 321" fill="none" stroke="#235598" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#system-tip-235598)"/>
+<text x="416" y="281" text-anchor="middle" font-size="21.5" font-weight="700" fill="#16212d">Decoder layer × 24</text>
+<text x="40" y="355" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">ID</text>
+<path d="M57 348 L90 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<rect x="91" y="322" width="81" height="52" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="131.5" y="354.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">Embed</text>
+<path d="M173 348 L222 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<rect x="223" y="322" width="110" height="52" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="278" y="354.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">Q / K / V</text>
+<rect x="368" y="322" width="113" height="52" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="424.5" y="354.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Attention</text>
+<rect x="516" y="322" width="86" height="52" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="559" y="354.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">O</text>
+<rect x="637" y="322" width="92" height="52" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="683" y="354.46" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">FFN</text>
+<rect x="790" y="322" width="108" height="52" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="844" y="354.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">LM head</text>
+<path d="M334 348 L367 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<path d="M482 348 L515 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<path d="M603 348 L636 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<path d="M730 348 L789 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<path d="M899 348 L953 348" fill="none" stroke="#16212d" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<text x="938" y="330" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">argmax</text>
+<text x="968" y="355" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">ID</text>
+<path d="M965 366 V419 H40 V366" fill="none" stroke="#16212d" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#system-tip-16212d)"/>
+<rect x="578" y="405" width="134" height="26" fill="#e2edff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="645" y="425" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">Next token</text>
+</g>
+<g id="system-arena">
+<rect x="14" y="468" width="972" height="89" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<circle cx="37" cy="493" r="13" fill="#16212d" stroke="none" stroke-width="1.5"/>
+<text x="37" y="499.11" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">4</text>
+<text x="61" y="500" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">Shared arena</text>
+<text x="61" y="531" text-anchor="start" font-size="19" font-weight="400" fill="#16212d">72 MiB limit</text>
+<rect x="210" y="487" width="178" height="50" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="299" y="518.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Weight prefix</text>
+<rect x="388" y="487" width="101" height="50" fill="#a6d9bf" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="438.5" y="518.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">FP32 KV</text>
+<text x="520" y="519" text-anchor="middle" font-size="20" font-weight="700" fill="#16212d">× 24</text>
+<rect x="570" y="487" width="150" height="50" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="645" y="518.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">Scratch</text>
+<rect x="797" y="487" width="171" height="50" fill="#ffffff" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="882.5" y="518.12" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">LM head cache</text>
+<path d="M721 512 L796 512" fill="none" stroke="#455467" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#system-tip-455467)"/>
+<text x="759" y="500" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">reuse</text>
+<path d="M405 375 V486" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M445 375 V486" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M405 375 L405 486" fill="none" stroke="#096d58" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#system-tip-096d58)"/>
+<path d="M445 486 L445 375" fill="none" stroke="#096d58" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#system-tip-096d58)"/>
+<text x="390" y="457" text-anchor="end" font-size="18.5" font-weight="400" fill="#096d58">commit</text>
+<text x="460" y="457" text-anchor="start" font-size="18.5" font-weight="400" fill="#096d58">history</text>
+</g>
+</svg>

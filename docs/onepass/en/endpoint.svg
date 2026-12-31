@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" role="img" aria-labelledby="endpoint-title endpoint-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="endpoint-title">Matched end-to-end comparison</title>
+<desc id="endpoint-desc">Same input and output IDs. Each bar is relative to the corresponding baseline. Lower values mean less latency, fewer reads or a smaller resident set.</desc>
+<defs>
+</defs>
+<rect x="0" y="0" width="1000" height="370" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="endpoint-key">
+<rect x="16" y="15" width="24" height="14" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="49" y="29" text-anchor="start" font-size="19.5" font-weight="700" fill="#183341">B6 (first-fill)</text>
+<rect x="360" y="15" width="24" height="14" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="393" y="29" text-anchor="start" font-size="19.5" font-weight="700" fill="#183341">Interleaved prefill</text>
+<text x="984" y="29" text-anchor="end" font-size="19" font-weight="400" fill="#455467" font-style="italic">Lower is better</text>
+</g>
+<g id="endpoint-baseline">
+<path d="M231 51 L231 298" fill="none" stroke="#536d79" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M231 298 L231 304" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="231" y="325" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">0%</text>
+<path d="M371 51 L371 298" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M371 298 L371 304" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="371" y="325" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">25%</text>
+<path d="M511 51 L511 298" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M511 298 L511 304" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="511" y="325" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">50%</text>
+<path d="M651 51 L651 298" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M651 298 L651 304" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="651" y="325" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">75%</text>
+<path d="M791 51 L791 298" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M791 298 L791 304" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="791" y="325" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">100%</text>
+<path d="M931 51 L931 298" fill="none" stroke="#dbe5e6" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M931 298 L931 304" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="931" y="325" text-anchor="middle" font-size="18.5" font-weight="400" fill="#183341">125%</text>
+<path d="M231 298 L931 298" fill="none" stroke="#536d79" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="582" y="359" text-anchor="middle" font-size="20" font-weight="700" fill="#183341">Normalized to B6 (first-fill)</text>
+<text x="211" y="82" text-anchor="end" font-size="20" font-weight="400" fill="#183341">Time to first token</text>
+<rect x="231" y="59" width="560" height="13" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="231" y="77" width="472.055" height="13" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="712.055" y="91" text-anchor="start" font-size="19.5" font-weight="700" fill="#006e66">84.3%</text>
+<text x="211" y="131" text-anchor="end" font-size="20" font-weight="400" fill="#183341">Request latency</text>
+<rect x="231" y="108" width="560" height="13" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="231" y="126" width="474.858" height="13" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="714.858" y="140" text-anchor="start" font-size="19.5" font-weight="700" fill="#006e66">84.8%</text>
+<text x="211" y="180" text-anchor="end" font-size="20" font-weight="400" fill="#183341">One decode step</text>
+<rect x="231" y="157" width="560" height="13" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="231" y="175" width="565.829" height="13" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="805.829" y="189" text-anchor="start" font-size="19.5" font-weight="700" fill="#006e66">101.0%</text>
+<text x="211" y="229" text-anchor="end" font-size="20" font-weight="400" fill="#183341">Device reads</text>
+<rect x="231" y="206" width="560" height="13" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="231" y="224" width="193.971" height="13" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="433.971" y="238" text-anchor="start" font-size="19.5" font-weight="700" fill="#006e66">34.6%</text>
+<text x="211" y="278" text-anchor="end" font-size="20" font-weight="400" fill="#183341">Peak RSS</text>
+<rect x="231" y="255" width="560" height="13" fill="#183341" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="231" y="273" width="567.919" height="13" fill="#006e66" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="807.919" y="287" text-anchor="start" font-size="19.5" font-weight="700" fill="#006e66">101.4%</text>
+</g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 351" role="img" aria-labelledby="twin-title twin-desc" font-family="Arial,Helvetica,Liberation Sans,sans-serif">
+<title id="twin-title">Packed multiplication and two-row reuse</title>
+<desc id="twin-desc">Weight indices zero and four are separated by 16 bits in a packed weight word. The same activation word is used once per row, for each of four input lanes.</desc>
+<defs>
+<marker id="twin-tip-ac4519" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#ac4519"/></marker>
+<marker id="twin-tip-235598" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#235598"/></marker>
+<marker id="twin-tip-16212d" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 0,10Z" fill="#16212d"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="351" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<g id="twin-bit-pairs">
+<text x="12" y="27" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(a)  Packing one pair</text>
+<text x="16" y="67" text-anchor="start" font-size="19.5" font-weight="700" fill="#16212d">Q4 weights</text>
+<text x="454" y="67" text-anchor="end" font-size="18.5" font-weight="400" fill="#455467">LSB first</text>
+<rect x="16" y="81" width="55" height="41" fill="#f7ce79" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="43.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w0</text>
+<rect x="71" y="81" width="55" height="41" fill="#f1f3f5" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="98.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w1</text>
+<rect x="126" y="81" width="55" height="41" fill="#f1f3f5" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="153.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w2</text>
+<rect x="181" y="81" width="55" height="41" fill="#f1f3f5" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="208.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w3</text>
+<rect x="236" y="81" width="55" height="41" fill="#f7ce79" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="263.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w4</text>
+<rect x="291" y="81" width="55" height="41" fill="#f1f3f5" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="318.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w5</text>
+<rect x="346" y="81" width="55" height="41" fill="#f1f3f5" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="373.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w6</text>
+<rect x="401" y="81" width="55" height="41" fill="#f1f3f5" stroke="#26374a" stroke-width="1.35" rx="0"/>
+<text x="428.5" y="107.62" text-anchor="middle" font-size="19" font-weight="400" fill="#16212d">w7</text>
+<path d="M43 123 V155 H68 V187" fill="none" stroke="#ac4519" stroke-width="2" stroke-linejoin="round" marker-end="url(#twin-tip-ac4519)"/>
+<path d="M263 123 V187" fill="none" stroke="#ac4519" stroke-width="2" stroke-linejoin="round" marker-end="url(#twin-tip-ac4519)"/>
+<text x="144" y="159" text-anchor="middle" font-size="18.5" font-weight="400" fill="#455467">bitwise AND</text>
+<text x="430" y="159" text-anchor="end" font-size="19" font-weight="400" fill="#16212d">0x000F000F</text>
+<text x="16" y="213" text-anchor="start" font-size="20" font-weight="700" fill="#16212d" font-style="italic">W</text>
+<rect x="44" y="188" width="49" height="37" fill="#f7ce79" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="68.5" y="212.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">w0</text>
+<rect x="93" y="188" width="146" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="166" y="212.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">0</text>
+<rect x="239" y="188" width="49" height="37" fill="#f7ce79" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="263.5" y="212.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">w4</text>
+<rect x="288" y="188" width="146" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="361" y="212.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">0</text>
+<text x="16" y="262" text-anchor="start" font-size="20" font-weight="700" fill="#16212d" font-style="italic">X</text>
+<rect x="44" y="237" width="98" height="37" fill="#b9d4fa" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="93" y="261.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">x4</text>
+<rect x="142" y="237" width="97" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="190.5" y="261.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">0</text>
+<rect x="239" y="237" width="98" height="37" fill="#b9d4fa" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="288" y="261.45" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">x0</text>
+<rect x="337" y="237" width="97" height="37" fill="#ffffff" stroke="#26374a" stroke-width="1.4" rx="0"/>
+<text x="385.5" y="261.28" text-anchor="middle" font-size="18.5" font-weight="400" fill="#16212d">0</text>
+<text x="15" y="317" text-anchor="start" font-size="20" font-weight="700" fill="#16212d">(W × X) [31:16] = w0 × x0 + w4 × x4</text>
+</g>
+<path d="M484 7 L484 333" fill="none" stroke="#c5ccd3" stroke-width="1.4" stroke-linejoin="round"/>
+<g id="twin-reuse">
+<text x="508" y="27" text-anchor="start" font-size="21.5" font-weight="700" fill="#16212d">(b)  Two rows × four inputs</text>
+<text x="794" y="66" text-anchor="middle" font-size="19.5" font-weight="700" fill="#235598">Shared activation words</text>
+<rect x="605" y="81" width="70" height="41" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="640" y="107.79" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">X0</text>
+<path d="M640 123 L640 160" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<path d="M640 200 L640 239" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<rect x="707" y="81" width="70" height="41" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="742" y="107.79" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">X1</text>
+<path d="M742 123 L742 160" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<path d="M742 200 L742 239" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<rect x="809" y="81" width="70" height="41" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="844" y="107.79" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">X2</text>
+<path d="M844 123 L844 160" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<path d="M844 200 L844 239" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<rect x="911" y="81" width="70" height="41" fill="#b9d4fa" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="946" y="107.79" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">X3</text>
+<path d="M946 123 L946 160" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<path d="M946 200 L946 239" fill="none" stroke="#235598" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#twin-tip-235598)"/>
+<rect x="507" y="161" width="66" height="40" fill="#f7ce79" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="540" y="187.29" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">W0</text>
+<path d="M574 181 L606 181" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="607" y="162" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="640" y="187.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s00</text>
+<path d="M673 181 L708 181" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="709" y="162" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="742" y="187.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s01</text>
+<path d="M775 181 L810 181" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="811" y="162" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="844" y="187.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s02</text>
+<path d="M877 181 L912 181" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="913" y="162" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="946" y="187.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s03</text>
+<rect x="507" y="240" width="66" height="40" fill="#f7ce79" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="540" y="266.29" text-anchor="middle" font-size="19.5" font-weight="700" fill="#16212d">W1</text>
+<path d="M574 260 L606 260" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="607" y="241" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="640" y="266.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s10</text>
+<path d="M673 260 L708 260" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="709" y="241" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="742" y="266.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s11</text>
+<path d="M775 260 L810 260" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="811" y="241" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="844" y="266.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s12</text>
+<path d="M877 260 L912 260" fill="none" stroke="#16212d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#twin-tip-16212d)"/>
+<rect x="913" y="241" width="66" height="38" fill="#dff1e3" stroke="#26374a" stroke-width="1.6" rx="0"/>
+<text x="946" y="266.29" text-anchor="middle" font-size="19.5" font-weight="400" fill="#16212d">s13</text>
+<text x="745" y="317" text-anchor="middle" font-size="20" font-weight="700" fill="#096d58">8 register accumulators</text>
+</g>
+</svg>
